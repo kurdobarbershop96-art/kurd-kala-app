@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>کورد کاڵا | Kurd Kala</title>
+<meta name="theme-color" content="#064e34">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#064e34;--green2:#0a7a4b;--red:#e01e26;--gold:#ffc107;--bg:#f7f5ee;--card:#fffdf7;--ink:#12241b;--mut:#6b7a70;--line:#e5e0d0;--glass:rgba(255,253,247,.85)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#eef6ef,var(--bg) 220px);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green2)}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:14px 2px 6px}
+#hdr{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;align-items:center;justify-content:space-between}
+#hdr .side{width:44px;display:flex;justify-content:center}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer}
+.logo img{width:42px;height:42px;border-radius:12px}
+.logo b{font-size:20px;color:var(--green)} .logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--red);font-weight:800}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.iconbtn svg{width:22px;height:22px}
+.badge{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 110px;animation:zoom .28s ease}
+@keyframes zoom{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--green),#0b6b43 60%,#128a57);color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(6,78,52,.28)}
+.hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 26%,transparent 27%);opacity:.9}
+.hero h1{margin:0 0 6px;font-size:25px;position:relative;z-index:1}.hero p{margin:0;opacity:.92;position:relative;z-index:1}
+.flag{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:16px;position:relative;z-index:1}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#00a651}
+.searchpill{display:flex;gap:8px;margin:14px 0}
+.searchpill input{border-radius:999px;padding-inline-start:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.btn{background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:13px 20px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.red{background:var(--red)}.btn.gold{background:var(--gold);color:#3a2b00}.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--line)}.btn.block{width:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chip.free.on{background:var(--red);border-color:var(--red)}
+h2.sec{font-size:19px;margin:22px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 4px 10px;text-align:center;box-shadow:0 4px 14px rgba(20,50,35,.05)}
+.cat .ic{width:48px;height:48px;margin:0 auto 6px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e7f4ec,#fdf3d7)}
+.cat svg{width:27px;height:27px}.cat b{font-size:12.5px;display:block;line-height:1.25}.cat span{font-size:11px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.catgrid{grid-template-columns:repeat(6,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:start;box-shadow:0 6px 18px rgba(20,50,35,.06);padding:0;width:100%}
+.card .ph{aspect-ratio:4/3;background:linear-gradient(145deg,#dcefe2,#f7ead0);position:relative;display:grid;place-items:center;color:var(--green)}
+.card .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.card .bd{padding:10px 12px 12px}.card h3{margin:0 0 4px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-weight:900;color:var(--green);font-size:16px}.price.free{color:var(--red)}
+.meta{font-size:12px;color:var(--mut);margin-top:3px}
+.tag{position:absolute;top:9px;inset-inline-start:9px;z-index:2;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;color:#fff;background:var(--green2)}
+.tag.free{background:var(--red)}.tag.used{background:#8a6d1a}.tag.sold{background:#444}.tag.reserved{background:#b26a00}
+.favbtn{position:absolute;top:7px;inset-inline-end:7px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.favbtn svg{width:20px;height:20px}.favbtn.on svg{fill:var(--red);stroke:var(--red)}
+.empty{text-align:center;padding:38px 18px;background:var(--card);border:1.5px dashed var(--line);border-radius:24px;color:var(--mut)}
+.empty .big{font-size:44px;margin-bottom:8px}
+#nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:12px;max-width:640px;margin:auto;z-index:60;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:26px;display:flex;padding:7px;box-shadow:0 16px 40px rgba(10,40,25,.18)}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);padding:6px 0;border-radius:18px;position:relative}
+#nav button.on{color:var(--green);background:#e9f4ec}
+#nav svg{width:24px;height:24px}
+#nav .sell{flex:0 0 62px}
+#nav .sell i{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:linear-gradient(145deg,var(--red),#b80f18);color:#fff;display:grid;place-items:center;font-size:30px;font-style:normal;box-shadow:0 10px 24px rgba(224,30,38,.4);border:3px solid #fff}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:none}
+.gal img,.gal .noimg{flex:0 0 100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;scroll-snap-align:start;background:linear-gradient(145deg,#dcefe2,#f7ead0);display:grid;place-items:center;font-size:60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1}
+.avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#dcefe2;display:grid;place-items:center;font-weight:900;color:var(--green);font-size:20px;flex:0 0 auto;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.menu button,.menu a{display:flex;width:100%;align-items:center;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:700;text-align:start;color:inherit;text-decoration:none}
+.menu svg{width:23px;height:23px;color:var(--green)}
+.photos{display:flex;gap:9px;flex-wrap:wrap}
+.photos .p{width:86px;height:86px;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photos .p img{width:100%;height:100%;object-fit:cover}
+.photos .p button{position:absolute;top:3px;inset-inline-end:3px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff}
+.drop{border:2px dashed #b9d4c2;border-radius:18px;padding:22px;text-align:center;color:var(--mut);background:#f2f8f3;font-weight:700}
+.seg{display:flex;background:#eee9da;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px;border-radius:999px;font-weight:800;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--green);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.seg button.on.free{background:var(--red);color:#fff}
+#dlg{position:fixed;inset:0;z-index:100;background:rgba(8,30,20,.45);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+#dlg .box{background:var(--glass);backdrop-filter:blur(22px);border-radius:26px;padding:22px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:zoom .22s}
+#toast{position:fixed;bottom:104px;inset-inline:0;margin:auto;width:fit-content;max-width:90%;z-index:120;background:#123528;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;display:none;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:center}
+.map{position:relative;height:340px;border-radius:22px;overflow:hidden;background:#dce8dc;border:1px solid var(--line);touch-action:none}
+.map img.tile{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none}
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:5;background:var(--green);color:#fff;font-weight:900;font-size:12px;padding:5px 9px;border-radius:999px 999px 999px 4px;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap}
+.pin.free{background:var(--red)}.pin.me{background:var(--gold);color:#3a2b00}
+.mapctl{position:absolute;z-index:6;inset-inline-end:10px;top:10px;display:flex;flex-direction:column;gap:7px}
+.mapctl button{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.94);font-size:20px;font-weight:900;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.chatlist button{display:flex;gap:12px;width:100%;text-align:start;padding:13px 4px;border-bottom:1px solid var(--line);align-items:center}
+.msgs{display:flex;flex-direction:column;gap:8px;padding:6px 0 90px}
+.msg{max-width:78%;padding:10px 14px;border-radius:19px;background:#fff;border:1px solid var(--line);align-self:flex-start;word-break:break-word}
+.msg.mine{align-self:flex-end;background:var(--green);color:#fff;border-color:var(--green)}
+.msg img{max-width:220px;border-radius:13px;display:block}
+.msg small{display:block;opacity:.65;font-size:10.5px;margin-top:4px}
+.typing{display:flex;gap:4px;padding:12px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--green2);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.composer{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline:12px;max-width:700px;margin:auto;display:flex;gap:8px;z-index:55}
+.composer input{border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.13)}
+.ann{background:linear-gradient(135deg,#fff6da,#ffeeb8);border:1px solid #ecd88a;border-radius:18px;padding:13px 16px;margin-top:12px}
+.demo{background:#123528;color:#ffe9a8;text-align:center;font-size:12.5px;font-weight:700;padding:7px 12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat b{font-size:23px;color:var(--green);display:block}
+.tblrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.small{font-size:12.5px;color:var(--mut)} .danger{color:var(--red);font-weight:800}
+.backbtn{font-weight:900;color:var(--green);padding:6px 0;font-size:16px}
+</style></head><body>
+<div id="demobar"></div>
+<header id="hdr"></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="dlg"><div class="box" id="dlgbox"></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* Kurd Kala v1.0 — backend config: fill after creating the dedicated Supabase
+   project and running kurd-kala-setup.sql. Empty = on-device demo mode. */
+const CFG_DEFAULT={url:"",key:""};
+const CFG=Object.assign({},CFG_DEFAULT,JSON.parse(localStorage.getItem("kk_cfg")||"{}"));
+const REMOTE=!!(CFG.url&&CFG.key);
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"id"+Date.now()+Math.random().toString(16).slice(2);
+const I18N={
+ku:{dir:"rtl",app:"کورد کاڵا",tag:"بازاڕی کوردستان",hero:"بکڕە، بفرۆشە، بەخۆڕایی ببەخشە",herop:"کاڵای نوێ، دەستی دوو و بەخۆڕایی — لە هەموو کوردستان و عێراق",search:"گەڕان بۆ کاڵا…",home:"سەرەکی",map:"ماپ",sell:"بفرۆشە",chat:"چات",profile:"هەژمار",cats:"بەشەکان",free:"بەخۆڕایی",new:"نوێ",used:"دەستی دوو",all:"هەموو",latest:"نوێترین کاڵاکان",seeall:"هەمووی ببینە",empty:"هێشتا هیچ کاڵایەک نییە",empty2:"یەکەم کەس بە کاڵا دابنێیت!",post:"کاڵا دابنێ",price:"نرخ",neg:"قابیلی گفتوگۆیە",fixed:"نرخی جێگیر",title:"ناونیشان",cat:"بەش",cond:"دۆخ",desc:"وەسف",city:"شار",photos:"وێنەکان (تا ٨)",addphoto:"وێنە زیاد بکە یان ڕایبکێشە",delivery:"گەیاندن",pickup:"وەرگرتن لە شوێن",deliv:"گەیاندن هەیە",both:"هەردووکیان",contact:"پەیوەندی",chatonly:"تەنها چات",showphone:"ژمارە پیشان بدە",showemail:"ئیمێڵ پیشان بدە",showboth:"هەردووکیان پیشان بدە",exact:"شوێنی ورد پیشان بدە",approx:"شوێنی نزیک پیشان دەدرێت (پاراستنی تایبەتمەندی)",publish:"بڵاوبکەرەوە",save:"پاشەکەوت بکە",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",name:"ناو",email:"ئیمێڵ",phone:"ژمارەی مۆبایل",pass:"وشەی نهێنی",logout:"دەرچوون",my:"کاڵاکانی من",favs:"دڵخوازەکان",settings:"ڕێکخستنەکان",lang:"زمان",chatseller:"چات لەگەڵ فرۆشیار",seller:"فرۆشیار",member:"ئەندام لە",listings:"کاڵا",similar:"کاڵای هاوشێوە",safety:"ئامۆژگاری سەلامەتی",safety2:"لە شوێنی گشتی یەکتر ببینن، کاڵاکە بپشکنە پێش پارەدان، هەرگیز پێشوەختە پارە مەنێرە.",report:"ڕاپۆرت",block:"بلۆک بکە",share:"هاوبەش بکە",sold:"فرۆشرا",reserved:"حجزکرا",active:"چالاک",edit:"دەستکاری",del:"سڕینەوە",renew:"نوێکردنەوە",filters:"فلتەر",min:"کەمترین نرخ",max:"زۆرترین نرخ",sort:"ڕیزکردن",newest:"نوێترین",cheap:"هەرزانترین",near:"نزیکترین",radius:"مەودا (کم)",myloc:"شوێنی من",pickloc:"شوێن هەڵبژێرە لە ماپ",send:"بنێرە",type:"پەیام بنووسە…",typing:"دەنووسێت…",notif:"ئاگادارییەکان",none:"هیچ نییە",welcome:"بەخێربێیت",guest:"میوان",loginneed:"بۆ ئەمە دەبێت بچیتە ژوورەوە",err:"هەڵەیەک ڕوویدا",exists:"ئەم هەژمارە پێشتر هەیە",autherr:"زانیارییەکان هەڵەن",done:"تەواو بوو ✓",confirm:"دڵنیایت؟",yes:"بەڵێ",no:"نەخێر",exit:"دەرچوون لە بەرنامە؟",exitb:"دەرچوون",stay:"مانەوە",demo:"دۆخی تاقیکردنەوە — داتاکان تەنها لەم ئامێرەدان تا سێرڤەرەکە دەبەسترێت",admin:"بەڕێوەبەرایەتی",views:"بینین",freebadge:"بەخۆڕایی 🎁",currency:"دراو",or:"یان",withphone:"بە ژمارە",withemail:"بە ئیمێڵ",profilephoto:"وێنەی پڕۆفایل",ann:"ڕاگەیاندن",users:"بەکارهێنەر",reports:"ڕاپۆرتەکان",feature:"تایبەت بکە",ban:"بلۆک",unban:"هەڵوەشاندنەوەی بلۆک",resolve:"چارەسەر کرا",social:"لینکەکانی سۆشیاڵ / پەیوەندی",backend:"بەستنی سێرڤەر (Supabase)",backend2:"URL و anon key دابنێ دوای دروستکردنی پڕۆژەکە و ڕاکردنی SQL",setpass:"وشەی نهێنی بەڕێوەبەر دابنێ",setpass2:"یەکەم جارە — وشەیەکی بەهێز هەڵبژێرە (٨+ پیت)",searchplace:"گەڕان بۆ شار / شوێن…",results:"ئەنجامەکان",km:"کم",ago:"پێشتر",today:"ئەمڕۆ"},
+ar:{dir:"rtl",app:"كورد كالا",tag:"سوق كوردستان",hero:"اشترِ، بِع، تبرّع مجاناً",herop:"جديد ومستعمل ومجاني — في كل كوردستان والعراق",search:"ابحث عن سلعة…",home:"الرئيسية",map:"الخريطة",sell:"بِع",chat:"المحادثة",profile:"حسابي",cats:"الأقسام",free:"مجاني",new:"جديد",used:"مستعمل",all:"الكل",latest:"أحدث السلع",seeall:"عرض الكل",empty:"لا توجد سلع بعد",empty2:"كن أول من ينشر!",post:"انشر سلعة",price:"السعر",neg:"قابل للتفاوض",fixed:"سعر ثابت",title:"العنوان",cat:"القسم",cond:"الحالة",desc:"الوصف",city:"المدينة",photos:"الصور (حتى ٨)",addphoto:"أضف صوراً أو اسحبها",delivery:"التوصيل",pickup:"استلام من المكان",deliv:"يوجد توصيل",both:"كلاهما",contact:"التواصل",chatonly:"محادثة فقط",showphone:"إظهار الرقم",showemail:"إظهار الإيميل",showboth:"إظهار كليهما",exact:"إظهار الموقع الدقيق",approx:"يظهر موقع تقريبي (حماية الخصوصية)",publish:"انشر",save:"حفظ",login:"تسجيل الدخول",register:"إنشاء حساب",name:"الاسم",email:"الإيميل",phone:"رقم الهاتف",pass:"كلمة المرور",logout:"تسجيل الخروج",my:"سلعي",favs:"المفضلة",settings:"الإعدادات",lang:"اللغة",chatseller:"محادثة البائع",seller:"البائع",member:"عضو منذ",listings:"سلعة",similar:"سلع مشابهة",safety:"نصائح السلامة",safety2:"تقابلا في مكان عام، افحص السلعة قبل الدفع، لا ترسل مالاً مقدماً أبداً.",report:"إبلاغ",block:"حظر",share:"مشاركة",sold:"تم البيع",reserved:"محجوز",active:"نشط",edit:"تعديل",del:"حذف",renew:"تجديد",filters:"التصفية",min:"أقل سعر",max:"أعلى سعر",sort:"الترتيب",newest:"الأحدث",cheap:"الأرخص",near:"الأقرب",radius:"النطاق (كم)",myloc:"موقعي",pickloc:"اختر الموقع على الخريطة",send:"إرسال",type:"اكتب رسالة…",typing:"يكتب…",notif:"الإشعارات",none:"لا شيء",welcome:"أهلاً بك",guest:"ضيف",loginneed:"يجب تسجيل الدخول",err:"حدث خطأ",exists:"الحساب موجود مسبقاً",autherr:"بيانات غير صحيحة",done:"تم ✓",confirm:"هل أنت متأكد؟",yes:"نعم",no:"لا",exit:"الخروج من التطبيق؟",exitb:"خروج",stay:"بقاء",demo:"وضع التجربة — البيانات على هذا الجهاز فقط حتى ربط الخادم",admin:"الإدارة",views:"مشاهدة",freebadge:"مجاني 🎁",currency:"العملة",or:"أو",withphone:"برقم الهاتف",withemail:"بالإيميل",profilephoto:"صورة الملف",ann:"إعلان",users:"المستخدمون",reports:"البلاغات",feature:"تمييز",ban:"حظر",unban:"رفع الحظر",resolve:"تم الحل",social:"روابط التواصل",backend:"ربط الخادم (Supabase)",backend2:"ضع URL و anon key بعد إنشاء المشروع وتشغيل SQL",setpass:"تعيين كلمة مرور الإدارة",setpass2:"أول مرة — اختر كلمة قوية (٨+ أحرف)",searchplace:"ابحث عن مدينة…",results:"النتائج",km:"كم",ago:"قبل",today:"اليوم"},
+en:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKET",hero:"Buy, sell, give for free",herop:"New, second-hand and free goods — across Kurdistan & Iraq",search:"Search goods…",home:"Home",map:"Map",sell:"Sell",chat:"Chat",profile:"Profile",cats:"Categories",free:"Free",new:"New",used:"Used",all:"All",latest:"Latest listings",seeall:"See all",empty:"No listings yet",empty2:"Be the first to post!",post:"Post a listing",price:"Price",neg:"Negotiable",fixed:"Fixed price",title:"Title",cat:"Category",cond:"Condition",desc:"Description",city:"City",photos:"Photos (up to 8)",addphoto:"Add photos or drag & drop",delivery:"Delivery",pickup:"Pickup",deliv:"Delivery available",both:"Both",contact:"Contact",chatonly:"Chat only",showphone:"Show phone",showemail:"Show email",showboth:"Show both",exact:"Show exact location",approx:"Approximate area shown (privacy)",publish:"Publish",save:"Save",login:"Log in",register:"Create account",name:"Name",email:"Email",phone:"Phone number",pass:"Password",logout:"Log out",my:"My listings",favs:"Favorites",settings:"Settings",lang:"Language",chatseller:"Chat with seller",seller:"Seller",member:"Member since",listings:"listings",similar:"Similar listings",safety:"Safety tips",safety2:"Meet in a public place, inspect before paying, never send money in advance.",report:"Report",block:"Block",share:"Share",sold:"Sold",reserved:"Reserved",active:"Active",edit:"Edit",del:"Delete",renew:"Renew",filters:"Filters",min:"Min price",max:"Max price",sort:"Sort",newest:"Newest",cheap:"Cheapest",near:"Nearest",radius:"Radius (km)",myloc:"My location",pickloc:"Pick location on map",send:"Send",type:"Type a message…",typing:"typing…",notif:"Notifications",none:"Nothing here",welcome:"Welcome",guest:"Guest",loginneed:"Please log in first",err:"Something went wrong",exists:"Account already exists",autherr:"Wrong details",done:"Done ✓",confirm:"Are you sure?",yes:"Yes",no:"No",exit:"Exit the app?",exitb:"Exit",stay:"Stay",demo:"Demo mode — data stays on this device until the server is connected",admin:"Admin",views:"views",freebadge:"FREE 🎁",currency:"Currency",or:"or",withphone:"With phone",withemail:"With email",profilephoto:"Profile photo",ann:"Announcement",users:"Users",reports:"Reports",feature:"Feature",ban:"Ban",unban:"Unban",resolve:"Resolve",social:"Social / contact links",backend:"Server connection (Supabase)",backend2:"Paste URL + anon key after creating the project and running the SQL",setpass:"Set admin password",setpass2:"First time — choose a strong password (8+ chars)",searchplace:"Search city / place…",results:"Results",km:"km",ago:"ago",today:"Today"},
+de:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKT",hero:"Kaufen, verkaufen, verschenken",herop:"Neu, gebraucht und kostenlos — in ganz Kurdistan & Irak",search:"Artikel suchen…",home:"Start",map:"Karte",sell:"Verkaufen",chat:"Chat",profile:"Profil",cats:"Kategorien",free:"Kostenlos",new:"Neu",used:"Gebraucht",all:"Alle",latest:"Neueste Anzeigen",seeall:"Alle ansehen",empty:"Noch keine Anzeigen",empty2:"Sei der Erste!",post:"Anzeige aufgeben",price:"Preis",neg:"Verhandelbar",fixed:"Festpreis",title:"Titel",cat:"Kategorie",cond:"Zustand",desc:"Beschreibung",city:"Stadt",photos:"Fotos (bis 8)",addphoto:"Fotos hinzufügen oder ziehen",delivery:"Lieferung",pickup:"Abholung",deliv:"Lieferung möglich",both:"Beides",contact:"Kontakt",chatonly:"Nur Chat",showphone:"Nummer zeigen",showemail:"E-Mail zeigen",showboth:"Beides zeigen",exact:"Genauen Standort zeigen",approx:"Ungefähre Gegend (Privatsphäre)",publish:"Veröffentlichen",save:"Speichern",login:"Anmelden",register:"Konto erstellen",name:"Name",email:"E-Mail",phone:"Telefonnummer",pass:"Passwort",logout:"Abmelden",my:"Meine Anzeigen",favs:"Favoriten",settings:"Einstellungen",lang:"Sprache",chatseller:"Mit Verkäufer chatten",seller:"Verkäufer",member:"Mitglied seit",listings:"Anzeigen",similar:"Ähnliche Anzeigen",safety:"Sicherheitstipps",safety2:"An öffentlichem Ort treffen, vor Zahlung prüfen, nie Vorkasse senden.",report:"Melden",block:"Blockieren",share:"Teilen",sold:"Verkauft",reserved:"Reserviert",active:"Aktiv",edit:"Bearbeiten",del:"Löschen",renew:"Erneuern",filters:"Filter",min:"Min. Preis",max:"Max. Preis",sort:"Sortieren",newest:"Neueste",cheap:"Günstigste",near:"Nächste",radius:"Radius (km)",myloc:"Mein Standort",pickloc:"Standort auf Karte wählen",send:"Senden",type:"Nachricht schreiben…",typing:"schreibt…",notif:"Mitteilungen",none:"Nichts hier",welcome:"Willkommen",guest:"Gast",loginneed:"Bitte zuerst anmelden",err:"Etwas ist schiefgelaufen",exists:"Konto existiert bereits",autherr:"Falsche Daten",done:"Fertig ✓",confirm:"Bist du sicher?",yes:"Ja",no:"Nein",exit:"App verlassen?",exitb:"Verlassen",stay:"Bleiben",demo:"Demo-Modus — Daten nur auf diesem Gerät, bis der Server verbunden ist",admin:"Admin",views:"Aufrufe",freebadge:"KOSTENLOS 🎁",currency:"Währung",or:"oder",withphone:"Mit Telefon",withemail:"Mit E-Mail",profilephoto:"Profilfoto",ann:"Ankündigung",users:"Nutzer",reports:"Meldungen",feature:"Hervorheben",ban:"Sperren",unban:"Entsperren",resolve:"Erledigt",social:"Social-/Kontaktlinks",backend:"Serververbindung (Supabase)",backend2:"URL + anon key nach Projektanlage und SQL einfügen",setpass:"Admin-Passwort setzen",setpass2:"Erstes Mal — starkes Passwort (8+ Zeichen)",searchplace:"Stadt / Ort suchen…",results:"Ergebnisse",km:"km",ago:"vor",today:"Heute"}};
+let LANG=localStorage.getItem("kk_lang")||"ku";
+const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+const ICONS={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".25"/><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" fill="currentColor" opacity=".25"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2" fill="none"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z" fill="currentColor" opacity=".25"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+user:'<circle cx="12" cy="8" r="4" fill="currentColor" opacity=".3"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="currentColor" opacity=".55"/>',
+bell:'<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z" fill="currentColor" opacity=".3"/><circle cx="12" cy="20.5" r="1.8" fill="currentColor"/>',
+heart:'<path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.8 5.2 5 7.7 5c1.7 0 3.3.9 4.3 2.4C13 5.9 14.6 5 16.3 5 18.8 5 21 6.8 21 9.6c0 3.7-3 6.9-9 10.9z" fill="none" stroke="currentColor" stroke-width="2"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="currentColor" opacity=".3"/><rect x="10.5" y="18.5" width="3" height="1.6" rx=".8" fill="currentColor"/>',
+car:'<path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16v4h-2.5v-2h-11v2H4z" fill="currentColor" opacity=".35"/><circle cx="7.5" cy="16.5" r="1.6" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1.6" fill="currentColor"/>',
+sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3z" fill="currentColor" opacity=".35"/>',
+shirt:'<path d="M8 4L3 8l2.5 3L8 9.5V20h8V9.5L18.5 11 21 8l-5-4a4 4 0 0 1-8 0z" fill="currentColor" opacity=".35"/>',
+baby:'<circle cx="12" cy="9" r="5" fill="currentColor" opacity=".3"/><path d="M9 5.5c.5-2 2.5-3 4-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M6 21c1-3.5 3.2-5 6-5s5 1.5 6 5" fill="currentColor" opacity=".55"/>',
+game:'<rect x="2.5" y="7" width="19" height="11" rx="5.5" fill="currentColor" opacity=".3"/><path d="M8 10.5v4M6 12.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18.5" cy="14" r="1.3" fill="currentColor"/>',
+book:'<path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2z" fill="currentColor" opacity=".3"/><path d="M4 18a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2"/>',
+paw:'<ellipse cx="12" cy="15.5" rx="4.5" ry="3.8" fill="currentColor" opacity=".45"/><circle cx="5.5" cy="10" r="2" fill="currentColor" opacity=".6"/><circle cx="9.5" cy="6.5" r="2.1" fill="currentColor" opacity=".6"/><circle cx="14.5" cy="6.5" r="2.1" fill="currentColor" opacity=".6"/><circle cx="18.5" cy="10" r="2" fill="currentColor" opacity=".6"/>',
+tool:'<path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1 2.4 2.4 1 2.9-2.9a4 4 0 0 1-5.2 5.3L8 21.3a2 2 0 0 1-2.8-2.8z" fill="currentColor" opacity=".4"/>',
+gift:'<rect x="3.5" y="8" width="17" height="4" fill="currentColor" opacity=".45"/><path d="M5.5 12v8.5h13V12M12 8v12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8c-4 0-5-4.5-2.5-5C11.5 2.6 12 6 12 8zm0 0c4 0 5-4.5 2.5-5C12.5 2.6 12 6 12 8z" fill="currentColor" opacity=".6"/>',
+box:'<path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z" fill="currentColor" opacity=".3"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2"/>',
+gear:'<circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+globe:'<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".25"/><path d="M3 12h18M12 3c2.8 2.6 4 5.7 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.7-4-9s1.2-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/>'};
+const icon=(n,c="")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.box}</svg>`;
+const CATS=[
+{id:"electronics",ic:"phone",ku:"مۆبایل و ئەلیکترۆنی",ar:"هواتف وإلكترونيات",en:"Phones & Electronics",de:"Handys & Elektronik"},
+{id:"vehicles",ic:"car",ku:"ئۆتۆمبێل و ئامێر",ar:"سيارات ومركبات",en:"Cars & Vehicles",de:"Autos & Fahrzeuge"},
+{id:"home",ic:"sofa",ku:"ماڵ و کەلوپەل",ar:"المنزل والأثاث",en:"Home & Furniture",de:"Haus & Möbel"},
+{id:"clothing",ic:"shirt",ku:"جلوبەرگ",ar:"ملابس",en:"Clothing",de:"Kleidung"},
+{id:"kids",ic:"baby",ku:"منداڵ و بێبی",ar:"أطفال ورضّع",en:"Kids & Baby",de:"Kinder & Baby"},
+{id:"sports",ic:"game",ku:"وەرزش و یاری",ar:"رياضة وألعاب",en:"Sports & Games",de:"Sport & Spiele"},
+{id:"books",ic:"book",ku:"کتێب و خوێندن",ar:"كتب ودراسة",en:"Books & Study",de:"Bücher & Lernen"},
+{id:"animals",ic:"paw",ku:"ئاژەڵ",ar:"حيوانات",en:"Animals",de:"Tiere"},
+{id:"services",ic:"tool",ku:"خزمەتگوزاری",ar:"خدمات",en:"Services",de:"Dienstleistungen"},
+{id:"free",ic:"gift",ku:"بەخۆڕایی ببەخشە",ar:"تبرع مجاني",en:"Free / Giveaway",de:"Verschenken"},
+{id:"other",ic:"box",ku:"هیتر",ar:"أخرى",en:"Other",de:"Sonstiges"}];
+const catName=id=>{const c=CATS.find(x=>x.id===id);return c?c[LANG]||c.en:id};
+const PLACES=[["هەولێر Erbil",36.19,44.01],["سلێمانی Sulaymaniyah",35.56,45.43],["دهۆک Duhok",36.86,42.99],["هەڵەبجە Halabja",35.18,45.99],["کەرکوک Kirkuk",35.47,44.39],["زاخۆ Zakho",37.14,42.68],["سۆران Soran",36.65,44.54],["ڕانیە Ranya",36.25,44.88],["کۆیە Koya",36.08,44.63],["شەقڵاوە Shaqlawa",36.40,44.32],["ئاکرێ Akre",36.74,43.89],["ئامێدی Amedi",37.09,43.49],["چەمچەماڵ Chamchamal",35.53,44.83],["کەلار Kalar",34.63,45.32],["دەربەندیخان Darbandikhan",35.11,45.69],["پێنجوێن Penjwen",35.62,45.95],["سەید سادق Said Sadiq",35.35,45.87],["دووکان Dokan",35.95,44.95],["خانەقین Khanaqin",34.35,45.39],["بەغدا Baghdad",33.31,44.36],["بەسرە Basra",30.51,47.78],["موسڵ Mosul",36.34,43.13],["نجەف Najaf",32.0,44.33],["کەربەلا Karbala",32.62,44.02],["هیلە Hillah",32.47,44.43],["ناسریە Nasiriyah",31.05,46.26],["ئەممارە Amarah",31.84,47.15],["دیوانیە Diwaniyah",31.99,44.92],["کووت Kut",32.51,45.82],["رامادی Ramadi",33.42,43.30],["تکریت Tikrit",34.61,43.68],["سامەڕا Samarra",34.20,43.87],["بەعقوبە Baqubah",33.75,44.64],["فەلوجە Fallujah",33.35,43.78],["کوردستانی ئێران Sanandaj",35.31,47.0],["کرماشان Kermanshah",34.31,47.07],["مەهاباد Mahabad",36.76,45.72],["ورمێ Urmia",37.55,45.07],["ئامەد Diyarbakir",37.91,40.24],["قامیشلۆ Qamishli",37.05,41.22],["بەرلین Berlin",52.52,13.40],["میونخ Munich",48.14,11.58],["هامبۆرگ Hamburg",53.55,9.99],["کۆڵن Cologne",50.94,6.96],["فرانکفۆرت Frankfurt",50.11,8.68],["شتوتگارت Stuttgart",48.78,9.18],["هانۆڤەر Hanover",52.37,9.73],["دۆرتمۆند Dortmund",51.51,7.47],["لەندەن London",51.51,-0.13],["ستۆکهۆڵم Stockholm",59.33,18.07]];
+const CODES=[["+964","IQ"],["+49","DE"],["+90","TR"],["+98","IR"],["+963","SY"],["+44","GB"],["+46","SE"],["+31","NL"],["+33","FR"],["+43","AT"],["+41","CH"],["+1","US/CA"],["+971","AE"],["+966","SA"],["+962","JO"],["+961","LB"],["+20","EG"],["+212","MA"],["+213","DZ"],["+216","TN"],["+218","LY"],["+249","SD"],["+967","YE"],["+968","OM"],["+974","QA"],["+973","BH"],["+965","KW"],["+93","AF"],["+92","PK"],["+91","IN"],["+39","IT"],["+34","ES"],["+30","GR"],["+47","NO"],["+45","DK"],["+358","FI"],["+32","BE"],["+352","LU"],["+353","IE"],["+351","PT"],["+48","PL"],["+420","CZ"],["+36","HU"],["+40","RO"],["+359","BG"],["+380","UA"],["+7","RU"],["+61","AU"],["+64","NZ"],["+81","JP"],["+82","KR"],["+86","CN"]];
+/* ---------- API layer: Supabase RPC when configured, else on-device demo ---------- */
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function db(){try{return JSON.parse(localStorage.getItem("kk_db"))||null}catch(e){return null}}
+function saveDb(d){localStorage.setItem("kk_db",JSON.stringify(d))}
+function freshDb(){return{accounts:[],sessions:{},listings:[],favs:[],convs:[],msgs:[],typing:{},blocks:[],reports:[],notifs:[],anns:[],settings:{},adminHash:null}}
+const now=()=>new Date().toISOString();
+function pubListing(d,l,me,adm){const s=d.accounts.find(a=>a.id===l.owner_id)||{};
+ const approx=v=>v==null?null:(l.exact_location||l.owner_id===me||adm?v:Math.round(v*100)/100);
+ return{...l,lat:approx(l.lat),lng:approx(l.lng),fav:d.favs.some(f=>f[0]===me&&f[1]===l.id),
+ seller:{id:s.id,name:s.name,photo:s.photo,city:s.city,created_at:s.created_at,rating:s.rating||0,rating_count:s.rating_count||0,
+ listings:d.listings.filter(x=>x.owner_id===s.id&&x.status==="active").length,
+ phone:(l.owner_id===me||adm||["phone","both"].includes(l.contact_pref))?s.phone:null,
+ email:(l.owner_id===me||adm||["email","both"].includes(l.contact_pref))?s.email:null}}}
+async function localApi(action,p,token){
+ let d=db()||freshDb();const sess=token?d.sessions[await sha(token)]:null;
+ const me=sess&&!sess.admin?sess.id:null, adm=!!(sess&&sess.admin);
+ const meAcc=d.accounts.find(a=>a.id===me);
+ if(meAcc&&meAcc.banned)return{ok:false,error:"banned"};
+ const dist=(a,b,c,e)=>6371*Math.acos(Math.min(1,Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.cos((e-b)*Math.PI/180)+Math.sin(a*Math.PI/180)*Math.sin(c*Math.PI/180)));
+ let r={ok:false,error:"unknown"};
+ if(action==="bootstrap"){const counts={};d.listings.filter(l=>l.status==="active").forEach(l=>counts[l.category]=(counts[l.category]||0)+1);
+  r={ok:true,settings:d.settings,admin_set:!!d.adminHash,announcements:d.anns.slice(-5).reverse(),counts,total:d.listings.filter(l=>l.status==="active").length}}
+ else if(action==="register"){
+  if(!p.name||p.name.length<2||!p.password||p.password.length<6||(!p.email&&!p.phone))r={ok:false,error:"invalid"};
+  else if(d.accounts.some(a=>(p.email&&a.email===p.email.toLowerCase())||(p.phone&&a.phone===p.phone)))r={ok:false,error:"exists"};
+  else{const a={id:uid(),name:p.name.slice(0,60),email:p.email?p.email.toLowerCase():null,phone:p.phone||null,city:p.city||"",photo:p.photo||null,pass:await sha(p.password),banned:false,created_at:now()};d.accounts.push(a);
+   const tok=uid()+uid();d.sessions[await sha(tok)]={id:a.id};r={ok:true,token:tok,me:{id:a.id,name:a.name,email:a.email,phone:a.phone,photo:a.photo,city:a.city}}}}
+ else if(action==="login"){const a=d.accounts.find(x=>x.email===String(p.id).toLowerCase()||x.phone===p.id);
+  if(!a||a.pass!==await sha(p.password||""))r={ok:false,error:"auth"};
+  else if(a.banned)r={ok:false,error:"banned"};
+  else{const tok=uid()+uid();d.sessions[await sha(tok)]={id:a.id};r={ok:true,token:tok,me:{id:a.id,name:a.name,email:a.email,phone:a.phone,photo:a.photo,city:a.city}}}}
+ else if(action==="logout"){if(token)delete d.sessions[await sha(token)];r={ok:true}}
+ else if(action==="list_listings"){let items=d.listings.filter(l=>l.status==="active"
+   &&(!p.category||l.category===p.category)&&(!p.condition||l.condition===p.condition)&&(!p.city||l.city===p.city)
+   &&(!p.q||(l.title+" "+(l.description||"")).toLowerCase().includes(p.q.toLowerCase()))
+   &&(p.min==null||l.price>=p.min)&&(p.max==null||l.price<=p.max)
+   &&(p.lat==null||(l.lat!=null&&dist(p.lat,p.lng,l.lat,l.lng)<=(p.radius||50)))
+   &&!d.blocks.some(b=>b[0]===me&&b[1]===l.owner_id));
+  if(p.sort==="cheap")items.sort((a,b)=>a.price-b.price);
+  else if(p.sort==="near"&&p.lat!=null)items.sort((a,b)=>dist(p.lat,p.lng,a.lat||0,a.lng||0)-dist(p.lat,p.lng,b.lat||0,b.lng||0));
+  else items.sort((a,b)=>(b.featured-a.featured)||b.created_at.localeCompare(a.created_at));
+  r={ok:true,items:items.slice(0,p.limit||60).map(l=>pubListing(d,l,me,adm))}}
+ else if(action==="get_listing"){const l=d.listings.find(x=>x.id===p.id);
+  if(!l)r={ok:false,error:"notfound"};else{l.views=(l.views||0)+1;
+   r={ok:true,item:pubListing(d,l,me,adm),similar:d.listings.filter(x=>x.category===l.category&&x.id!==l.id&&x.status==="active").slice(0,6).map(x=>pubListing(d,x,me,adm))}}}
+ else if(action==="save_listing"){if(!me)r={ok:false,error:"auth"};
+  else if(!p.title||p.title.length<3)r={ok:false,error:"invalid"};
+  else{let l=p.id?d.listings.find(x=>x.id===p.id&&(x.owner_id===me||adm)):null;
+   const vals={title:p.title.slice(0,120),category:p.category,condition:p.condition,price:p.condition==="free"?0:Math.max(0,+p.price||0),
+    currency:p.currency||"IQD",negotiable:!!p.negotiable,description:(p.description||"").slice(0,4000),city:p.city||"",lat:p.lat,lng:p.lng,
+    exact_location:!!p.exact,delivery:p.delivery||"pickup",contact_pref:p.contact_pref||"chat",
+    photos:(p.photos||[]).filter(x=>x.startsWith("data:image/")&&x.length<600000).slice(0,8),updated_at:now()};
+   if(l)Object.assign(l,vals);else{l={id:uid(),owner_id:me,status:"active",featured:false,views:0,created_at:now(),...vals};d.listings.push(l)}
+   r={ok:true,item:pubListing(d,l,me,adm)}}}
+ else if(action==="delete_listing"){d.listings=d.listings.filter(l=>!(l.id===p.id&&(l.owner_id===me||adm)));r={ok:true}}
+ else if(action==="set_status"){const l=d.listings.find(x=>x.id===p.id&&(x.owner_id===me||adm));if(l&&["active","reserved","sold","hidden"].includes(p.status)){l.status=p.status;l.updated_at=now()}r={ok:true}}
+ else if(action==="toggle_fav"){if(!me)r={ok:false,error:"auth"};
+  else{const i=d.favs.findIndex(f=>f[0]===me&&f[1]===p.id);if(i>=0){d.favs.splice(i,1);r={ok:true,fav:false}}else{d.favs.push([me,p.id]);r={ok:true,fav:true}}}}
+ else if(action==="my_listings")r={ok:true,items:d.listings.filter(l=>l.owner_id===me).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(l=>pubListing(d,l,me,adm))};
+ else if(action==="favorites")r={ok:true,items:d.listings.filter(l=>d.favs.some(f=>f[0]===me&&f[1]===l.id)).map(l=>pubListing(d,l,me,adm))};
+ else if(action==="seller"){const a=d.accounts.find(x=>x.id===p.id);
+  r=a?{ok:true,seller:{id:a.id,name:a.name,photo:a.photo,city:a.city,created_at:a.created_at,rating:a.rating||0,rating_count:a.rating_count||0},
+   items:d.listings.filter(l=>l.owner_id===a.id&&l.status==="active").map(l=>pubListing(d,l,me,adm))}:{ok:false,error:"notfound"}}
+ else if(action==="update_profile"){if(!meAcc)r={ok:false,error:"auth"};
+  else{if(p.name)meAcc.name=p.name.slice(0,60);if(p.city!=null)meAcc.city=p.city;if(p.photo)meAcc.photo=p.photo;
+   r={ok:true,me:{id:meAcc.id,name:meAcc.name,email:meAcc.email,phone:meAcc.phone,photo:meAcc.photo,city:meAcc.city}}}}
+ else if(action==="start_chat"){const l=d.listings.find(x=>x.id===p.listing_id);
+  if(!me||!l||l.owner_id===me)r={ok:false,error:"invalid"};
+  else if(d.blocks.some(b=>(b[0]===me&&b[1]===l.owner_id)||(b[0]===l.owner_id&&b[1]===me)))r={ok:false,error:"blocked"};
+  else{let c=d.convs.find(x=>x.listing_id===l.id&&[x.a_id,x.b_id].includes(me)&&[x.a_id,x.b_id].includes(l.owner_id));
+   if(!c){c={id:uid(),listing_id:l.id,a_id:me,b_id:l.owner_id,created_at:now()};d.convs.push(c)}r={ok:true,conv_id:c.id}}}
+ else if(action==="chats"){if(!me)r={ok:false,error:"auth"};
+  else{const items=d.convs.filter(c=>c.a_id===me||c.b_id===me).map(c=>{const other=d.accounts.find(a=>a.id===(c.a_id===me?c.b_id:c.a_id))||{};
+    const ms=d.msgs.filter(m=>m.conv_id===c.id);const last=ms[ms.length-1];const l=d.listings.find(x=>x.id===c.listing_id);
+    return{id:c.id,listing_id:c.listing_id,listing_title:l?l.title:"",listing_photo:l&&l.photos?l.photos[0]:null,
+     other:{id:other.id,name:other.name,photo:other.photo},last:last?last.body:"",last_at:last?last.created_at:c.created_at,
+     unread:ms.filter(m=>m.sender_id!==me&&!m.read_at).length,
+     typing:!!(d.typing[c.id]&&d.typing[c.id].who!==me&&Date.now()-d.typing[c.id].at<6000)}})
+    .sort((a,b)=>String(b.last_at).localeCompare(String(a.last_at)));
+   r={ok:true,items,unread_total:items.reduce((s,x)=>s+x.unread,0)}}}
+ else if(action==="messages"){const c=d.convs.find(x=>x.id===p.conv_id&&(x.a_id===me||x.b_id===me));
+  if(!c)r={ok:false,error:"forbidden"};
+  else{d.msgs.forEach(m=>{if(m.conv_id===c.id&&m.sender_id!==me&&!m.read_at)m.read_at=now()});
+   r={ok:true,items:d.msgs.filter(m=>m.conv_id===c.id),typing:!!(d.typing[c.id]&&d.typing[c.id].who!==me&&Date.now()-d.typing[c.id].at<6000)}}}
+ else if(action==="send_message"){const c=d.convs.find(x=>x.id===p.conv_id&&(x.a_id===me||x.b_id===me));
+  if(!c)r={ok:false,error:"forbidden"};
+  else{const other=c.a_id===me?c.b_id:c.a_id;
+   if(d.blocks.some(b=>(b[0]===me&&b[1]===other)||(b[0]===other&&b[1]===me)))r={ok:false,error:"blocked"};
+   else{d.msgs.push({id:uid(),conv_id:c.id,sender_id:me,body:(p.body||"").slice(0,2000),image:p.image&&p.image.startsWith("data:image/")?p.image:null,read_at:null,created_at:now()});
+    d.notifs.push({id:uid(),account_id:other,kind:"chat",title:meAcc?meAcc.name:"",body:(p.body||"").slice(0,120),ref:c.id,read:false,created_at:now()});r={ok:true}}}}
+ else if(action==="typing"){d.typing[p.conv_id]={who:me,at:Date.now()};r={ok:true}}
+ else if(action==="block"){if(me&&!d.blocks.some(b=>b[0]===me&&b[1]===p.user_id))d.blocks.push([me,p.user_id]);r={ok:true}}
+ else if(action==="report"){if(!me)r={ok:false,error:"auth"};
+  else{d.reports.push({id:uid(),reporter:me,kind:p.kind,target_id:p.target_id,reason:p.reason||"",resolved:false,created_at:now()});r={ok:true}}}
+ else if(action==="notifications")r={ok:true,items:d.notifs.filter(n=>n.account_id===me).slice(-50).reverse(),unread:d.notifs.filter(n=>n.account_id===me&&!n.read).length};
+ else if(action==="mark_notif"){d.notifs.forEach(n=>{if(n.account_id===me)n.read=true});r={ok:true}}
+ else if(action==="admin_setup"){if(d.adminHash)r={ok:false,error:"exists"};
+  else if(!p.password||p.password.length<8)r={ok:false,error:"weak"};
+  else{d.adminHash=await sha(p.password);const tok=uid()+uid();d.sessions[await sha(tok)]={admin:true};r={ok:true,token:tok}}}
+ else if(action==="admin_login"){if(!d.adminHash)r={ok:false,error:"unset"};
+  else if(d.adminHash!==await sha(p.password||""))r={ok:false,error:"auth"};
+  else{const tok=uid()+uid();d.sessions[await sha(tok)]={admin:true};r={ok:true,token:tok}}}
+ else if(action.startsWith("admin_")){if(!adm)r={ok:false,error:"forbidden"};
+  else if(action==="admin_dashboard")r={ok:true,users:d.accounts.length,listings:d.listings.length,active:d.listings.filter(l=>l.status==="active").length,free:d.listings.filter(l=>l.condition==="free"&&l.status==="active").length,reports:d.reports.filter(x=>!x.resolved).length,chats:d.convs.length};
+  else if(action==="admin_users")r={ok:true,items:d.accounts.map(a=>({id:a.id,name:a.name,email:a.email,phone:a.phone,city:a.city,banned:a.banned,created_at:a.created_at}))};
+  else if(action==="admin_ban"){const a=d.accounts.find(x=>x.id===p.id);if(a)a.banned=!!p.banned;r={ok:true}}
+  else if(action==="admin_listings")r={ok:true,items:d.listings.map(l=>pubListing(d,l,null,true))};
+  else if(action==="admin_feature"){const l=d.listings.find(x=>x.id===p.id);if(l)l.featured=!!p.featured;r={ok:true}}
+  else if(action==="admin_reports")r={ok:true,items:[...d.reports].reverse()};
+  else if(action==="admin_resolve"){const x=d.reports.find(y=>y.id===p.id);if(x)x.resolved=true;r={ok:true}}
+  else if(action==="admin_announce"){d.anns.push({id:uid(),title:p.title,body:p.body,created_at:now()});
+   d.accounts.forEach(a=>d.notifs.push({id:uid(),account_id:a.id,kind:"announce",title:p.title,body:p.body,read:false,created_at:now()}));r={ok:true}}
+  else if(action==="admin_settings"){d.settings=p.data||{};r={ok:true}}}
+ saveDb(d);return r;
+}
+async function api(action,payload={}){
+ const token=localStorage.getItem("kk_token")||null;
+ if(!REMOTE)return localApi(action,payload,token);
+ try{const res=await fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/app_api",{method:"POST",
+  headers:{"Content-Type":"application/json",apikey:CFG.key,Authorization:"Bearer "+CFG.key},
+  body:JSON.stringify({p_action:action,p_payload:payload,p_token:token})});
+  if(!res.ok)return{ok:false,error:"server"};return await res.json();
+ }catch(e){return{ok:false,error:"network"}}
+}
+/* ---------- state & chrome ---------- */
+let ME=JSON.parse(localStorage.getItem("kk_me")||"null");
+let BOOT={settings:{},counts:{},announcements:[],admin_set:false};
+let STACK=[],CUR={view:"home"},unreadChat=0,unreadNotif=0,pollTimer=null,logoTaps=0;
+const LOGO="icon-192.png";
+function toast(m){const el=$("#toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2600)}
+function dlg(html){$("#dlgbox").innerHTML=html;$("#dlg").style.display="grid"}
+function closeDlg(){$("#dlg").style.display="none"}
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeDlg()});
+function confirmDlg(msg,onYes){dlg(`<h3 style="margin:0 0 8px">${esc(t("confirm"))}</h3><p class="small">${esc(msg)}</p>
+ <div class="row" style="margin-top:16px"><button class="btn ghost grow" onclick="closeDlg()">${t("no")}</button>
+ <button class="btn red grow" id="dyes">${t("yes")}</button></div>`);
+ $("#dyes").onclick=()=>{closeDlg();onYes()}}
+function priceHtml(l){if(l.condition==="free"||+l.price===0)return`<span class="price free">${t("freebadge")}</span>`;
+ const cur={IQD:"د.ع",USD:"$",EUR:"€"}[l.currency]||l.currency;
+ return`<span class="price">${Number(l.price).toLocaleString()} ${cur}</span>${l.negotiable?` <span class="small">· ${t("neg")}</span>`:""}`}
+function condTag(l){if(l.status==="sold")return`<span class="tag sold">${t("sold")}</span>`;
+ if(l.status==="reserved")return`<span class="tag reserved">${t("reserved")}</span>`;
+ return`<span class="tag ${l.condition}">${t(l.condition==="free"?"free":l.condition)}</span>`}
+function cardHtml(l){const ph=l.photos&&l.photos[0];
+ return`<div class="card" role="button" onclick="go('detail',{id:'${l.id}'})"><div class="ph">${condTag(l)}
+ ${ph?`<img src="${ph}" alt="">`:`<span style="font-size:52px">${l.condition==="free"?"🎁":"🛍️"}</span>`}
+ <button class="favbtn ${l.fav?"on":""}" onclick="event.stopPropagation();toggleFav('${l.id}',this)">${icon("heart")}</button></div>
+ <div class="bd"><h3>${esc(l.title)}</h3>${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))}</div></div></div>`}
+async function toggleFav(id,btn){if(!ME){toast(t("loginneed"));go("auth");return}
+ const r=await api("toggle_fav",{id});if(r.ok&&btn)btn.classList.toggle("on",r.fav)}
+function emptyHtml(){return`<div class="empty"><div class="big">🛍️</div><b>${t("empty")}</b><p>${t("empty2")}</p>
+ <button class="btn red" onclick="go('post')">+ ${t("post")}</button></div>`}
+function renderChrome(){
+ document.documentElement.lang=LANG==="ku"?"ckb":LANG;document.documentElement.dir=I18N[LANG].dir;
+ $("#demobar").innerHTML=REMOTE?"":`<div class="demo">⚠️ ${t("demo")}</div>`;
+ $("#hdr").innerHTML=`<div class="side"></div>
+  <div class="logo" onclick="logoTap()"><img src="${LOGO}" alt=""><span><b>${t("app")}</b><small>${t("tag")}</small></span></div>
+  <div class="side"><button class="iconbtn" onclick="go('notif')" aria-label="${t("notif")}">${icon("bell")}${unreadNotif?`<span class="badge">${unreadNotif}</span>`:""}</button></div>`;
+ const v=CUR.view;
+ const navBtn=(view,ic,label)=>`<button class="${v===view?"on":""}" onclick="go('${view}',{},true)">${icon(ic)}${label}${view==="chats"&&unreadChat?`<span class="badge">${unreadChat}</span>`:""}</button>`;
+ $("#nav").innerHTML=navBtn("home","home",t("home"))+navBtn("map","map",t("map"))
+  +`<button class="sell" onclick="go('post')"><i>+</i>${t("sell")}</button>`
+  +navBtn("chats","chat",t("chat"))+navBtn("profile","user",t("profile"));
+}
+function logoTap(){logoTaps++;setTimeout(()=>logoTaps=0,1600);if(logoTaps>=5){logoTaps=0;go("admin")}}
+async function refreshBadges(){if(!ME){unreadChat=0;unreadNotif=0;return}
+ const c=await api("chats");if(c.ok)unreadChat=c.unread_total||0;
+ const n=await api("notifications");if(n.ok)unreadNotif=n.unread||0;renderChrome()}
+function go(view,params={},root=false){if(!root&&CUR.view!==view)STACK.push(CUR);
+ if(root)STACK=[];CUR={view,...params};render()}
+function back(){const prev=STACK.pop();if(prev){CUR=prev;render();return true}
+ dlg(`<div style="text-align:center"><img src="${LOGO}" style="width:72px;border-radius:20px"><h3>${t("exit")}</h3>
+ <div class="row" style="margin-top:14px"><button class="btn ghost grow" onclick="closeDlg()">${t("stay")}</button>
+ <button class="btn red grow" onclick="exitApp()">${t("exitb")}</button></div></div>`);return true}
+function exitApp(){closeDlg();if(window.KalaNative&&KalaNative.exitApp)KalaNative.exitApp();else toast(t("done"))}
+window.__kalaBack=()=>back();
+/* pull to refresh */
+let touchY=null;
+document.addEventListener("touchstart",e=>{touchY=window.scrollY===0?e.touches[0].clientY:null},{passive:true});
+document.addEventListener("touchend",e=>{if(touchY!=null&&e.changedTouches[0].clientY-touchY>90)render();touchY=null},{passive:true});
+async function render(){clearInterval(pollTimer);renderChrome();window.scrollTo(0,0);
+ const fn=VIEWS[CUR.view]||VIEWS.home;$("#app").innerHTML=`<div class="empty">…</div>`;
+ try{await fn()}catch(e){$("#app").innerHTML=emptyHtml()}renderChrome()}
+const backBtn=()=>`<button class="backbtn" onclick="back()">‹ ${t("home")}</button>`;
+const VIEWS={};
+VIEWS.home=async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
+ const [free,neu,used,latest]=await Promise.all([
+  api("list_listings",{condition:"free",limit:6}),api("list_listings",{condition:"new",limit:6}),
+  api("list_listings",{condition:"used",limit:6}),api("list_listings",{limit:12})]);
+ const sec=(title,items,cond)=>items&&items.length?`<h2 class="sec">${title}<button onclick="go('search',{cond:'${cond}'})">${t("seeall")} ›</button></h2>
+  <div class="grid">${items.map(cardHtml).join("")}</div>`:"";
+ $("#app").innerHTML=`
+ <div class="hero"><h1>${t("hero")}</h1><p>${t("herop")}</p><div class="flag"><i></i><i></i><i></i></div></div>
+ ${(BOOT.announcements||[]).map(a=>`<div class="ann"><b>📣 ${esc(a.title)}</b><div class="small">${esc(a.body||"")}</div></div>`).join("")}
+ <form class="searchpill" onsubmit="event.preventDefault();go('search',{q:this.q.value})">
+  <input name="q" placeholder="🔎 ${t("search")}"><button class="btn">${t("search").split(" ")[0]}</button></form>
+ <div class="chips">
+  <button class="chip free" onclick="go('search',{cond:'free'})">🎁 ${t("free")}</button>
+  <button class="chip" onclick="go('search',{cond:'new'})">✨ ${t("new")}</button>
+  <button class="chip" onclick="go('search',{cond:'used'})">♻️ ${t("used")}</button>
+  <button class="chip" onclick="go('map')">🗺️ ${t("near")}</button></div>
+ <h2 class="sec">${t("cats")}</h2>
+ <div class="catgrid">${CATS.map(c=>`<button class="cat" onclick="go('search',{cat:'${c.id}'})">
+   <span class="ic" style="color:var(--green)">${icon(c.ic)}</span><b>${esc(c[LANG]||c.en)}</b>
+   <span>${(BOOT.counts||{})[c.id]||0} ${t("listings")}</span></button>`).join("")}</div>
+ ${sec("🎁 "+t("free"),free.items,"free")}
+ ${sec("✨ "+t("new"),neu.items,"new")}
+ ${sec("♻️ "+t("used"),used.items,"used")}
+ <h2 class="sec">${t("latest")}</h2>
+ ${latest.items&&latest.items.length?`<div class="grid">${latest.items.map(cardHtml).join("")}</div>`:emptyHtml()}
+ ${socialHtml()}`;
+};
+function socialHtml(){const s=BOOT.settings||{};const links=[["WhatsApp",s.whatsapp],["Instagram",s.instagram],["TikTok",s.tiktok],["Facebook",s.facebook],["Telegram",s.telegram]].filter(x=>x[1]);
+ if(!links.length)return"";
+ return`<div class="panel" style="text-align:center"><div class="row" style="justify-content:center;flex-wrap:wrap">${links.map(([n,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
+ <div class="small" style="margin-top:8px">📍 ${esc(s.address||"")}</div></div>`}
+VIEWS.search=async()=>{
+ const f={q:CUR.q||"",cat:CUR.cat||"",cond:CUR.cond||"",city:CUR.city||"",min:"",max:"",sort:"newest"};
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("filters")}</h2>
+ <form id="sf"><input name="q" value="${esc(f.q)}" placeholder="🔎 ${t("search")}">
+ <label>${t("cat")}</label><select name="cat"><option value="">${t("all")}</option>
+ ${CATS.map(c=>`<option value="${c.id}" ${f.cat===c.id?"selected":""}>${esc(c[LANG]||c.en)}</option>`).join("")}</select>
+ <label>${t("cond")}</label><div class="seg" id="condseg">
+ ${[["",t("all")],["free","🎁 "+t("free")],["new",t("new")],["used",t("used")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${f.cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
+ <div class="row"><div class="grow"><label>${t("min")}</label><input name="min" type="number" min="0"></div>
+ <div class="grow"><label>${t("max")}</label><input name="max" type="number" min="0"></div></div>
+ <label>${t("city")}</label><select name="city"><option value="">${t("all")}</option>
+ ${PLACES.map(p=>`<option>${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}</option>`).join("")}</select>
+ <label>${t("sort")}</label><select name="sort"><option value="newest">${t("newest")}</option>
+ <option value="cheap">${t("cheap")}</option><option value="near">${t("near")}</option></select>
+ <button class="btn block" style="margin-top:16px">🔎 ${t("results")}</button></form>
+ <div id="sres" style="margin-top:16px"></div>`;
+ let cond=f.cond;
+ $("#condseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;cond=b.dataset.v;
+  [...$("#condseg").children].forEach(x=>x.classList.toggle("on",x===b))};
+ const run=async()=>{const fd=new FormData($("#sf"));
+  const r=await api("list_listings",{q:fd.get("q")||null,category:fd.get("cat")||null,condition:cond||null,
+   city:fd.get("city")||null,min:fd.get("min")?+fd.get("min"):null,max:fd.get("max")?+fd.get("max"):null,sort:fd.get("sort")});
+  $("#sres").innerHTML=r.items&&r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml()};
+ $("#sf").onsubmit=e=>{e.preventDefault();run()};run();
+};
+VIEWS.detail=async()=>{
+ const r=await api("get_listing",{id:CUR.id});
+ if(!r.ok){$("#app").innerHTML=backBtn()+emptyHtml();return}
+ const l=r.item,s=l.seller||{};const mine=ME&&ME.id===l.owner_id;
+ $("#app").innerHTML=`${backBtn()}
+ <div class="gal">${l.photos&&l.photos.length?l.photos.map(p=>`<img src="${p}">`).join(""):`<div class="noimg">${l.condition==="free"?"🎁":"🛍️"}</div>`}</div>
+ <div class="panel"><div class="row"><div class="grow"><h1 style="margin:0 0 6px;font-size:22px">${esc(l.title)}</h1>
+ ${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))} · 👁 ${l.views||0} ${t("views")}</div></div>
+ <button class="iconbtn" onclick="toggleFav('${l.id}',this);this.classList.toggle('on')">${icon("heart")}</button></div>
+ <p style="white-space:pre-wrap">${esc(l.description||"")}</p>
+ <div class="meta">🚚 ${t(l.delivery==="delivery"?"deliv":l.delivery==="both"?"both":"pickup")} · ${t(l.condition==="free"?"free":l.condition)}</div>
+ ${s.phone?`<a class="btn ghost block" style="margin-top:12px" href="tel:${esc(s.phone)}">📞 ${esc(s.phone)}</a>`:""}
+ ${s.email?`<a class="btn ghost block" style="margin-top:8px" href="mailto:${esc(s.email)}">✉️ ${esc(s.email)}</a>`:""}
+ ${mine?`<div class="row" style="margin-top:14px;flex-wrap:wrap">
+   <button class="btn ghost grow" onclick="go('post',{edit:'${l.id}'})">✏️ ${t("edit")}</button>
+   <button class="btn gold grow" onclick="setStatus('${l.id}','reserved')">${t("reserved")}</button>
+   <button class="btn grow" onclick="setStatus('${l.id}','sold')">${t("sold")}</button>
+   <button class="btn ghost grow" onclick="setStatus('${l.id}','active')">↻ ${t("renew")}</button>
+   <button class="btn red grow" onclick="delListing('${l.id}')">🗑 ${t("del")}</button></div>`
+ :`<button class="btn red block" style="margin-top:14px" onclick="chatSeller('${l.id}')">💬 ${t("chatseller")}</button>
+   <div class="row" style="margin-top:10px"><button class="btn ghost grow" onclick="shareListing('${esc(l.title)}')">${t("share")}</button>
+   <button class="btn ghost grow" onclick="reportTarget('listing','${l.id}')">⚠️ ${t("report")}</button></div>`}
+ </div>
+ <div class="panel"><div class="row"><div class="avatar">${s.photo?`<img src="${s.photo}">`:esc((s.name||"?")[0])}</div>
+ <div class="grow"><b>${esc(s.name||"")}</b><div class="small">${t("member")} ${String(s.created_at||"").slice(0,10)} · ${s.listings||0} ${t("listings")}${s.rating_count?` · ⭐ ${s.rating}`:""}</div></div>
+ <button class="btn ghost" onclick="go('seller',{id:'${s.id}'})">${t("seller")} ›</button></div></div>
+ ${l.lat!=null?`<h2 class="sec">🗺️ ${t("map")}</h2><div id="dmap"></div><div class="small" style="margin-top:6px">${l.exact_location?"📍":"🔒 "+t("approx")}</div>`:""}
+ <div class="ann"><b>🛡️ ${t("safety")}</b><div class="small">${t("safety2")}</div></div>
+ ${r.similar&&r.similar.length?`<h2 class="sec">${t("similar")}</h2><div class="grid">${r.similar.map(cardHtml).join("")}</div>`:""}`;
+ if(l.lat!=null)makeMap($("#dmap"),{lat:l.lat,lng:l.lng,zoom:12,pins:[{lat:l.lat,lng:l.lng,label:l.condition==="free"?"🎁":"📍",cls:l.condition==="free"?"free":""}],interactive:false});
+};
+async function setStatus(id,st){await api("set_status",{id,status:st});toast(t("done"));render()}
+function delListing(id){confirmDlg(t("del")+"?",async()=>{await api("delete_listing",{id});toast(t("done"));go("home",{},true)})}
+async function chatSeller(listingId){if(!ME){toast(t("loginneed"));go("auth");return}
+ const r=await api("start_chat",{listing_id:listingId});
+ if(r.ok)go("chat",{conv:r.conv_id});else toast(r.error==="blocked"?"🚫":t("err"))}
+function shareListing(title){const url=location.href;
+ if(navigator.share)navigator.share({title,text:title+" — "+t("app"),url}).catch(()=>{});
+ else{navigator.clipboard&&navigator.clipboard.writeText(url);toast(t("done"))}}
+function reportTarget(kind,id){if(!ME){toast(t("loginneed"));go("auth");return}
+ dlg(`<h3>⚠️ ${t("report")}</h3><label>${t("desc")}</label><textarea id="rreason" rows="3"></textarea>
+ <button class="btn red block" style="margin-top:14px" onclick="sendReport('${kind}','${id}')">${t("send")}</button>`)}
+async function sendReport(kind,id){await api("report",{kind,target_id:id,reason:$("#rreason").value});closeDlg();toast(t("done"))}
+VIEWS.seller=async()=>{const r=await api("seller",{id:CUR.id});
+ if(!r.ok){$("#app").innerHTML=backBtn()+emptyHtml();return}const s=r.seller;
+ $("#app").innerHTML=`${backBtn()}<div class="panel"><div class="row">
+ <div class="avatar" style="width:70px;height:70px">${s.photo?`<img src="${s.photo}">`:esc((s.name||"?")[0])}</div>
+ <div><h2 style="margin:0">${esc(s.name)}</h2><div class="small">📍 ${esc(s.city||"")} · ${t("member")} ${String(s.created_at||"").slice(0,10)}${s.rating_count?` · ⭐ ${s.rating}`:""}</div></div></div>
+ ${ME&&ME.id!==s.id?`<button class="btn ghost block" style="margin-top:12px" onclick="blockUser('${s.id}')">🚫 ${t("block")}</button>`:""}</div>
+ <h2 class="sec">${t("listings")} (${r.items.length})</h2>
+ ${r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml()}`};
+function blockUser(id){confirmDlg(t("block")+"?",async()=>{await api("block",{user_id:id});toast(t("done"));back()})}
+/* ---------- OpenStreetMap tile map (pan/zoom/pins/pick) ---------- */
+function makeMap(el,opts={}){
+ let lat=opts.lat??36.4,lng=opts.lng??44.2,zoom=opts.zoom??7;
+ el.innerHTML=`<div class="map"><div class="tiles"></div><div class="pins"></div>
+ ${opts.interactive===false?"":`<div class="mapctl"><button data-z="1">+</button><button data-z="-1">−</button></div>`}
+ <div style="position:absolute;bottom:4px;inset-inline-start:8px;z-index:6;font-size:10px;background:rgba(255,255,255,.8);padding:1px 6px;border-radius:6px">© OpenStreetMap</div></div>`;
+ const map=el.querySelector(".map"),tiles=el.querySelector(".tiles"),pins=el.querySelector(".pins");
+ const proj=(la,ln)=>{const n=2**zoom;return{x:(ln+180)/360*n*256,y:(1-Math.log(Math.tan(la*Math.PI/180)+1/Math.cos(la*Math.PI/180))/Math.PI)/2*n*256}};
+ const unproj=(x,y)=>{const n=2**zoom;return{lng:x/(n*256)*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y/(n*256))))*180/Math.PI}};
+ function draw(){const w=map.clientWidth,h=map.clientHeight,c=proj(lat,lng);
+  const x0=c.x-w/2,y0=c.y-h/2;let html="";
+  for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+w)/256);tx++)
+   for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+h)/256);ty++){
+    const n=2**zoom;if(ty<0||ty>=n)continue;const wx=((tx%n)+n)%n;
+    html+=`<img class="tile" loading="lazy" src="https://tile.openstreetmap.org/${zoom}/${wx}/${ty}.png" style="left:${tx*256-x0}px;top:${ty*256-y0}px">`}
+  tiles.innerHTML=html;
+  pins.innerHTML=(opts.pins||[]).map((p,i)=>{const q=proj(p.lat,p.lng);
+   return`<button class="pin ${p.cls||""}" data-i="${i}" style="left:${q.x-x0}px;top:${q.y-y0}px">${esc(p.label)}</button>`}).join("")
+   +(opts.pick?`<div class="pin me" style="left:50%;top:50%">📍</div>`:"");
+  pins.querySelectorAll(".pin[data-i]").forEach(b=>b.onclick=e=>{e.stopPropagation();const p=opts.pins[+b.dataset.i];if(p.onClick)p.onClick(p)});
+  if(opts.onMove)opts.onMove(lat,lng,zoom)}
+ draw();new ResizeObserver(draw).observe(map);
+ if(opts.interactive===false)return{draw,set:(la,ln,z)=>{lat=la;lng=ln;if(z)zoom=z;draw()},get:()=>({lat,lng,zoom})};
+ let drag=null,moved=false;
+ map.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,lat,lng};moved=false;map.setPointerCapture(e.pointerId)});
+ map.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>6)moved=true;const c=proj(drag.lat,drag.lng);const q=unproj(c.x-dx,c.y-dy);lat=q.lat;lng=q.lng;draw()});
+ map.addEventListener("pointerup",e=>{if(drag&&!moved&&opts.onTap){const r=map.getBoundingClientRect();
+   const c=proj(lat,lng);const q=unproj(c.x+(e.clientX-r.left-r.width/2),c.y+(e.clientY-r.top-r.height/2));opts.onTap(q.lat,q.lng)}
+  drag=null});
+ map.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{zoom=Math.max(3,Math.min(17,zoom+ +b.dataset.z));draw()});
+ return{draw,set:(la,ln,z)=>{lat=la;lng=ln;if(z)zoom=z;draw()},get:()=>({lat,lng,zoom})};
+}
+VIEWS.map=async()=>{
+ let center={lat:36.4,lng:44.2},radius=50;
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">🗺️ ${t("map")}</h2>
+ <div class="searchpill"><input id="placeq" placeholder="🔎 ${t("searchplace")}">
+ <button class="btn gold" id="mylocbtn">📍 ${t("myloc")}</button></div>
+ <div id="placeres"></div><div id="bigmap"></div>
+ <label>${t("radius")}</label><div class="chips" id="radchips">
+ ${[5,10,25,50,100].map(r=>`<button class="chip ${r===50?"on":""}" data-r="${r}">${r} ${t("km")}</button>`).join("")}</div>
+ <div class="chips" id="condchips">${[["",t("all")],["free","🎁 "+t("free")],["new",t("new")],["used",t("used")]].map(([v,l],i)=>`<button class="chip ${i===0?"on":""} ${v==="free"?"free":""}" data-v="${v}">${l}</button>`).join("")}</div>
+ <div id="mapres"></div>`;
+ let cond="",mapObj=null;
+ const load=async()=>{const r=await api("list_listings",{lat:center.lat,lng:center.lng,radius,condition:cond||null,limit:100});
+  const items=(r.items||[]).filter(l=>l.lat!=null);
+  const pins=items.map(l=>({lat:l.lat,lng:l.lng,cls:l.condition==="free"?"free":"",
+   label:l.condition==="free"?"🎁 "+t("free"):Number(l.price).toLocaleString(),
+   onClick:()=>go("detail",{id:l.id})}));
+  pins.push({lat:center.lat,lng:center.lng,label:"📍",cls:"me"});
+  if(mapObj){mapObj.set(center.lat,center.lng)} 
+  mapObj=makeMap($("#bigmap"),{lat:center.lat,lng:center.lng,zoom:radius<=10?11:radius<=25?10:8,pins,
+   onTap:(la,ln)=>{center={lat:la,lng:ln};load()}});
+  $("#mapres").innerHTML=`<h2 class="sec">${t("results")} (${items.length})</h2>`+
+   (items.length?`<div class="grid">${items.map(cardHtml).join("")}</div>`:emptyHtml())};
+ $("#radchips").onclick=e=>{const b=e.target.closest("button");if(!b)return;radius=+b.dataset.r;
+  [...$("#radchips").children].forEach(x=>x.classList.toggle("on",x===b));load()};
+ $("#condchips").onclick=e=>{const b=e.target.closest("button");if(!b)return;cond=b.dataset.v;
+  [...$("#condchips").children].forEach(x=>x.classList.toggle("on",x===b));load()};
+ $("#placeq").oninput=e=>{const q=e.target.value.toLowerCase();
+  const hits=q?PLACES.filter(p=>p[0].toLowerCase().includes(q)).slice(0,8):[];
+  $("#placeres").innerHTML=hits.map(p=>`<button class="chip" style="margin:0 4px 8px 0" data-la="${p[1]}" data-ln="${p[2]}">📍 ${esc(p[0])}</button>`).join("");
+  $("#placeres").querySelectorAll("button").forEach(b=>b.onclick=()=>{center={lat:+b.dataset.la,lng:+b.dataset.ln};$("#placeres").innerHTML="";load()})};
+ $("#mylocbtn").onclick=()=>{if(!navigator.geolocation){toast(t("err"));return}
+  navigator.geolocation.getCurrentPosition(p=>{center={lat:p.coords.latitude,lng:p.coords.longitude};load()},()=>toast(t("err")))};
+ load();
+};
+function compressPhoto(file,max=900){return new Promise(res=>{const img=new Image();
+ img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};
+ img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+VIEWS.post=async()=>{
+ if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">🔐</div><b>${t("loginneed")}</b>
+  <p></p><button class="btn" onclick="go('auth')">${t("login")} / ${t("register")}</button></div>`;return}
+ let edit=null;
+ if(CUR.edit){const r=await api("get_listing",{id:CUR.edit});if(r.ok)edit=r.item}
+ let photos=edit?(edit.photos||[]):[],cond=edit?edit.condition:"used",loc=edit&&edit.lat!=null?{lat:edit.lat,lng:edit.lng}:null;
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${edit?"✏️ "+t("edit"):"➕ "+t("post")}</h2>
+ <form id="pf"><label>${t("photos")}</label>
+ <div class="drop" id="drop">📷 ${t("addphoto")}<input type="file" id="pfile" accept="image/*" multiple hidden></div>
+ <div class="photos" id="plist" style="margin-top:10px"></div>
+ <label>${t("title")} *</label><input name="title" required maxlength="120" value="${esc(edit?edit.title:"")}">
+ <label>${t("cat")}</label><select name="category">${CATS.map(c=>`<option value="${c.id}" ${edit&&edit.category===c.id?"selected":""}>${esc(c[LANG]||c.en)}</option>`).join("")}</select>
+ <label>${t("cond")}</label><div class="seg" id="pcond">
+ ${[["new","✨ "+t("new")],["used","♻️ "+t("used")],["free","🎁 "+t("free")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
+ <div id="pricebox"><div class="row"><div class="grow"><label>${t("price")}</label>
+ <input name="price" type="number" min="0" value="${edit?edit.price:""}"></div>
+ <div style="width:110px"><label>${t("currency")}</label><select name="currency">
+ ${["IQD","USD","EUR"].map(c=>`<option ${edit&&edit.currency===c?"selected":""}>${c}</option>`).join("")}</select></div></div>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="negotiable" style="width:auto" ${edit&&edit.negotiable?"checked":""}> ${t("neg")}</label></div>
+ <label>${t("desc")}</label><textarea name="description" rows="4" maxlength="4000">${esc(edit?edit.description||"":"")}</textarea>
+ <label>${t("city")}</label><input name="city" list="cities" value="${esc(edit?edit.city||"":ME.city||"")}">
+ <datalist id="cities">${PLACES.map(p=>`<option value="${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}">`).join("")}</datalist>
+ <label>🗺️ ${t("pickloc")}</label><div id="pickmap"></div>
+ <div class="small" id="locinfo" style="margin-top:6px">${loc?"📍 "+loc.lat.toFixed(3)+", "+loc.lng.toFixed(3):""}</div>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="exact" style="width:auto" ${edit&&edit.exact_location?"checked":""}> ${t("exact")}</label>
+ <div class="small">🔒 ${t("approx")}</div>
+ <label>${t("delivery")}</label><select name="delivery">
+ <option value="pickup" ${edit&&edit.delivery==="pickup"?"selected":""}>${t("pickup")}</option>
+ <option value="delivery" ${edit&&edit.delivery==="delivery"?"selected":""}>${t("deliv")}</option>
+ <option value="both" ${edit&&edit.delivery==="both"?"selected":""}>${t("both")}</option></select>
+ <label>${t("contact")}</label><select name="contact_pref">
+ <option value="chat" ${edit&&edit.contact_pref==="chat"?"selected":""}>💬 ${t("chatonly")}</option>
+ <option value="phone" ${edit&&edit.contact_pref==="phone"?"selected":""}>📞 ${t("showphone")}</option>
+ <option value="email" ${edit&&edit.contact_pref==="email"?"selected":""}>✉️ ${t("showemail")}</option>
+ <option value="both" ${edit&&edit.contact_pref==="both"?"selected":""}>${t("showboth")}</option></select>
+ <button class="btn red block" style="margin-top:20px">${edit?t("save"):"🚀 "+t("publish")}</button></form>`;
+ const drawPhotos=()=>{$("#plist").innerHTML=photos.map((p,i)=>`<div class="p" draggable="true" data-i="${i}">
+  <img src="${p}"><button type="button" data-del="${i}">✕</button></div>`).join("");
+  $("#plist").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.del,1);drawPhotos()});
+  $("#plist").querySelectorAll(".p").forEach(el=>{el.ondragstart=e=>e.dataTransfer.setData("text",el.dataset.i);
+   el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData("text"),to=+el.dataset.i;
+    const[m]=photos.splice(from,1);photos.splice(to,0,m);drawPhotos()}})};
+ drawPhotos();
+ const addFiles=async files=>{for(const f of files){if(photos.length>=8)break;
+   if(!f.type.startsWith("image/")||f.size>12*1024*1024)continue;
+   const d=await compressPhoto(f);if(d)photos.push(d)}drawPhotos()};
+ $("#drop").onclick=()=>$("#pfile").click();
+ $("#pfile").onchange=e=>addFiles(e.target.files);
+ $("#drop").ondragover=e=>e.preventDefault();
+ $("#drop").ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files)};
+ const syncCond=()=>{$("#pricebox").style.display=cond==="free"?"none":"block";
+  [...$("#pcond").children].forEach(x=>x.classList.toggle("on",x.dataset.v===cond))};
+ $("#pcond").onclick=e=>{const b=e.target.closest("button");if(b){cond=b.dataset.v;syncCond()}};syncCond();
+ makeMap($("#pickmap"),{lat:loc?loc.lat:36.4,lng:loc?loc.lng:44.2,zoom:loc?11:7,pick:true,
+  onMove:(la,ln)=>{loc={lat:la,lng:ln};{const e=$("#locinfo");if(e)e.textContent="📍 "+la.toFixed(3)+", "+ln.toFixed(3)}}});
+ $("#pf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+  const r=await api("save_listing",{id:edit?edit.id:null,title:fd.get("title"),category:fd.get("category"),
+   condition:cond,price:+fd.get("price")||0,currency:fd.get("currency"),negotiable:!!fd.get("negotiable"),
+   description:fd.get("description"),city:fd.get("city"),lat:loc?loc.lat:null,lng:loc?loc.lng:null,
+   exact:!!fd.get("exact"),delivery:fd.get("delivery"),contact_pref:fd.get("contact_pref"),photos});
+  if(r.ok){toast(t("done"));go("detail",{id:r.item.id})}else toast(t("err"))};
+};
+VIEWS.auth=async()=>{
+ let mode="login",method="email",photo=null;
+ $("#app").innerHTML=`${backBtn()}<div style="text-align:center;margin:10px 0">
+ <img src="${LOGO}" style="width:84px;border-radius:24px"><h2>${t("welcome")} — ${t("app")}</h2></div>
+ <div class="seg" id="amode"><button data-v="login" class="on">${t("login")}</button>
+ <button data-v="register">${t("register")}</button></div>
+ <div class="seg" id="amethod" style="margin-top:10px"><button data-v="email" class="on">✉️ ${t("withemail")}</button>
+ <button data-v="phone">📱 ${t("withphone")}</button></div>
+ <form id="af"><div id="regfields" style="display:none">
+ <label>${t("profilephoto")}</label><div class="row"><div class="avatar" id="pav">👤</div>
+ <button type="button" class="btn ghost" id="pbtn">📷</button><input type="file" id="pfile2" accept="image/*" hidden></div>
+ <label>${t("name")} *</label><input name="name" maxlength="60">
+ <label>${t("city")}</label><input name="city" list="cities2"><datalist id="cities2">
+ ${PLACES.map(p=>`<option value="${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}">`).join("")}</datalist></div>
+ <div id="emailbox"><label>${t("email")}</label><input name="email" type="email" autocomplete="email"></div>
+ <div id="phonebox" style="display:none"><label>${t("phone")}</label><div class="row">
+ <select name="code" style="width:130px">${CODES.map(c=>`<option value="${c[0]}">${c[0]} ${c[1]}</option>`).join("")}</select>
+ <input name="phone" type="tel" inputmode="tel" placeholder="7501234567"></div></div>
+ <label>${t("pass")} *</label><input name="password" type="password" required minlength="6" autocomplete="current-password">
+ <button class="btn block" style="margin-top:18px" id="asubmit">${t("login")}</button></form>`;
+ const sync=()=>{$("#regfields").style.display=mode==="register"?"block":"none";
+  $("#emailbox").style.display=method==="email"?"block":"none";
+  $("#phonebox").style.display=method==="phone"?"block":"none";
+  $("#asubmit").textContent=mode==="login"?t("login"):t("register")};
+ $("#amode").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.v;
+  [...$("#amode").children].forEach(x=>x.classList.toggle("on",x===b));sync()};
+ $("#amethod").onclick=e=>{const b=e.target.closest("button");if(!b)return;method=b.dataset.v;
+  [...$("#amethod").children].forEach(x=>x.classList.toggle("on",x===b));sync()};
+ $("#pbtn").onclick=()=>$("#pfile2").click();
+ $("#pfile2").onchange=async e=>{if(e.target.files[0]){photo=await compressPhoto(e.target.files[0],400);
+  $("#pav").innerHTML=`<img src="${photo}">`}};
+ $("#af").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+  const phone=method==="phone"?fd.get("code")+String(fd.get("phone")).replace(/^0+/,"").replace(/\D/g,""):null;
+  const email=method==="email"?String(fd.get("email")).trim():null;
+  let r;
+  if(mode==="register")r=await api("register",{name:fd.get("name"),email,phone,city:fd.get("city"),photo,password:fd.get("password")});
+  else r=await api("login",{id:email||phone,password:fd.get("password")});
+  if(r.ok){localStorage.setItem("kk_token",r.token);ME=r.me;localStorage.setItem("kk_me",JSON.stringify(ME));
+   toast(t("welcome")+" "+ME.name);refreshBadges();go("home",{},true)}
+  else toast(r.error==="exists"?t("exists"):r.error==="auth"?t("autherr"):t("err"))};
+};
+VIEWS.chats=async()=>{
+ if(!ME){$("#app").innerHTML=`<div class="empty"><div class="big">💬</div><b>${t("loginneed")}</b><p></p>
+  <button class="btn" onclick="go('auth')">${t("login")}</button></div>`;return}
+ const draw=async()=>{const r=await api("chats");unreadChat=r.unread_total||0;renderChrome();
+  $("#app").innerHTML=`<h2 class="sec">💬 ${t("chat")}</h2>`+(r.items&&r.items.length?
+   `<div class="panel chatlist" style="padding-top:4px">${r.items.map(c=>`
+    <button onclick="go('chat',{conv:'${c.id}'})">
+    <div class="avatar">${c.other.photo?`<img src="${c.other.photo}">`:esc((c.other.name||"?")[0])}</div>
+    <div class="grow"><b>${esc(c.other.name||"")}</b> ${c.unread?`<span class="badge" style="position:static">${c.unread}</span>`:""}
+    <div class="small">${c.typing?"✍️ "+t("typing"):esc(c.last||c.listing_title||"")}</div>
+    <div class="small">🛍️ ${esc(c.listing_title||"")}</div></div>
+    ${c.listing_photo?`<img src="${c.listing_photo}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">`:""}
+    </button>`).join("")}</div>`:emptyHtml())};
+ await draw();pollTimer=setInterval(draw,4000);
+};
+VIEWS.chat=async()=>{
+ const conv=CUR.conv;let otherId=null;
+ $("#app").innerHTML=`${backBtn()}<div id="chathead"></div><div class="msgs" id="msgs"></div>
+ <form class="composer" id="cform"><button type="button" class="iconbtn" id="cimg">📷</button>
+ <input type="file" id="cfile" accept="image/*" hidden>
+ <input id="cinput" placeholder="${t("type")}" maxlength="2000" autocomplete="off">
+ <button class="btn red">${t("send")}</button></form>`;
+ const draw=async()=>{const [m,ch]=await Promise.all([api("messages",{conv_id:conv}),api("chats")]);
+  const c=(ch.items||[]).find(x=>x.id===conv);
+  if(c){otherId=c.other.id;$("#chathead").innerHTML=`<div class="panel" style="margin:0 0 12px"><div class="row">
+   <div class="avatar">${c.other.photo?`<img src="${c.other.photo}">`:esc((c.other.name||"?")[0])}</div>
+   <div class="grow"><b>${esc(c.other.name||"")}</b><div class="small">🛍️ ${esc(c.listing_title||"")}</div></div>
+   ${c.listing_id?`<button class="btn ghost" onclick="go('detail',{id:'${c.listing_id}'})">${t("seeall")}</button>`:""}
+   <button class="iconbtn" onclick="chatMenu('${otherId}','${conv}')">⋮</button></div></div>`}
+  const box=$("#msgs");if(!box)return;
+  box.innerHTML=(m.items||[]).map(x=>`<div class="msg ${x.sender_id===ME.id?"mine":""}">
+   ${x.image?`<img src="${x.image}">`:""}${esc(x.body||"")}
+   <small>${String(x.created_at||"").slice(11,16)}${x.sender_id===ME.id?(x.read_at?" ✓✓":" ✓"):""}</small></div>`).join("")
+   +(m.typing?`<div class="msg typing"><i></i><i></i><i></i></div>`:"");
+  window.scrollTo(0,document.body.scrollHeight);refreshBadges()};
+ await draw();pollTimer=setInterval(draw,3000);
+ let typingSent=0;
+ $("#cinput").oninput=()=>{if(Date.now()-typingSent>2500){typingSent=Date.now();api("typing",{conv_id:conv})}};
+ $("#cform").onsubmit=async e=>{e.preventDefault();const v=$("#cinput").value.trim();if(!v)return;
+  $("#cinput").value="";const r=await api("send_message",{conv_id:conv,body:v});
+  if(!r.ok)toast(r.error==="blocked"?"🚫":t("err"));draw()};
+ $("#cimg").onclick=()=>$("#cfile").click();
+ $("#cfile").onchange=async e=>{if(e.target.files[0]){const img=await compressPhoto(e.target.files[0],800);
+  await api("send_message",{conv_id:conv,body:"",image:img});draw()}};
+};
+function chatMenu(otherId,conv){dlg(`<h3>⋮</h3>
+ <button class="btn ghost block" onclick="closeDlg();reportTarget('conversation','${conv}')">⚠️ ${t("report")}</button>
+ <button class="btn red block" style="margin-top:10px" onclick="closeDlg();blockUser('${otherId}')">🚫 ${t("block")}</button>`)}
+VIEWS.notif=async()=>{
+ if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">🔔</div><b>${t("loginneed")}</b><p></p>
+  <button class="btn" onclick="go('auth')">${t("login")}</button></div>`;return}
+ const r=await api("notifications");await api("mark_notif");unreadNotif=0;renderChrome();
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">🔔 ${t("notif")}</h2>`+(r.items&&r.items.length?
+  `<div class="panel">${r.items.map(n=>`<div class="tblrow"><span>${n.kind==="chat"?"💬":"📣"}</span>
+   <div class="grow"><b>${esc(n.title||"")}</b><div class="small">${esc(n.body||"")}</div></div>
+   <span class="small">${String(n.created_at||"").slice(0,10)}</span></div>`).join("")}</div>`
+  :`<div class="empty"><div class="big">🔔</div>${t("none")}</div>`)};
+VIEWS.profile=async()=>{
+ if(!ME){$("#app").innerHTML=`<div class="panel" style="text-align:center">
+  <img src="${LOGO}" style="width:80px;border-radius:22px"><h2>${t("welcome")}</h2>
+  <p class="small">${t("herop")}</p>
+  <button class="btn block" onclick="go('auth')">${t("login")} / ${t("register")}</button></div>
+  ${langMenuHtml()}${socialHtml()}`;bindLang();return}
+ $("#app").innerHTML=`
+ <div class="panel"><div class="row"><div class="avatar" style="width:70px;height:70px">
+ ${ME.photo?`<img src="${ME.photo}">`:esc((ME.name||"?")[0])}</div>
+ <div class="grow"><h2 style="margin:0">${esc(ME.name)}</h2>
+ <div class="small">${esc(ME.email||ME.phone||"")} · 📍 ${esc(ME.city||"")}</div></div></div></div>
+ <div class="panel menu">
+ <button onclick="go('mylist')">${icon("list")} ${t("my")}</button>
+ <button onclick="go('favs')">${icon("heart")} ${t("favs")}</button>
+ <button onclick="go('chats',{},true)">${icon("chat")} ${t("chat")}${unreadChat?` <span class="badge" style="position:static">${unreadChat}</span>`:""}</button>
+ <button onclick="go('editprofile')">${icon("user")} ${t("edit")} ${t("profile")}</button>
+ <button onclick="toggleLang()">${icon("globe")} ${t("lang")} <span class="small">${{ku:"کوردی",ar:"العربية",en:"English",de:"Deutsch"}[LANG]}</span></button>
+ <div id="langbox" style="display:none">${langButtons()}</div>
+ <button onclick="logout()" style="color:var(--red)">⏻ ${t("logout")}</button></div>
+ ${socialHtml()}`;
+};
+function langButtons(){return[["ku","کوردی (سۆرانی)"],["ar","العربية"],["en","English"],["de","Deutsch"]]
+ .map(([v,l])=>`<button onclick="setLang('${v}')" style="padding-inline-start:38px">${LANG===v?"✅ ":""}${l}</button>`).join("")}
+function langMenuHtml(){return`<div class="panel menu">
+ <button onclick="toggleLang()">${icon("globe")} ${t("lang")}</button>
+ <div id="langbox" style="display:none">${langButtons()}</div></div>`}
+function bindLang(){}
+function toggleLang(){const b=$("#langbox");if(b)b.style.display=b.style.display==="none"?"block":"none"}
+function setLang(v){LANG=v;localStorage.setItem("kk_lang",v);render()}
+async function logout(){await api("logout");localStorage.removeItem("kk_token");localStorage.removeItem("kk_me");
+ ME=null;unreadChat=0;unreadNotif=0;go("home",{},true)}
+VIEWS.mylist=async()=>{const r=await api("my_listings");
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("my")} (${(r.items||[]).length})</h2>`+
+ (r.items&&r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml())};
+VIEWS.favs=async()=>{const r=await api("favorites");
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">❤️ ${t("favs")}</h2>`+
+ (r.items&&r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml())};
+VIEWS.editprofile=async()=>{let photo=ME.photo;
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("edit")} ${t("profile")}</h2>
+ <form id="epf"><label>${t("profilephoto")}</label><div class="row">
+ <div class="avatar" id="epav">${photo?`<img src="${photo}">`:esc((ME.name||"?")[0])}</div>
+ <button type="button" class="btn ghost" id="epbtn">📷</button><input type="file" id="epfile" accept="image/*" hidden></div>
+ <label>${t("name")}</label><input name="name" value="${esc(ME.name)}">
+ <label>${t("city")}</label><input name="city" value="${esc(ME.city||"")}">
+ <button class="btn block" style="margin-top:18px">${t("save")}</button></form>`;
+ $("#epbtn").onclick=()=>$("#epfile").click();
+ $("#epfile").onchange=async e=>{if(e.target.files[0]){photo=await compressPhoto(e.target.files[0],400);
+  $("#epav").innerHTML=`<img src="${photo}">`}};
+ $("#epf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+  const r=await api("update_profile",{name:fd.get("name"),city:fd.get("city"),photo});
+  if(r.ok){ME=r.me;localStorage.setItem("kk_me",JSON.stringify(ME));toast(t("done"));back()}}};
+VIEWS.admin=async()=>{
+ const isAdm=sessionStorage.getItem("kk_admin")==="1";
+ if(!isAdm){$("#app").innerHTML=`${backBtn()}<div class="panel" style="text-align:center">
+  <img src="${LOGO}" style="width:76px;border-radius:22px"><h2>🔐 ${t("admin")}</h2>
+  <p class="small">${BOOT.admin_set?t("pass"):t("setpass2")}</p>
+  <form id="admform"><input type="password" name="password" required minlength="8" placeholder="${t("pass")}">
+  <button class="btn block" style="margin-top:14px">${BOOT.admin_set?t("login"):t("setpass")}</button></form>
+  ${backendBox()}</div>`;
+  $("#admform").onsubmit=async e=>{e.preventDefault();const pw=new FormData(e.target).get("password");
+   const r=await api(BOOT.admin_set?"admin_login":"admin_setup",{password:pw});
+   if(r.ok){localStorage.setItem("kk_token",r.token);sessionStorage.setItem("kk_admin","1");BOOT.admin_set=true;render()}
+   else toast(t("autherr"))};
+  bindBackend();return}
+ const d=await api("admin_dashboard");
+ if(!d.ok){sessionStorage.removeItem("kk_admin");render();return}
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">🔐 ${t("admin")}</h2>
+ <div class="statgrid">
+ <div class="stat"><b>${d.users}</b>${t("users")}</div>
+ <div class="stat"><b>${d.active}</b>${t("listings")}</div>
+ <div class="stat"><b>${d.free}</b>🎁 ${t("free")}</div>
+ <div class="stat"><b>${d.reports}</b>${t("reports")}</div>
+ <div class="stat"><b>${d.chats}</b>${t("chat")}</div>
+ <div class="stat"><b>${d.listings}</b>${t("all")}</div></div>
+ <div class="panel menu">
+ <button onclick="adminUsers()">👥 ${t("users")}</button>
+ <button onclick="adminListings()">🛍️ ${t("listings")}</button>
+ <button onclick="adminReports()">⚠️ ${t("reports")}</button>
+ <button onclick="adminAnnounce()">📣 ${t("ann")}</button>
+ <button onclick="adminSettings()">⚙️ ${t("settings")} / ${t("social")}</button>
+ <button onclick="sessionStorage.removeItem('kk_admin');go('home',{},true)" style="color:var(--red)">⏻ ${t("logout")}</button></div>
+ <div id="admbody"></div>${backendBox()}`;
+ bindBackend();
+};
+function backendBox(){if(REMOTE)return`<div class="panel"><b>🟢 ${t("backend")}</b><div class="small">${esc(CFG.url)}</div></div>`;
+ return`<div class="panel"><b>🔌 ${t("backend")}</b><p class="small">${t("backend2")}</p>
+ <label>Supabase URL</label><input id="cfgurl" placeholder="https://xxxx.supabase.co">
+ <label>anon key</label><input id="cfgkey" placeholder="eyJ…">
+ <button class="btn block" style="margin-top:12px" id="cfgsave">${t("save")}</button></div>`}
+function bindBackend(){const b=$("#cfgsave");if(b)b.onclick=()=>{
+ localStorage.setItem("kk_cfg",JSON.stringify({url:$("#cfgurl").value.trim(),key:$("#cfgkey").value.trim()}));
+ toast(t("done"));setTimeout(()=>location.reload(),700)}}
+async function adminUsers(){const r=await api("admin_users");
+ $("#admbody").innerHTML=`<div class="panel"><h3>👥 ${t("users")}</h3>${(r.items||[]).map(u=>`
+ <div class="tblrow"><div class="grow"><b>${esc(u.name)}</b><div class="small">${esc(u.email||u.phone||"")} · ${esc(u.city||"")}</div></div>
+ <button class="btn ${u.banned?"gold":"red"}" style="padding:8px 14px" onclick="adminBan('${u.id}',${!u.banned})">${u.banned?t("unban"):t("ban")}</button></div>`).join("")||t("none")}</div>`}
+async function adminBan(id,banned){await api("admin_ban",{id,banned});adminUsers()}
+async function adminListings(){const r=await api("admin_listings");
+ $("#admbody").innerHTML=`<div class="panel"><h3>🛍️ ${t("listings")}</h3>${(r.items||[]).map(l=>`
+ <div class="tblrow">${l.photos&&l.photos[0]?`<img src="${l.photos[0]}" style="width:48px;height:48px;border-radius:12px;object-fit:cover">`:""}
+ <div class="grow"><b>${esc(l.title)}</b><div class="small">${esc(l.seller.name||"")} · ${l.condition} · ${l.status}${l.featured?" ⭐":""}</div></div>
+ <button class="btn ghost" style="padding:8px 12px" onclick="adminFeature('${l.id}',${!l.featured})">⭐</button>
+ <button class="btn ghost" style="padding:8px 12px" onclick="go('detail',{id:'${l.id}'})">👁</button>
+ <button class="btn red" style="padding:8px 12px" onclick="delListing('${l.id}')">🗑</button></div>`).join("")||t("none")}</div>`}
+async function adminFeature(id,featured){await api("admin_feature",{id,featured});adminListings()}
+async function adminReports(){const r=await api("admin_reports");
+ $("#admbody").innerHTML=`<div class="panel"><h3>⚠️ ${t("reports")}</h3>${(r.items||[]).map(x=>`
+ <div class="tblrow"><div class="grow"><b>${esc(x.kind)}</b> ${x.resolved?"✅":""}<div class="small">${esc(x.reason||"")} · ${esc(x.target_id)}</div></div>
+ ${x.resolved?"":`<button class="btn" style="padding:8px 14px" onclick="adminResolve('${x.id}')">${t("resolve")}</button>`}</div>`).join("")||t("none")}</div>`}
+async function adminResolve(id){await api("admin_resolve",{id});adminReports()}
+function adminAnnounce(){$("#admbody").innerHTML=`<div class="panel"><h3>📣 ${t("ann")}</h3>
+ <form id="annf"><label>${t("title")}</label><input name="title" required>
+ <label>${t("desc")}</label><textarea name="body" rows="3"></textarea>
+ <button class="btn block" style="margin-top:12px">${t("send")}</button></form></div>`;
+ $("#annf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+  await api("admin_announce",{title:fd.get("title"),body:fd.get("body")});toast(t("done"));render()}}
+function adminSettings(){const s=BOOT.settings||{};
+ $("#admbody").innerHTML=`<div class="panel"><h3>⚙️ ${t("social")}</h3><form id="setf">
+ ${["whatsapp","instagram","tiktok","facebook","telegram","address"].map(k=>`<label>${k}</label>
+ <input name="${k}" value="${esc(s[k]||"")}">`).join("")}
+ <button class="btn block" style="margin-top:14px">${t("save")}</button></form></div>`;
+ $("#setf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const data={};
+  ["whatsapp","instagram","tiktok","facebook","telegram","address"].forEach(k=>data[k]=fd.get(k));
+  await api("admin_settings",{data});BOOT.settings=data;toast(t("done"))}}
+/* ---------- boot ---------- */
+(async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
+ render();refreshBadges();
+ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script></body></html>
