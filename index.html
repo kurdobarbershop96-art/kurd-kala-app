@@ -40,7 +40,7 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 4px 10px;text-align:center;box-shadow:0 4px 14px rgba(20,50,35,.05)}
 .cat .ic{width:48px;height:48px;margin:0 auto 6px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e7f4ec,#fdf3d7)}
-.cat svg{width:27px;height:27px}.cat b{font-size:12.5px;display:block;line-height:1.25}.cat span{font-size:11px;color:var(--mut)}
+.cat svg{width:27px;height:27px}.cat .ic svg *{fill-opacity:.88}.mrow .gtile svg *{fill-opacity:.85}.cat b{font-size:12.5px;display:block;line-height:1.25}.cat span{font-size:11px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.catgrid{grid-template-columns:repeat(6,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:start;box-shadow:0 6px 18px rgba(20,50,35,.06);padding:0;width:100%}
@@ -60,7 +60,7 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 #nav button.on{color:var(--green);background:#e9f4ec}
 #nav svg{width:24px;height:24px}
 #nav .sell{flex:0 0 62px}
-#nav .sell i{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:linear-gradient(145deg,var(--red),#b80f18);color:#fff;display:grid;place-items:center;font-size:30px;font-style:normal;box-shadow:0 10px 24px rgba(224,30,38,.4);border:3px solid #fff}
+#nav .sell i{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:linear-gradient(145deg,#ff5a5f,var(--red) 55%,#b80f18);color:#fff;display:grid;place-items:center;font-style:normal;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 10px 24px rgba(224,30,38,.4);border:3px solid #fff}#nav .sell i svg{width:27px;height:27px}
 .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:none}
 .gal img,.gal .noimg{flex:0 0 100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;scroll-snap-align:start;background:linear-gradient(145deg,#dcefe2,#f7ead0);display:grid;place-items:center;font-size:60px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
@@ -68,7 +68,7 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 .avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#dcefe2;display:grid;place-items:center;font-weight:900;color:var(--green);font-size:20px;flex:0 0 auto;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .menu button,.menu a{display:flex;width:100%;align-items:center;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:700;text-align:start;color:inherit;text-decoration:none}
-.menu svg{width:23px;height:23px;color:var(--green)}
+.menu svg{width:23px;height:23px;color:var(--green)}.menu .gtile svg{color:inherit}
 .photos{display:flex;gap:9px;flex-wrap:wrap}
 .photos .p{width:86px;height:86px;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
 .photos .p img{width:100%;height:100%;object-fit:cover}
@@ -106,16 +106,73 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 .tblrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .small{font-size:12.5px;color:var(--mut)} .danger{color:var(--red);font-weight:800}
 .backbtn{font-weight:900;color:var(--green);padding:6px 0;font-size:16px}
+/* --- v1.2 glass icon tiles --- */
+.gtile{position:relative;display:grid;place-items:center;border-radius:16px;color:var(--green);
+ background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(231,244,236,.75) 55%,rgba(253,243,215,.85));
+ border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px rgba(10,122,75,.10),0 6px 16px rgba(20,50,35,.10);backdrop-filter:blur(8px);overflow:hidden}
+.gtile:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.65),transparent 45%);pointer-events:none}
+.gtile svg{position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(6,78,52,.25))}
+.cat .ic{width:52px;height:52px}
+.cat:nth-child(4n+2) .ic{color:#b8860b;background:linear-gradient(145deg,#fffdf4,#fdf0cd 60%,#f7e3ac)}
+.cat:nth-child(4n+3) .ic{color:var(--red);background:linear-gradient(145deg,#fff7f7,#fde3e4 60%,#fbd2d4)}
+.cat:nth-child(4n) .ic{color:#0b6b8a;background:linear-gradient(145deg,#f4fcff,#dff2f8 60%,#cdeaf4)}
+.iconbtn{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,244,236,.8));box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(20,50,35,.10);color:var(--green)}
+#nav button.on .gtile,#nav button .gtile{width:42px;height:32px;border-radius:13px}
+#nav button .gtile{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+#nav button .gtile:after{display:none}
+#nav button.on .gtile{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(215,240,224,.9));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(20,50,35,.12)}
+#nav button.on .gtile:after{display:block}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.chip svg{width:18px;height:18px}
+.iic{display:inline-grid;place-items:center;width:21px;height:21px;vertical-align:-5px;color:var(--green)}
+.iic svg{width:19px;height:19px}
+.empty .big{color:var(--green)} .empty .big svg{width:56px;height:56px}
+.card .ph .phic{color:var(--green)} .card .ph .phic svg{width:58px;height:58px}
+.gal .noimg{color:var(--green)} .gal .noimg svg{width:74px;height:74px}
+/* --- v1.2 professional menu drawer --- */
+#drawer{position:fixed;inset:0;z-index:90;display:none}
+#drawer.open{display:block}
+#drawer .scrim{position:absolute;inset:0;background:rgba(8,30,20,.48);backdrop-filter:blur(5px);animation:fadein .22s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#drawer .sheet{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(86vw,340px);overflow-y:auto;
+ background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(240,248,242,.97));backdrop-filter:blur(22px);
+ border-inline-end:1px solid var(--line);box-shadow:0 24px 60px rgba(8,40,25,.35);padding:16px 14px calc(18px + env(safe-area-inset-bottom));
+ animation:slidein .26s ease}
+[dir="rtl"] #drawer .sheet{animation-name:slideinR}
+@keyframes slidein{from{transform:translateX(-105%)}to{transform:none}}
+@keyframes slideinR{from{transform:translateX(105%)}to{transform:none}}
+.mprof{background:linear-gradient(135deg,var(--green),#0b6b43 60%,#128a57);color:#fff;border-radius:22px;padding:16px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(6,78,52,.30)}
+.mprof:after{content:"";position:absolute;inset-inline-end:-44px;top:-44px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 26%,transparent 27%);opacity:.9}
+.mprof .avatar{background:rgba(255,255,255,.22);color:#fff;border:2px solid rgba(255,255,255,.55)}
+.msec{font-size:12px;font-weight:900;letter-spacing:1.2px;color:var(--mut);margin:18px 6px 7px;text-transform:uppercase}
+.mgroup{background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:20px;padding:5px;box-shadow:0 6px 18px rgba(20,50,35,.06);backdrop-filter:blur(10px)}
+.mrow{display:flex;width:100%;align-items:center;gap:12px;padding:9px 8px;border-radius:15px;font-weight:750;text-align:start;color:inherit;text-decoration:none;font-size:15px}
+.mrow:active{background:#e9f4ec}
+.mrow .gtile{width:42px;height:42px;flex:0 0 auto}
+.mrow .gtile svg{width:23px;height:23px}
+.mrow .chev{margin-inline-start:auto;color:var(--mut);display:grid;place-items:center}
+[dir="rtl"] .mrow .chev{transform:scaleX(-1)}
+.mrow .chev svg{width:18px;height:18px}
+.mrow .mbadge{background:var(--red);color:#fff;font-size:11.5px;font-weight:900;min-width:21px;height:21px;border-radius:11px;display:grid;place-items:center;padding:0 6px;margin-inline-start:auto}
+.mrow .mbadge+.chev{margin-inline-start:4px}
+.mrow.danger{color:var(--red)} .mrow.danger .gtile{color:var(--red)}
+.msub{padding:2px 6px 6px 60px}
+[dir="rtl"] .msub{padding:2px 60px 6px 6px}
+.msub button{display:flex;width:100%;align-items:center;gap:9px;padding:10px 8px;border-radius:12px;font-weight:700;text-align:start}
+.msub button.on{background:#e9f4ec;color:var(--green)}
+.mfoot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+.mfoot .flag{margin:0 26px 10px}
 </style></head><body>
 <div id="demobar"></div>
 <header id="hdr"></header>
 <main id="app"></main>
 <nav id="nav"></nav>
+<div id="drawer"></div>
 <div id="dlg"><div class="box" id="dlgbox"></div></div>
 <div id="toast"></div>
 <script>
 "use strict";
-/* Kurd Kala v1.1 — connected to the dedicated Supabase project "Kurd Kala"
+/* Kurd Kala v1.2 — connected to the dedicated Supabase project "Kurd Kala"
    (publishable key, safe to embed). Admin "Server connection" can override. */
 const CFG_DEFAULT={url:"https://fdrezlnpbreesabqjwvx.supabase.co",key:"sb_publishable_WXk4GoprxsnjcPe3EbLAxg_z1-YaM0P"};
 const CFG=Object.assign({},CFG_DEFAULT,JSON.parse(localStorage.getItem("kk_cfg")||"{}"));
@@ -123,10 +180,10 @@ const REMOTE=!!(CFG.url&&CFG.key);
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>crypto.randomUUID?crypto.randomUUID():"id"+Date.now()+Math.random().toString(16).slice(2);
 const I18N={
-ku:{dir:"rtl",app:"کورد کاڵا",tag:"بازاڕی کوردستان",hero:"بکڕە، بفرۆشە، بەخۆڕایی ببەخشە",herop:"کاڵای نوێ، دەستی دوو و بەخۆڕایی — لە هەموو کوردستان و عێراق",search:"گەڕان بۆ کاڵا…",home:"سەرەکی",map:"ماپ",sell:"بفرۆشە",chat:"چات",profile:"هەژمار",cats:"بەشەکان",free:"بەخۆڕایی",new:"نوێ",used:"دەستی دوو",all:"هەموو",latest:"نوێترین کاڵاکان",seeall:"هەمووی ببینە",empty:"هێشتا هیچ کاڵایەک نییە",empty2:"یەکەم کەس بە کاڵا دابنێیت!",post:"کاڵا دابنێ",price:"نرخ",neg:"قابیلی گفتوگۆیە",fixed:"نرخی جێگیر",title:"ناونیشان",cat:"بەش",cond:"دۆخ",desc:"وەسف",city:"شار",photos:"وێنەکان (تا ٨)",addphoto:"وێنە زیاد بکە یان ڕایبکێشە",delivery:"گەیاندن",pickup:"وەرگرتن لە شوێن",deliv:"گەیاندن هەیە",both:"هەردووکیان",contact:"پەیوەندی",chatonly:"تەنها چات",showphone:"ژمارە پیشان بدە",showemail:"ئیمێڵ پیشان بدە",showboth:"هەردووکیان پیشان بدە",exact:"شوێنی ورد پیشان بدە",approx:"شوێنی نزیک پیشان دەدرێت (پاراستنی تایبەتمەندی)",publish:"بڵاوبکەرەوە",save:"پاشەکەوت بکە",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",name:"ناو",email:"ئیمێڵ",phone:"ژمارەی مۆبایل",pass:"وشەی نهێنی",logout:"دەرچوون",my:"کاڵاکانی من",favs:"دڵخوازەکان",settings:"ڕێکخستنەکان",lang:"زمان",chatseller:"چات لەگەڵ فرۆشیار",seller:"فرۆشیار",member:"ئەندام لە",listings:"کاڵا",similar:"کاڵای هاوشێوە",safety:"ئامۆژگاری سەلامەتی",safety2:"لە شوێنی گشتی یەکتر ببینن، کاڵاکە بپشکنە پێش پارەدان، هەرگیز پێشوەختە پارە مەنێرە.",report:"ڕاپۆرت",block:"بلۆک بکە",share:"هاوبەش بکە",sold:"فرۆشرا",reserved:"حجزکرا",active:"چالاک",edit:"دەستکاری",del:"سڕینەوە",renew:"نوێکردنەوە",filters:"فلتەر",min:"کەمترین نرخ",max:"زۆرترین نرخ",sort:"ڕیزکردن",newest:"نوێترین",cheap:"هەرزانترین",near:"نزیکترین",radius:"مەودا (کم)",myloc:"شوێنی من",pickloc:"شوێن هەڵبژێرە لە ماپ",send:"بنێرە",type:"پەیام بنووسە…",typing:"دەنووسێت…",notif:"ئاگادارییەکان",none:"هیچ نییە",welcome:"بەخێربێیت",guest:"میوان",loginneed:"بۆ ئەمە دەبێت بچیتە ژوورەوە",err:"هەڵەیەک ڕوویدا",exists:"ئەم هەژمارە پێشتر هەیە",autherr:"زانیارییەکان هەڵەن",done:"تەواو بوو ✓",confirm:"دڵنیایت؟",yes:"بەڵێ",no:"نەخێر",exit:"دەرچوون لە بەرنامە؟",exitb:"دەرچوون",stay:"مانەوە",demo:"دۆخی تاقیکردنەوە — داتاکان تەنها لەم ئامێرەدان تا سێرڤەرەکە دەبەسترێت",admin:"بەڕێوەبەرایەتی",views:"بینین",freebadge:"بەخۆڕایی 🎁",currency:"دراو",or:"یان",withphone:"بە ژمارە",withemail:"بە ئیمێڵ",profilephoto:"وێنەی پڕۆفایل",ann:"ڕاگەیاندن",users:"بەکارهێنەر",reports:"ڕاپۆرتەکان",feature:"تایبەت بکە",ban:"بلۆک",unban:"هەڵوەشاندنەوەی بلۆک",resolve:"چارەسەر کرا",social:"لینکەکانی سۆشیاڵ / پەیوەندی",backend:"بەستنی سێرڤەر (Supabase)",backend2:"URL و anon key دابنێ دوای دروستکردنی پڕۆژەکە و ڕاکردنی SQL",setpass:"وشەی نهێنی بەڕێوەبەر دابنێ",setpass2:"یەکەم جارە — وشەیەکی بەهێز هەڵبژێرە (٨+ پیت)",searchplace:"گەڕان بۆ شار / شوێن…",results:"ئەنجامەکان",km:"کم",ago:"پێشتر",today:"ئەمڕۆ"},
-ar:{dir:"rtl",app:"كورد كالا",tag:"سوق كوردستان",hero:"اشترِ، بِع، تبرّع مجاناً",herop:"جديد ومستعمل ومجاني — في كل كوردستان والعراق",search:"ابحث عن سلعة…",home:"الرئيسية",map:"الخريطة",sell:"بِع",chat:"المحادثة",profile:"حسابي",cats:"الأقسام",free:"مجاني",new:"جديد",used:"مستعمل",all:"الكل",latest:"أحدث السلع",seeall:"عرض الكل",empty:"لا توجد سلع بعد",empty2:"كن أول من ينشر!",post:"انشر سلعة",price:"السعر",neg:"قابل للتفاوض",fixed:"سعر ثابت",title:"العنوان",cat:"القسم",cond:"الحالة",desc:"الوصف",city:"المدينة",photos:"الصور (حتى ٨)",addphoto:"أضف صوراً أو اسحبها",delivery:"التوصيل",pickup:"استلام من المكان",deliv:"يوجد توصيل",both:"كلاهما",contact:"التواصل",chatonly:"محادثة فقط",showphone:"إظهار الرقم",showemail:"إظهار الإيميل",showboth:"إظهار كليهما",exact:"إظهار الموقع الدقيق",approx:"يظهر موقع تقريبي (حماية الخصوصية)",publish:"انشر",save:"حفظ",login:"تسجيل الدخول",register:"إنشاء حساب",name:"الاسم",email:"الإيميل",phone:"رقم الهاتف",pass:"كلمة المرور",logout:"تسجيل الخروج",my:"سلعي",favs:"المفضلة",settings:"الإعدادات",lang:"اللغة",chatseller:"محادثة البائع",seller:"البائع",member:"عضو منذ",listings:"سلعة",similar:"سلع مشابهة",safety:"نصائح السلامة",safety2:"تقابلا في مكان عام، افحص السلعة قبل الدفع، لا ترسل مالاً مقدماً أبداً.",report:"إبلاغ",block:"حظر",share:"مشاركة",sold:"تم البيع",reserved:"محجوز",active:"نشط",edit:"تعديل",del:"حذف",renew:"تجديد",filters:"التصفية",min:"أقل سعر",max:"أعلى سعر",sort:"الترتيب",newest:"الأحدث",cheap:"الأرخص",near:"الأقرب",radius:"النطاق (كم)",myloc:"موقعي",pickloc:"اختر الموقع على الخريطة",send:"إرسال",type:"اكتب رسالة…",typing:"يكتب…",notif:"الإشعارات",none:"لا شيء",welcome:"أهلاً بك",guest:"ضيف",loginneed:"يجب تسجيل الدخول",err:"حدث خطأ",exists:"الحساب موجود مسبقاً",autherr:"بيانات غير صحيحة",done:"تم ✓",confirm:"هل أنت متأكد؟",yes:"نعم",no:"لا",exit:"الخروج من التطبيق؟",exitb:"خروج",stay:"بقاء",demo:"وضع التجربة — البيانات على هذا الجهاز فقط حتى ربط الخادم",admin:"الإدارة",views:"مشاهدة",freebadge:"مجاني 🎁",currency:"العملة",or:"أو",withphone:"برقم الهاتف",withemail:"بالإيميل",profilephoto:"صورة الملف",ann:"إعلان",users:"المستخدمون",reports:"البلاغات",feature:"تمييز",ban:"حظر",unban:"رفع الحظر",resolve:"تم الحل",social:"روابط التواصل",backend:"ربط الخادم (Supabase)",backend2:"ضع URL و anon key بعد إنشاء المشروع وتشغيل SQL",setpass:"تعيين كلمة مرور الإدارة",setpass2:"أول مرة — اختر كلمة قوية (٨+ أحرف)",searchplace:"ابحث عن مدينة…",results:"النتائج",km:"كم",ago:"قبل",today:"اليوم"},
-en:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKET",hero:"Buy, sell, give for free",herop:"New, second-hand and free goods — across Kurdistan & Iraq",search:"Search goods…",home:"Home",map:"Map",sell:"Sell",chat:"Chat",profile:"Profile",cats:"Categories",free:"Free",new:"New",used:"Used",all:"All",latest:"Latest listings",seeall:"See all",empty:"No listings yet",empty2:"Be the first to post!",post:"Post a listing",price:"Price",neg:"Negotiable",fixed:"Fixed price",title:"Title",cat:"Category",cond:"Condition",desc:"Description",city:"City",photos:"Photos (up to 8)",addphoto:"Add photos or drag & drop",delivery:"Delivery",pickup:"Pickup",deliv:"Delivery available",both:"Both",contact:"Contact",chatonly:"Chat only",showphone:"Show phone",showemail:"Show email",showboth:"Show both",exact:"Show exact location",approx:"Approximate area shown (privacy)",publish:"Publish",save:"Save",login:"Log in",register:"Create account",name:"Name",email:"Email",phone:"Phone number",pass:"Password",logout:"Log out",my:"My listings",favs:"Favorites",settings:"Settings",lang:"Language",chatseller:"Chat with seller",seller:"Seller",member:"Member since",listings:"listings",similar:"Similar listings",safety:"Safety tips",safety2:"Meet in a public place, inspect before paying, never send money in advance.",report:"Report",block:"Block",share:"Share",sold:"Sold",reserved:"Reserved",active:"Active",edit:"Edit",del:"Delete",renew:"Renew",filters:"Filters",min:"Min price",max:"Max price",sort:"Sort",newest:"Newest",cheap:"Cheapest",near:"Nearest",radius:"Radius (km)",myloc:"My location",pickloc:"Pick location on map",send:"Send",type:"Type a message…",typing:"typing…",notif:"Notifications",none:"Nothing here",welcome:"Welcome",guest:"Guest",loginneed:"Please log in first",err:"Something went wrong",exists:"Account already exists",autherr:"Wrong details",done:"Done ✓",confirm:"Are you sure?",yes:"Yes",no:"No",exit:"Exit the app?",exitb:"Exit",stay:"Stay",demo:"Demo mode — data stays on this device until the server is connected",admin:"Admin",views:"views",freebadge:"FREE 🎁",currency:"Currency",or:"or",withphone:"With phone",withemail:"With email",profilephoto:"Profile photo",ann:"Announcement",users:"Users",reports:"Reports",feature:"Feature",ban:"Ban",unban:"Unban",resolve:"Resolve",social:"Social / contact links",backend:"Server connection (Supabase)",backend2:"Paste URL + anon key after creating the project and running the SQL",setpass:"Set admin password",setpass2:"First time — choose a strong password (8+ chars)",searchplace:"Search city / place…",results:"Results",km:"km",ago:"ago",today:"Today"},
-de:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKT",hero:"Kaufen, verkaufen, verschenken",herop:"Neu, gebraucht und kostenlos — in ganz Kurdistan & Irak",search:"Artikel suchen…",home:"Start",map:"Karte",sell:"Verkaufen",chat:"Chat",profile:"Profil",cats:"Kategorien",free:"Kostenlos",new:"Neu",used:"Gebraucht",all:"Alle",latest:"Neueste Anzeigen",seeall:"Alle ansehen",empty:"Noch keine Anzeigen",empty2:"Sei der Erste!",post:"Anzeige aufgeben",price:"Preis",neg:"Verhandelbar",fixed:"Festpreis",title:"Titel",cat:"Kategorie",cond:"Zustand",desc:"Beschreibung",city:"Stadt",photos:"Fotos (bis 8)",addphoto:"Fotos hinzufügen oder ziehen",delivery:"Lieferung",pickup:"Abholung",deliv:"Lieferung möglich",both:"Beides",contact:"Kontakt",chatonly:"Nur Chat",showphone:"Nummer zeigen",showemail:"E-Mail zeigen",showboth:"Beides zeigen",exact:"Genauen Standort zeigen",approx:"Ungefähre Gegend (Privatsphäre)",publish:"Veröffentlichen",save:"Speichern",login:"Anmelden",register:"Konto erstellen",name:"Name",email:"E-Mail",phone:"Telefonnummer",pass:"Passwort",logout:"Abmelden",my:"Meine Anzeigen",favs:"Favoriten",settings:"Einstellungen",lang:"Sprache",chatseller:"Mit Verkäufer chatten",seller:"Verkäufer",member:"Mitglied seit",listings:"Anzeigen",similar:"Ähnliche Anzeigen",safety:"Sicherheitstipps",safety2:"An öffentlichem Ort treffen, vor Zahlung prüfen, nie Vorkasse senden.",report:"Melden",block:"Blockieren",share:"Teilen",sold:"Verkauft",reserved:"Reserviert",active:"Aktiv",edit:"Bearbeiten",del:"Löschen",renew:"Erneuern",filters:"Filter",min:"Min. Preis",max:"Max. Preis",sort:"Sortieren",newest:"Neueste",cheap:"Günstigste",near:"Nächste",radius:"Radius (km)",myloc:"Mein Standort",pickloc:"Standort auf Karte wählen",send:"Senden",type:"Nachricht schreiben…",typing:"schreibt…",notif:"Mitteilungen",none:"Nichts hier",welcome:"Willkommen",guest:"Gast",loginneed:"Bitte zuerst anmelden",err:"Etwas ist schiefgelaufen",exists:"Konto existiert bereits",autherr:"Falsche Daten",done:"Fertig ✓",confirm:"Bist du sicher?",yes:"Ja",no:"Nein",exit:"App verlassen?",exitb:"Verlassen",stay:"Bleiben",demo:"Demo-Modus — Daten nur auf diesem Gerät, bis der Server verbunden ist",admin:"Admin",views:"Aufrufe",freebadge:"KOSTENLOS 🎁",currency:"Währung",or:"oder",withphone:"Mit Telefon",withemail:"Mit E-Mail",profilephoto:"Profilfoto",ann:"Ankündigung",users:"Nutzer",reports:"Meldungen",feature:"Hervorheben",ban:"Sperren",unban:"Entsperren",resolve:"Erledigt",social:"Social-/Kontaktlinks",backend:"Serververbindung (Supabase)",backend2:"URL + anon key nach Projektanlage und SQL einfügen",setpass:"Admin-Passwort setzen",setpass2:"Erstes Mal — starkes Passwort (8+ Zeichen)",searchplace:"Stadt / Ort suchen…",results:"Ergebnisse",km:"km",ago:"vor",today:"Heute"}};
+ku:{dir:"rtl",app:"کورد کاڵا",tag:"بازاڕی کوردستان",hero:"بکڕە، بفرۆشە، دیاری ببەخشە",herop:"کاڵای نوێ، دەستی دوو و دیاری — لە هەموو کوردستان و عێراق",search:"گەڕان بۆ کاڵا…",home:"سەرەکی",map:"ماپ",sell:"بفرۆشە",chat:"چات",profile:"هەژمار",cats:"بەشەکان",free:"دیاری",new:"نوێ",used:"دەستی دوو",all:"هەموو",latest:"نوێترین کاڵاکان",seeall:"هەمووی ببینە",empty:"هێشتا هیچ کاڵایەک نییە",empty2:"یەکەم کەس بە کاڵا دابنێیت!",post:"کاڵا دابنێ",price:"نرخ",neg:"قابیلی گفتوگۆیە",fixed:"نرخی جێگیر",title:"ناونیشان",cat:"بەش",cond:"دۆخ",desc:"وەسف",city:"شار",photos:"وێنەکان (تا ٨)",addphoto:"وێنە زیاد بکە یان ڕایبکێشە",delivery:"گەیاندن",pickup:"وەرگرتن لە شوێن",deliv:"گەیاندن هەیە",both:"هەردووکیان",contact:"پەیوەندی",chatonly:"تەنها چات",showphone:"ژمارە پیشان بدە",showemail:"ئیمێڵ پیشان بدە",showboth:"هەردووکیان پیشان بدە",exact:"شوێنی ورد پیشان بدە",approx:"شوێنی نزیک پیشان دەدرێت (پاراستنی تایبەتمەندی)",publish:"بڵاوبکەرەوە",save:"پاشەکەوت بکە",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",name:"ناو",email:"ئیمێڵ",phone:"ژمارەی مۆبایل",pass:"وشەی نهێنی",logout:"دەرچوون",my:"کاڵاکانی من",favs:"دڵخوازەکان",settings:"ڕێکخستنەکان",lang:"زمان",chatseller:"چات لەگەڵ فرۆشیار",seller:"فرۆشیار",member:"ئەندام لە",listings:"کاڵا",similar:"کاڵای هاوشێوە",safety:"ئامۆژگاری سەلامەتی",safety2:"لە شوێنی گشتی یەکتر ببینن، کاڵاکە بپشکنە پێش پارەدان، هەرگیز پێشوەختە پارە مەنێرە.",report:"ڕاپۆرت",block:"بلۆک بکە",share:"هاوبەش بکە",sold:"فرۆشرا",reserved:"حجزکرا",active:"چالاک",edit:"دەستکاری",del:"سڕینەوە",renew:"نوێکردنەوە",filters:"فلتەر",min:"کەمترین نرخ",max:"زۆرترین نرخ",sort:"ڕیزکردن",newest:"نوێترین",cheap:"هەرزانترین",near:"نزیکترین",radius:"مەودا (کم)",myloc:"شوێنی من",pickloc:"شوێن هەڵبژێرە لە ماپ",send:"بنێرە",type:"پەیام بنووسە…",typing:"دەنووسێت…",notif:"ئاگادارییەکان",none:"هیچ نییە",welcome:"بەخێربێیت",guest:"میوان",loginneed:"بۆ ئەمە دەبێت بچیتە ژوورەوە",err:"هەڵەیەک ڕوویدا",exists:"ئەم هەژمارە پێشتر هەیە",autherr:"زانیارییەکان هەڵەن",done:"تەواو بوو ✓",confirm:"دڵنیایت؟",yes:"بەڵێ",no:"نەخێر",exit:"دەرچوون لە بەرنامە؟",exitb:"دەرچوون",stay:"مانەوە",demo:"دۆخی تاقیکردنەوە — داتاکان تەنها لەم ئامێرەدان تا سێرڤەرەکە دەبەسترێت",admin:"بەڕێوەبەرایەتی",views:"بینین",freebadge:"🎁 دیاری",currency:"دراو",or:"یان",withphone:"بە ژمارە",withemail:"بە ئیمێڵ",profilephoto:"وێنەی پڕۆفایل",ann:"ڕاگەیاندن",users:"بەکارهێنەر",reports:"ڕاپۆرتەکان",feature:"تایبەت بکە",ban:"بلۆک",unban:"هەڵوەشاندنەوەی بلۆک",resolve:"چارەسەر کرا",social:"لینکەکانی سۆشیاڵ / پەیوەندی",backend:"بەستنی سێرڤەر (Supabase)",backend2:"URL و anon key دابنێ دوای دروستکردنی پڕۆژەکە و ڕاکردنی SQL",setpass:"وشەی نهێنی بەڕێوەبەر دابنێ",setpass2:"یەکەم جارە — وشەیەکی بەهێز هەڵبژێرە (٨+ پیت)",searchplace:"گەڕان بۆ شار / شوێن…",results:"ئەنجامەکان",km:"کم",ago:"پێشتر",today:"ئەمڕۆ",menu:"مینیۆ",market:"بازاڕ",myaccount:"هەژمارەکەم",appsec:"بەرنامە",help:"یارمەتی و سەلامەتی",about:"دەربارەی کورد کاڵا",abouttext:"کورد کاڵا بازاڕی کاڵای نوێ، دەستی دوو و دیارییە بۆ هەموو کوردستان و عێراق. کاڵاکەت دابنێ، بفرۆشە، یان وەک دیاری ببەخشە بە کەسانێک کە پێویستیانە.",socialunset:"هێشتا لینکەکان دانەنراون — بەڕێوەبەر لە پانێڵی ئادمیندا دایان دەنێت",version:"وەشان"},
+ar:{dir:"rtl",app:"كورد كالا",tag:"سوق كوردستان",hero:"اشترِ، بِع، قدّم هدية",herop:"جديد ومستعمل وهدايا — في كل كوردستان والعراق",search:"ابحث عن سلعة…",home:"الرئيسية",map:"الخريطة",sell:"بِع",chat:"المحادثة",profile:"حسابي",cats:"الأقسام",free:"هدية",new:"جديد",used:"مستعمل",all:"الكل",latest:"أحدث السلع",seeall:"عرض الكل",empty:"لا توجد سلع بعد",empty2:"كن أول من ينشر!",post:"انشر سلعة",price:"السعر",neg:"قابل للتفاوض",fixed:"سعر ثابت",title:"العنوان",cat:"القسم",cond:"الحالة",desc:"الوصف",city:"المدينة",photos:"الصور (حتى ٨)",addphoto:"أضف صوراً أو اسحبها",delivery:"التوصيل",pickup:"استلام من المكان",deliv:"يوجد توصيل",both:"كلاهما",contact:"التواصل",chatonly:"محادثة فقط",showphone:"إظهار الرقم",showemail:"إظهار الإيميل",showboth:"إظهار كليهما",exact:"إظهار الموقع الدقيق",approx:"يظهر موقع تقريبي (حماية الخصوصية)",publish:"انشر",save:"حفظ",login:"تسجيل الدخول",register:"إنشاء حساب",name:"الاسم",email:"الإيميل",phone:"رقم الهاتف",pass:"كلمة المرور",logout:"تسجيل الخروج",my:"سلعي",favs:"المفضلة",settings:"الإعدادات",lang:"اللغة",chatseller:"محادثة البائع",seller:"البائع",member:"عضو منذ",listings:"سلعة",similar:"سلع مشابهة",safety:"نصائح السلامة",safety2:"تقابلا في مكان عام، افحص السلعة قبل الدفع، لا ترسل مالاً مقدماً أبداً.",report:"إبلاغ",block:"حظر",share:"مشاركة",sold:"تم البيع",reserved:"محجوز",active:"نشط",edit:"تعديل",del:"حذف",renew:"تجديد",filters:"التصفية",min:"أقل سعر",max:"أعلى سعر",sort:"الترتيب",newest:"الأحدث",cheap:"الأرخص",near:"الأقرب",radius:"النطاق (كم)",myloc:"موقعي",pickloc:"اختر الموقع على الخريطة",send:"إرسال",type:"اكتب رسالة…",typing:"يكتب…",notif:"الإشعارات",none:"لا شيء",welcome:"أهلاً بك",guest:"ضيف",loginneed:"يجب تسجيل الدخول",err:"حدث خطأ",exists:"الحساب موجود مسبقاً",autherr:"بيانات غير صحيحة",done:"تم ✓",confirm:"هل أنت متأكد؟",yes:"نعم",no:"لا",exit:"الخروج من التطبيق؟",exitb:"خروج",stay:"بقاء",demo:"وضع التجربة — البيانات على هذا الجهاز فقط حتى ربط الخادم",admin:"الإدارة",views:"مشاهدة",freebadge:"🎁 هدية",currency:"العملة",or:"أو",withphone:"برقم الهاتف",withemail:"بالإيميل",profilephoto:"صورة الملف",ann:"إعلان",users:"المستخدمون",reports:"البلاغات",feature:"تمييز",ban:"حظر",unban:"رفع الحظر",resolve:"تم الحل",social:"روابط التواصل",backend:"ربط الخادم (Supabase)",backend2:"ضع URL و anon key بعد إنشاء المشروع وتشغيل SQL",setpass:"تعيين كلمة مرور الإدارة",setpass2:"أول مرة — اختر كلمة قوية (٨+ أحرف)",searchplace:"ابحث عن مدينة…",results:"النتائج",km:"كم",ago:"قبل",today:"اليوم",menu:"القائمة",market:"السوق",myaccount:"حسابي",appsec:"التطبيق",help:"المساعدة والسلامة",about:"حول كورد كالا",abouttext:"كورد كالا سوق للجديد والمستعمل والهدايا في كل كوردستان والعراق. انشر سلعتك، بِعها، أو قدّمها هدية لمن يحتاجها.",socialunset:"لم تُضف الروابط بعد — يضيفها المدير من لوحة الإدارة",version:"الإصدار"},
+en:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKET",hero:"Buy, sell, give a gift",herop:"New, second-hand and gift goods — across Kurdistan & Iraq",search:"Search goods…",home:"Home",map:"Map",sell:"Sell",chat:"Chat",profile:"Profile",cats:"Categories",free:"Gift",new:"New",used:"Used",all:"All",latest:"Latest listings",seeall:"See all",empty:"No listings yet",empty2:"Be the first to post!",post:"Post a listing",price:"Price",neg:"Negotiable",fixed:"Fixed price",title:"Title",cat:"Category",cond:"Condition",desc:"Description",city:"City",photos:"Photos (up to 8)",addphoto:"Add photos or drag & drop",delivery:"Delivery",pickup:"Pickup",deliv:"Delivery available",both:"Both",contact:"Contact",chatonly:"Chat only",showphone:"Show phone",showemail:"Show email",showboth:"Show both",exact:"Show exact location",approx:"Approximate area shown (privacy)",publish:"Publish",save:"Save",login:"Log in",register:"Create account",name:"Name",email:"Email",phone:"Phone number",pass:"Password",logout:"Log out",my:"My listings",favs:"Favorites",settings:"Settings",lang:"Language",chatseller:"Chat with seller",seller:"Seller",member:"Member since",listings:"listings",similar:"Similar listings",safety:"Safety tips",safety2:"Meet in a public place, inspect before paying, never send money in advance.",report:"Report",block:"Block",share:"Share",sold:"Sold",reserved:"Reserved",active:"Active",edit:"Edit",del:"Delete",renew:"Renew",filters:"Filters",min:"Min price",max:"Max price",sort:"Sort",newest:"Newest",cheap:"Cheapest",near:"Nearest",radius:"Radius (km)",myloc:"My location",pickloc:"Pick location on map",send:"Send",type:"Type a message…",typing:"typing…",notif:"Notifications",none:"Nothing here",welcome:"Welcome",guest:"Guest",loginneed:"Please log in first",err:"Something went wrong",exists:"Account already exists",autherr:"Wrong details",done:"Done ✓",confirm:"Are you sure?",yes:"Yes",no:"No",exit:"Exit the app?",exitb:"Exit",stay:"Stay",demo:"Demo mode — data stays on this device until the server is connected",admin:"Admin",views:"views",freebadge:"🎁 GIFT",currency:"Currency",or:"or",withphone:"With phone",withemail:"With email",profilephoto:"Profile photo",ann:"Announcement",users:"Users",reports:"Reports",feature:"Feature",ban:"Ban",unban:"Unban",resolve:"Resolve",social:"Social / contact links",backend:"Server connection (Supabase)",backend2:"Paste URL + anon key after creating the project and running the SQL",setpass:"Set admin password",setpass2:"First time — choose a strong password (8+ chars)",searchplace:"Search city / place…",results:"Results",km:"km",ago:"ago",today:"Today",menu:"Menu",market:"Marketplace",myaccount:"My account",appsec:"App",help:"Help & safety",about:"About Kurd Kala",abouttext:"Kurd Kala is the marketplace for new, second-hand and gift goods across Kurdistan and Iraq. Post your item, sell it, or give it as a gift to someone who needs it.",socialunset:"Links not added yet — the admin adds them in the admin panel",version:"Version"},
+de:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKT",hero:"Kaufen, verkaufen, verschenken",herop:"Neu, gebraucht und Geschenke — in ganz Kurdistan & Irak",search:"Artikel suchen…",home:"Start",map:"Karte",sell:"Verkaufen",chat:"Chat",profile:"Profil",cats:"Kategorien",free:"Geschenk",new:"Neu",used:"Gebraucht",all:"Alle",latest:"Neueste Anzeigen",seeall:"Alle ansehen",empty:"Noch keine Anzeigen",empty2:"Sei der Erste!",post:"Anzeige aufgeben",price:"Preis",neg:"Verhandelbar",fixed:"Festpreis",title:"Titel",cat:"Kategorie",cond:"Zustand",desc:"Beschreibung",city:"Stadt",photos:"Fotos (bis 8)",addphoto:"Fotos hinzufügen oder ziehen",delivery:"Lieferung",pickup:"Abholung",deliv:"Lieferung möglich",both:"Beides",contact:"Kontakt",chatonly:"Nur Chat",showphone:"Nummer zeigen",showemail:"E-Mail zeigen",showboth:"Beides zeigen",exact:"Genauen Standort zeigen",approx:"Ungefähre Gegend (Privatsphäre)",publish:"Veröffentlichen",save:"Speichern",login:"Anmelden",register:"Konto erstellen",name:"Name",email:"E-Mail",phone:"Telefonnummer",pass:"Passwort",logout:"Abmelden",my:"Meine Anzeigen",favs:"Favoriten",settings:"Einstellungen",lang:"Sprache",chatseller:"Mit Verkäufer chatten",seller:"Verkäufer",member:"Mitglied seit",listings:"Anzeigen",similar:"Ähnliche Anzeigen",safety:"Sicherheitstipps",safety2:"An öffentlichem Ort treffen, vor Zahlung prüfen, nie Vorkasse senden.",report:"Melden",block:"Blockieren",share:"Teilen",sold:"Verkauft",reserved:"Reserviert",active:"Aktiv",edit:"Bearbeiten",del:"Löschen",renew:"Erneuern",filters:"Filter",min:"Min. Preis",max:"Max. Preis",sort:"Sortieren",newest:"Neueste",cheap:"Günstigste",near:"Nächste",radius:"Radius (km)",myloc:"Mein Standort",pickloc:"Standort auf Karte wählen",send:"Senden",type:"Nachricht schreiben…",typing:"schreibt…",notif:"Mitteilungen",none:"Nichts hier",welcome:"Willkommen",guest:"Gast",loginneed:"Bitte zuerst anmelden",err:"Etwas ist schiefgelaufen",exists:"Konto existiert bereits",autherr:"Falsche Daten",done:"Fertig ✓",confirm:"Bist du sicher?",yes:"Ja",no:"Nein",exit:"App verlassen?",exitb:"Verlassen",stay:"Bleiben",demo:"Demo-Modus — Daten nur auf diesem Gerät, bis der Server verbunden ist",admin:"Admin",views:"Aufrufe",freebadge:"🎁 GESCHENK",currency:"Währung",or:"oder",withphone:"Mit Telefon",withemail:"Mit E-Mail",profilephoto:"Profilfoto",ann:"Ankündigung",users:"Nutzer",reports:"Meldungen",feature:"Hervorheben",ban:"Sperren",unban:"Entsperren",resolve:"Erledigt",social:"Social-/Kontaktlinks",backend:"Serververbindung (Supabase)",backend2:"URL + anon key nach Projektanlage und SQL einfügen",setpass:"Admin-Passwort setzen",setpass2:"Erstes Mal — starkes Passwort (8+ Zeichen)",searchplace:"Stadt / Ort suchen…",results:"Ergebnisse",km:"km",ago:"vor",today:"Heute",menu:"Menü",market:"Marktplatz",myaccount:"Mein Konto",appsec:"App",help:"Hilfe & Sicherheit",about:"Über Kurd Kala",abouttext:"Kurd Kala ist der Marktplatz für neue, gebrauchte und Geschenk-Artikel in ganz Kurdistan und Irak. Stelle deinen Artikel ein, verkaufe ihn oder verschenke ihn an jemanden, der ihn braucht.",socialunset:"Links noch nicht eingetragen — der Admin trägt sie im Admin-Bereich ein",version:"Version"}};
 let LANG=localStorage.getItem("kk_lang")||"ku";
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
 const ICONS={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".25"/><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -148,8 +205,29 @@ gift:'<rect x="3.5" y="8" width="17" height="4" fill="currentColor" opacity=".45
 box:'<path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z" fill="currentColor" opacity=".3"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2"/>',
 gear:'<circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
 globe:'<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".25"/><path d="M3 12h18M12 3c2.8 2.6 4 5.7 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.7-4-9s1.2-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+menu:'<path d="M4 7h13M4 12h16M4 17h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.5" cy="7" r="1.9" fill="currentColor"/><circle cx="17" cy="17" r="1.9" fill="currentColor"/>',
+sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z" fill="currentColor" opacity=".55"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/>',
+recycle:'<path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3.5v4.5H16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12a8 8 0 0 0 2.3 5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>',
+shield:'<path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5z" fill="currentColor" opacity=".32"/><path d="M8.8 11.8l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>',
+info:'<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".28"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><path d="M12 11.5V16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+share:'<circle cx="6" cy="12" r="2.6" fill="currentColor" opacity=".55"/><circle cx="17.5" cy="5.5" r="2.6" fill="currentColor" opacity=".55"/><circle cx="17.5" cy="18.5" r="2.6" fill="currentColor" opacity=".55"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4" stroke="currentColor" stroke-width="2.1"/>',
+flag:'<path d="M5.5 21V4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 4.5c4-2.2 7 2 12.5 0v8c-5.5 2-8.5-2.2-12.5 0z" fill="currentColor" opacity=".45"/>',
+camera:'<rect x="3" y="7" width="18" height="13" rx="3.5" fill="currentColor" opacity=".32"/><circle cx="12" cy="13.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7" fill="currentColor" opacity=".6"/>',
+search:'<circle cx="10.8" cy="10.8" r="6.3" fill="currentColor" opacity=".28"/><circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+chev:'<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+logout:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>',
+edit:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" fill="currentColor" opacity=".42"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="2.1"/>',
+trash:'<path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10.5v6M14 10.5v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" opacity=".6"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="currentColor" opacity=".3"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',
+pin:'<path d="M12 21.5S5 15.8 5 10a7 7 0 1 1 14 0c0 5.8-7 11.5-7 11.5z" fill="currentColor" opacity=".4"/><circle cx="12" cy="10" r="2.7" fill="currentColor"/>',
+truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z" fill="currentColor" opacity=".35"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/>',
+lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="currentColor" opacity=".4"/><path d="M8 10.5V8a4 4 0 1 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor"/>',
+plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+send:'<path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z" fill="currentColor" opacity=".45"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/>'};
 const icon=(n,c="")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.box}</svg>`;
+const ii=n=>`<span class="iic">${icon(n)}</span>`;
 const CATS=[
 {id:"electronics",ic:"phone",ku:"مۆبایل و ئەلیکترۆنی",ar:"هواتف وإلكترونيات",en:"Phones & Electronics",de:"Handys & Elektronik"},
 {id:"vehicles",ic:"car",ku:"ئۆتۆمبێل و ئامێر",ar:"سيارات ومركبات",en:"Cars & Vehicles",de:"Autos & Fahrzeuge"},
@@ -160,7 +238,7 @@ const CATS=[
 {id:"books",ic:"book",ku:"کتێب و خوێندن",ar:"كتب ودراسة",en:"Books & Study",de:"Bücher & Lernen"},
 {id:"animals",ic:"paw",ku:"ئاژەڵ",ar:"حيوانات",en:"Animals",de:"Tiere"},
 {id:"services",ic:"tool",ku:"خزمەتگوزاری",ar:"خدمات",en:"Services",de:"Dienstleistungen"},
-{id:"free",ic:"gift",ku:"بەخۆڕایی ببەخشە",ar:"تبرع مجاني",en:"Free / Giveaway",de:"Verschenken"},
+{id:"free",ic:"gift",ku:"دیاری",ar:"هدية",en:"Gift",de:"Geschenk"},
 {id:"other",ic:"box",ku:"هیتر",ar:"أخرى",en:"Other",de:"Sonstiges"}];
 const catName=id=>{const c=CATS.find(x=>x.id===id);return c?c[LANG]||c.en:id};
 const PLACES=[["هەولێر Erbil",36.19,44.01],["سلێمانی Sulaymaniyah",35.56,45.43],["دهۆک Duhok",36.86,42.99],["هەڵەبجە Halabja",35.18,45.99],["کەرکوک Kirkuk",35.47,44.39],["زاخۆ Zakho",37.14,42.68],["سۆران Soran",36.65,44.54],["ڕانیە Ranya",36.25,44.88],["کۆیە Koya",36.08,44.63],["شەقڵاوە Shaqlawa",36.40,44.32],["ئاکرێ Akre",36.74,43.89],["ئامێدی Amedi",37.09,43.49],["چەمچەماڵ Chamchamal",35.53,44.83],["کەلار Kalar",34.63,45.32],["دەربەندیخان Darbandikhan",35.11,45.69],["پێنجوێن Penjwen",35.62,45.95],["سەید سادق Said Sadiq",35.35,45.87],["دووکان Dokan",35.95,44.95],["خانەقین Khanaqin",34.35,45.39],["بەغدا Baghdad",33.31,44.36],["بەسرە Basra",30.51,47.78],["موسڵ Mosul",36.34,43.13],["نجەف Najaf",32.0,44.33],["کەربەلا Karbala",32.62,44.02],["هیلە Hillah",32.47,44.43],["ناسریە Nasiriyah",31.05,46.26],["ئەممارە Amarah",31.84,47.15],["دیوانیە Diwaniyah",31.99,44.92],["کووت Kut",32.51,45.82],["رامادی Ramadi",33.42,43.30],["تکریت Tikrit",34.61,43.68],["سامەڕا Samarra",34.20,43.87],["بەعقوبە Baqubah",33.75,44.64],["فەلوجە Fallujah",33.35,43.78],["کوردستانی ئێران Sanandaj",35.31,47.0],["کرماشان Kermanshah",34.31,47.07],["مەهاباد Mahabad",36.76,45.72],["ورمێ Urmia",37.55,45.07],["ئامەد Diyarbakir",37.91,40.24],["قامیشلۆ Qamishli",37.05,41.22],["بەرلین Berlin",52.52,13.40],["میونخ Munich",48.14,11.58],["هامبۆرگ Hamburg",53.55,9.99],["کۆڵن Cologne",50.94,6.96],["فرانکفۆرت Frankfurt",50.11,8.68],["شتوتگارت Stuttgart",48.78,9.18],["هانۆڤەر Hanover",52.37,9.73],["دۆرتمۆند Dortmund",51.51,7.47],["لەندەن London",51.51,-0.13],["ستۆکهۆڵم Stockholm",59.33,18.07]];
@@ -310,32 +388,32 @@ function condTag(l){if(l.status==="sold")return`<span class="tag sold">${t("sold
  return`<span class="tag ${l.condition}">${t(l.condition==="free"?"free":l.condition)}</span>`}
 function cardHtml(l){const ph=l.photos&&l.photos[0];
  return`<div class="card" role="button" onclick="go('detail',{id:'${l.id}'})"><div class="ph">${condTag(l)}
- ${ph?`<img src="${ph}" alt="">`:`<span style="font-size:52px">${l.condition==="free"?"🎁":"🛍️"}</span>`}
- <button class="favbtn ${l.fav?"on":""}" onclick="event.stopPropagation();toggleFav('${l.id}',this)">${icon("heart")}</button></div>
+ ${ph?`<img src="${ph}" alt="">`:`<span class="phic">${icon(l.condition==="free"?"gift":"box")}</span>`}
+ <button class="favbtn ${l.fav?"on":""}" onclick="event.stopPropagation();toggleFav('${l.id}',this)"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span></button></div>
  <div class="bd"><h3>${esc(l.title)}</h3>${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))}</div></div></div>`}
 async function toggleFav(id,btn){if(!ME){toast(t("loginneed"));go("auth");return}
  const r=await api("toggle_fav",{id});if(r.ok&&btn)btn.classList.toggle("on",r.fav)}
-function emptyHtml(){return`<div class="empty"><div class="big">🛍️</div><b>${t("empty")}</b><p>${t("empty2")}</p>
- <button class="btn red" onclick="go('post')">+ ${t("post")}</button></div>`}
+function emptyHtml(){return`<div class="empty"><div class="big">${icon("gift")}</div><b>${t("empty")}</b><p>${t("empty2")}</p>
+ <button class="btn red" onclick="go('post')">${ii("plus")} ${t("post")}</button></div>`}
 function renderChrome(){
  document.documentElement.lang=LANG==="ku"?"ckb":LANG;document.documentElement.dir=I18N[LANG].dir;
  $("#demobar").innerHTML=REMOTE?"":`<div class="demo">⚠️ ${t("demo")}</div>`;
- $("#hdr").innerHTML=`<div class="side"></div>
+ $("#hdr").innerHTML=`<div class="side"><button class="iconbtn" onclick="openMenu()" aria-label="${t("menu")}">${icon("menu")}</button></div>
   <div class="logo" onclick="logoTap()"><img src="${LOGO}" alt=""><span><b>${t("app")}</b><small>${t("tag")}</small></span></div>
   <div class="side"><button class="iconbtn" onclick="go('notif')" aria-label="${t("notif")}">${icon("bell")}${unreadNotif?`<span class="badge">${unreadNotif}</span>`:""}</button></div>`;
  const v=CUR.view;
- const navBtn=(view,ic,label)=>`<button class="${v===view?"on":""}" onclick="go('${view}',{},true)">${icon(ic)}${label}${view==="chats"&&unreadChat?`<span class="badge">${unreadChat}</span>`:""}</button>`;
+ const navBtn=(view,ic,label)=>`<button class="${v===view?"on":""}" onclick="go('${view}',{},true)"><span class="gtile">${icon(ic)}</span>${label}${view==="chats"&&unreadChat?`<span class="badge">${unreadChat}</span>`:""}</button>`;
  $("#nav").innerHTML=navBtn("home","home",t("home"))+navBtn("map","map",t("map"))
-  +`<button class="sell" onclick="go('post')"><i>+</i>${t("sell")}</button>`
+  +`<button class="sell" onclick="go('post')"><i>${icon("plus")}</i>${t("sell")}</button>`
   +navBtn("chats","chat",t("chat"))+navBtn("profile","user",t("profile"));
 }
 function logoTap(){logoTaps++;setTimeout(()=>logoTaps=0,1600);if(logoTaps>=5){logoTaps=0;go("admin")}}
 async function refreshBadges(){if(!ME){unreadChat=0;unreadNotif=0;return}
  const c=await api("chats");if(c.ok)unreadChat=c.unread_total||0;
  const n=await api("notifications");if(n.ok)unreadNotif=n.unread||0;renderChrome()}
-function go(view,params={},root=false){if(!root&&CUR.view!==view)STACK.push(CUR);
+function go(view,params={},root=false){closeMenu();if(!root&&CUR.view!==view)STACK.push(CUR);
  if(root)STACK=[];CUR={view,...params};render()}
-function back(){const prev=STACK.pop();if(prev){CUR=prev;render();return true}
+function back(){if(MENU_OPEN){closeMenu();return true}const prev=STACK.pop();if(prev){CUR=prev;render();return true}
  dlg(`<div style="text-align:center"><img src="${LOGO}" style="width:72px;border-radius:20px"><h3>${t("exit")}</h3>
  <div class="row" style="margin-top:14px"><button class="btn ghost grow" onclick="closeDlg()">${t("stay")}</button>
  <button class="btn red grow" onclick="exitApp()">${t("exitb")}</button></div></div>`);return true}
@@ -360,19 +438,19 @@ VIEWS.home=async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
  <div class="hero"><h1>${t("hero")}</h1><p>${t("herop")}</p><div class="flag"><i></i><i></i><i></i></div></div>
  ${(BOOT.announcements||[]).map(a=>`<div class="ann"><b>📣 ${esc(a.title)}</b><div class="small">${esc(a.body||"")}</div></div>`).join("")}
  <form class="searchpill" onsubmit="event.preventDefault();go('search',{q:this.q.value})">
-  <input name="q" placeholder="🔎 ${t("search")}"><button class="btn">${t("search").split(" ")[0]}</button></form>
+  <input name="q" placeholder="${t("search")}"><button class="btn">${t("search").split(" ")[0]}</button></form>
  <div class="chips">
-  <button class="chip free" onclick="go('search',{cond:'free'})">🎁 ${t("free")}</button>
-  <button class="chip" onclick="go('search',{cond:'new'})">✨ ${t("new")}</button>
-  <button class="chip" onclick="go('search',{cond:'used'})">♻️ ${t("used")}</button>
-  <button class="chip" onclick="go('map')">🗺️ ${t("near")}</button></div>
+  <button class="chip free" onclick="go('search',{cond:'free'})">${icon("gift")} ${t("free")}</button>
+  <button class="chip" onclick="go('search',{cond:'new'})">${icon("sparkle")} ${t("new")}</button>
+  <button class="chip" onclick="go('search',{cond:'used'})">${icon("recycle")} ${t("used")}</button>
+  <button class="chip" onclick="go('map')">${icon("map")} ${t("near")}</button></div>
  <h2 class="sec">${t("cats")}</h2>
  <div class="catgrid">${CATS.map(c=>`<button class="cat" onclick="go('search',{cat:'${c.id}'})">
-   <span class="ic" style="color:var(--green)">${icon(c.ic)}</span><b>${esc(c[LANG]||c.en)}</b>
+   <span class="ic gtile">${icon(c.ic)}</span><b>${esc(c[LANG]||c.en)}</b>
    <span>${(BOOT.counts||{})[c.id]||0} ${t("listings")}</span></button>`).join("")}</div>
- ${sec("🎁 "+t("free"),free.items,"free")}
- ${sec("✨ "+t("new"),neu.items,"new")}
- ${sec("♻️ "+t("used"),used.items,"used")}
+ ${sec(ii("gift")+" "+t("free"),free.items,"free")}
+ ${sec(ii("sparkle")+" "+t("new"),neu.items,"new")}
+ ${sec(ii("recycle")+" "+t("used"),used.items,"used")}
  <h2 class="sec">${t("latest")}</h2>
  ${latest.items&&latest.items.length?`<div class="grid">${latest.items.map(cardHtml).join("")}</div>`:emptyHtml()}
  ${socialHtml()}`;
@@ -384,18 +462,18 @@ function socialHtml(){const s=BOOT.settings||{};const links=[["WhatsApp",s.whats
 VIEWS.search=async()=>{
  const f={q:CUR.q||"",cat:CUR.cat||"",cond:CUR.cond||"",city:CUR.city||"",min:"",max:"",sort:"newest"};
  $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("filters")}</h2>
- <form id="sf"><input name="q" value="${esc(f.q)}" placeholder="🔎 ${t("search")}">
+ <form id="sf"><input name="q" value="${esc(f.q)}" placeholder="${t("search")}">
  <label>${t("cat")}</label><select name="cat"><option value="">${t("all")}</option>
  ${CATS.map(c=>`<option value="${c.id}" ${f.cat===c.id?"selected":""}>${esc(c[LANG]||c.en)}</option>`).join("")}</select>
  <label>${t("cond")}</label><div class="seg" id="condseg">
- ${[["",t("all")],["free","🎁 "+t("free")],["new",t("new")],["used",t("used")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${f.cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
+ ${[["",t("all")],["free",t("free")],["new",t("new")],["used",t("used")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${f.cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
  <div class="row"><div class="grow"><label>${t("min")}</label><input name="min" type="number" min="0"></div>
  <div class="grow"><label>${t("max")}</label><input name="max" type="number" min="0"></div></div>
  <label>${t("city")}</label><select name="city"><option value="">${t("all")}</option>
  ${PLACES.map(p=>`<option>${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}</option>`).join("")}</select>
  <label>${t("sort")}</label><select name="sort"><option value="newest">${t("newest")}</option>
  <option value="cheap">${t("cheap")}</option><option value="near">${t("near")}</option></select>
- <button class="btn block" style="margin-top:16px">🔎 ${t("results")}</button></form>
+ <button class="btn block" style="margin-top:16px">${ii("search")} ${t("results")}</button></form>
  <div id="sres" style="margin-top:16px"></div>`;
  let cond=f.cond;
  $("#condseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;cond=b.dataset.v;
@@ -411,10 +489,10 @@ VIEWS.detail=async()=>{
  if(!r.ok){$("#app").innerHTML=backBtn()+emptyHtml();return}
  const l=r.item,s=l.seller||{};const mine=ME&&ME.id===l.owner_id;
  $("#app").innerHTML=`${backBtn()}
- <div class="gal">${l.photos&&l.photos.length?l.photos.map(p=>`<img src="${p}">`).join(""):`<div class="noimg">${l.condition==="free"?"🎁":"🛍️"}</div>`}</div>
+ <div class="gal">${l.photos&&l.photos.length?l.photos.map(p=>`<img src="${p}">`).join(""):`<div class="noimg">${icon(l.condition==="free"?"gift":"box")}</div>`}</div>
  <div class="panel"><div class="row"><div class="grow"><h1 style="margin:0 0 6px;font-size:22px">${esc(l.title)}</h1>
  ${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))} · 👁 ${l.views||0} ${t("views")}</div></div>
- <button class="iconbtn" onclick="toggleFav('${l.id}',this);this.classList.toggle('on')">${icon("heart")}</button></div>
+ <button class="iconbtn" onclick="toggleFav('${l.id}',this);this.classList.toggle('on')"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span></button></div>
  <p style="white-space:pre-wrap">${esc(l.description||"")}</p>
  <div class="meta">🚚 ${t(l.delivery==="delivery"?"deliv":l.delivery==="both"?"both":"pickup")} · ${t(l.condition==="free"?"free":l.condition)}</div>
  ${s.phone?`<a class="btn ghost block" style="margin-top:12px" href="tel:${esc(s.phone)}">📞 ${esc(s.phone)}</a>`:""}
@@ -702,22 +780,22 @@ VIEWS.profile=async()=>{
  <div class="grow"><h2 style="margin:0">${esc(ME.name)}</h2>
  <div class="small">${esc(ME.email||ME.phone||"")} · 📍 ${esc(ME.city||"")}</div></div></div></div>
  <div class="panel menu">
- <button onclick="go('mylist')">${icon("list")} ${t("my")}</button>
- <button onclick="go('favs')">${icon("heart")} ${t("favs")}</button>
- <button onclick="go('chats',{},true)">${icon("chat")} ${t("chat")}${unreadChat?` <span class="badge" style="position:static">${unreadChat}</span>`:""}</button>
- <button onclick="go('editprofile')">${icon("user")} ${t("edit")} ${t("profile")}</button>
- <button onclick="toggleLang()">${icon("globe")} ${t("lang")} <span class="small">${{ku:"کوردی",ar:"العربية",en:"English",de:"Deutsch"}[LANG]}</span></button>
+ <button onclick="go('mylist')"><span class="gtile" style="width:42px;height:42px">${icon("list")}</span> ${t("my")}</button>
+ <button onclick="go('favs')"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span> ${t("favs")}</button>
+ <button onclick="go('chats',{},true)"><span class="gtile" style="width:42px;height:42px">${icon("chat")}</span> ${t("chat")}${unreadChat?` <span class="badge" style="position:static">${unreadChat}</span>`:""}</button>
+ <button onclick="go('editprofile')"><span class="gtile" style="width:42px;height:42px">${icon("user")}</span> ${t("edit")} ${t("profile")}</button>
+ <button onclick="toggleLang()"><span class="gtile" style="width:42px;height:42px">${icon("globe")}</span> ${t("lang")} <span class="small">${{ku:"کوردی",ar:"العربية",en:"English",de:"Deutsch"}[LANG]}</span></button>
  <div id="langbox" style="display:none">${langButtons()}</div>
- <button onclick="logout()" style="color:var(--red)">⏻ ${t("logout")}</button></div>
+ <button onclick="logout()" style="color:var(--red)"><span class="gtile" style="width:42px;height:42px;color:var(--red)">${icon("logout")}</span> ${t("logout")}</button></div>
  ${socialHtml()}`;
 };
 function langButtons(){return[["ku","کوردی (سۆرانی)"],["ar","العربية"],["en","English"],["de","Deutsch"]]
  .map(([v,l])=>`<button onclick="setLang('${v}')" style="padding-inline-start:38px">${LANG===v?"✅ ":""}${l}</button>`).join("")}
 function langMenuHtml(){return`<div class="panel menu">
- <button onclick="toggleLang()">${icon("globe")} ${t("lang")}</button>
+ <button onclick="toggleLang()"><span class="gtile" style="width:42px;height:42px">${icon("globe")}</span> ${t("lang")}</button>
  <div id="langbox" style="display:none">${langButtons()}</div></div>`}
 function bindLang(){}
-function toggleLang(){const b=$("#langbox");if(b)b.style.display=b.style.display==="none"?"block":"none"}
+function toggleLang(id){const b=document.getElementById(id||"langbox");if(b)b.style.display=b.style.display==="none"?"block":"none"}
 function setLang(v){LANG=v;localStorage.setItem("kk_lang",v);render()}
 async function logout(){await api("logout");localStorage.removeItem("kk_token");localStorage.removeItem("kk_me");
  ME=null;unreadChat=0;unreadNotif=0;go("home",{},true)}
@@ -814,6 +892,69 @@ function adminSettings(){const s=BOOT.settings||{};
  $("#setf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const data={};
   ["whatsapp","instagram","tiktok","facebook","telegram","address"].forEach(k=>data[k]=fd.get(k));
   await api("admin_settings",{data});BOOT.settings=data;toast(t("done"))}}
+
+/* ---------- v1.2 professional menu drawer ---------- */
+let MENU_OPEN=false;
+function needAuth(view){closeMenu();if(!ME){toast(t("loginneed"));go("auth");return}go(view)}
+function menuRow(ic,label,onclick,badge,cls){
+ return`<button class="mrow ${cls||""}" onclick="${onclick}"><span class="gtile">${icon(ic)}</span><span>${label}</span>${badge?`<span class="mbadge">${badge}</span>`:""}<span class="chev">${icon("chev")}</span></button>`}
+function openMenu(){
+ const st=BOOT.settings||{};
+ const links=[["WhatsApp",st.whatsapp],["Instagram",st.instagram],["TikTok",st.tiktok],["Facebook",st.facebook],["Telegram",st.telegram]].filter(x=>x[1]);
+ const prof=ME?`<div class="mprof"><div class="row" style="position:relative;z-index:1">
+   <div class="avatar" style="width:60px;height:60px">${ME.photo?`<img src="${ME.photo}">`:esc((ME.name||"?")[0])}</div>
+   <div class="grow"><b style="font-size:18px">${esc(ME.name)}</b>
+   <div class="small" style="color:rgba(255,255,255,.85)">${esc(ME.email||ME.phone||"")}${ME.city?" · "+esc(ME.city):""}</div></div></div></div>`
+  :`<div class="mprof"><div class="row" style="position:relative;z-index:1">
+   <img src="${LOGO}" style="width:58px;height:58px;border-radius:17px">
+   <div class="grow"><b style="font-size:18px">${t("welcome")}</b>
+   <div class="small" style="color:rgba(255,255,255,.85)">${t("guest")}</div></div></div>
+   <button class="btn gold block" style="margin-top:13px;position:relative;z-index:1" onclick="closeMenu();go('auth')">${t("login")} / ${t("register")}</button></div>`;
+ $("#drawer").innerHTML=`<div class="scrim" onclick="closeMenu()"></div>
+ <div class="sheet" role="menu" aria-label="${t("menu")}">
+ <div class="row" style="margin-bottom:12px"><b style="font-size:19px;color:var(--green)">${t("menu")}</b><div class="logo" style="margin-inline-start:auto"><img src="${LOGO}" alt=""><span><b>${t("app")}</b><small>${t("tag")}</small></span></div>
+ <button class="iconbtn" style="margin-inline-start:auto" onclick="closeMenu()" aria-label="✕"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+ ${prof}
+ <div class="msec">${t("market")}</div><div class="mgroup">
+ ${menuRow("home",t("home"),"go('home',{},true)")}
+ ${menuRow("list",t("cats"),"go('cats')")}
+ ${menuRow("gift",t("free"),"go('search',{cond:'free'})")}
+ ${menuRow("sparkle",t("new"),"go('search',{cond:'new'})")}
+ ${menuRow("recycle",t("used"),"go('search',{cond:'used'})")}
+ ${menuRow("map",t("map"),"go('map',{},true)")}
+ ${menuRow("plus",t("post"),"go('post')")}
+ </div>
+ <div class="msec">${t("myaccount")}</div><div class="mgroup">
+ ${menuRow("box",t("my"),"needAuth('mylist')")}
+ ${menuRow("heart",t("favs"),"needAuth('favs')")}
+ ${menuRow("chat",t("chat"),"go('chats',{},true)",unreadChat||"")}
+ ${menuRow("bell",t("notif"),"go('notif')",unreadNotif||"")}
+ ${menuRow("user",t("profile"),"go('profile',{},true)")}
+ </div>
+ <div class="msec">${t("appsec")}</div><div class="mgroup">
+ <button class="mrow" onclick="toggleLang('mlangbox')"><span class="gtile"><span class="gtile" style="width:42px;height:42px">${icon("globe")}</span></span><span>${t("lang")}</span>
+ <span class="small" style="margin-inline-start:auto">${{ku:"کوردی",ar:"العربية",en:"English",de:"Deutsch"}[LANG]}</span><span class="chev" style="margin-inline-start:4px">${icon("chev")}</span></button>
+ <div id="mlangbox" class="msub" style="display:none">${[["ku","کوردی (سۆرانی)"],["ar","العربية"],["en","English"],["de","Deutsch"]].map(([v,l])=>`<button class="${LANG===v?"on":""}" onclick="setLang('${v}')">${LANG===v?ii("sparkle"):""}${l}</button>`).join("")}</div>
+ ${menuRow("gear",t("settings"),ME?"go('editprofile')":"go('profile',{},true)")}
+ ${menuRow("shield",t("help"),"helpDlg()")}
+ ${menuRow("info",t("about"),"aboutDlg()")}
+ ${links.length?links.map(([n,u])=>`<a class="mrow" href="${esc(u)}" target="_blank" rel="noopener"><span class="gtile">${icon("share")}</span><span>${n}</span><span class="chev">${icon("chev")}</span></a>`).join("")
+   :menuRow("share",t("social"),"toast(t('socialunset'))")}
+ ${ME?menuRow("logout",t("logout"),"closeMenu();logout()","","danger"):""}
+ </div>
+ <div class="mfoot"><div class="flag"><i></i><i></i><i></i></div>${t("app")} · ${t("version")} 1.2</div>
+ </div>`;
+ $("#drawer").classList.add("open");MENU_OPEN=true;
+}
+
+function helpDlg(){closeMenu();dlg(`<h3>${ii("shield")} ${t("safety")}</h3><p class="small">${t("safety2")}</p><button class="btn block" style="margin-top:12px" onclick="closeDlg()">${t("done")}</button>`)}
+function aboutDlg(){closeMenu();dlg(`<div style="text-align:center"><img src="${LOGO}" style="width:70px;border-radius:20px"><h3>${t("about")}</h3><p class="small">${t("abouttext")}</p><button class="btn block" style="margin-top:12px" onclick="closeDlg()">${t("done")}</button></div>`)}
+function closeMenu(){const d=$("#drawer");if(d){d.classList.remove("open");d.innerHTML=""}MENU_OPEN=false}
+VIEWS.cats=async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("cats")}</h2>
+ <div class="catgrid">${CATS.map(c=>`<button class="cat" onclick="go('search',{cat:'${c.id}'})">
+ <span class="ic gtile">${icon(c.ic)}</span><b>${esc(c[LANG]||c.en)}</b>
+ <span>${(BOOT.counts||{})[c.id]||0} ${t("listings")}</span></button>`).join("")}</div>`};
 /* ---------- boot ---------- */
 (async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
  render();refreshBadges();
