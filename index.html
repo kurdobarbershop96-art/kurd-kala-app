@@ -23,8 +23,8 @@ label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:14px 
 main{max-width:760px;margin:0 auto;padding:14px 14px 110px;animation:zoom .28s ease}
 @keyframes zoom{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
 .hero{background:linear-gradient(135deg,var(--green),#0b6b43 60%,#128a57);color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(6,78,52,.28)}
-.hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 26%,transparent 27%);opacity:.9}
-.hero h1{margin:0 0 6px;font-size:25px;position:relative;z-index:1}.hero p{margin:0;opacity:.92;position:relative;z-index:1}
+.hero:after{content:"";position:absolute;inset-inline-end:-58px;top:-58px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 26%,transparent 27%);opacity:.9}
+.hero h1{margin:0 0 6px;font-size:25px;position:relative;z-index:1;padding-inline-end:58px}.hero p{margin:0;opacity:.92;position:relative;z-index:1;padding-inline-end:58px}
 .flag{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:16px;position:relative;z-index:1}
 .flag i{flex:1}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#00a651}
 .searchpill{display:flex;gap:8px;margin:14px 0}
@@ -115,9 +115,9 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 <div id="toast"></div>
 <script>
 "use strict";
-/* Kurd Kala v1.0 — backend config: fill after creating the dedicated Supabase
-   project and running kurd-kala-setup.sql. Empty = on-device demo mode. */
-const CFG_DEFAULT={url:"",key:""};
+/* Kurd Kala v1.1 — connected to the dedicated Supabase project "Kurd Kala"
+   (publishable key, safe to embed). Admin "Server connection" can override. */
+const CFG_DEFAULT={url:"https://fdrezlnpbreesabqjwvx.supabase.co",key:"sb_publishable_WXk4GoprxsnjcPe3EbLAxg_z1-YaM0P"};
 const CFG=Object.assign({},CFG_DEFAULT,JSON.parse(localStorage.getItem("kk_cfg")||"{}"));
 const REMOTE=!!(CFG.url&&CFG.key);
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -284,7 +284,7 @@ async function api(action,payload={}){
  const token=localStorage.getItem("kk_token")||null;
  if(!REMOTE)return localApi(action,payload,token);
  try{const res=await fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/app_api",{method:"POST",
-  headers:{"Content-Type":"application/json",apikey:CFG.key,Authorization:"Bearer "+CFG.key},
+  headers:{"Content-Type":"application/json",apikey:CFG.key},
   body:JSON.stringify({p_action:action,p_payload:payload,p_token:token})});
   if(!res.ok)return{ok:false,error:"server"};return await res.json();
  }catch(e){return{ok:false,error:"network"}}
