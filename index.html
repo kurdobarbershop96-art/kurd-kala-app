@@ -35,7 +35,8 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 110px;animation:zoom .28s e
 .chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
 .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
 .chip.free.on{background:var(--red);border-color:var(--red)}
-h2.sec{font-size:19px;margin:22px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+h2.sec{font-size:19px;margin:22px 2px 10px;display:flex;gap:9px;align-items:center}
+h2.sec .seeall{margin-inline-start:auto}
 h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 4px 10px;text-align:center;box-shadow:0 4px 14px rgba(20,50,35,.05)}
@@ -124,8 +125,29 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 #nav button.on .gtile:after{display:block}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip svg{width:18px;height:18px}
-.iic{display:inline-grid;place-items:center;width:21px;height:21px;vertical-align:-5px;color:var(--green)}
-.iic svg{width:19px;height:19px}
+.iic{position:relative;display:inline-grid;place-items:center;width:27px;height:27px;border-radius:10px;vertical-align:-8px;color:var(--green);overflow:hidden;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,244,236,.78) 55%,rgba(253,243,215,.88));
+ border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -6px 10px rgba(10,122,75,.10),0 4px 10px rgba(20,50,35,.10)}
+.iic:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.65),transparent 45%);pointer-events:none}
+.iic svg{width:18px;height:18px;position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(6,78,52,.25))}
+.iic svg *{fill-opacity:.92}
+.meta .iic,.small .iic{width:20px;height:20px;border-radius:7px;vertical-align:-5px}
+.meta .iic svg,.small .iic svg{width:13px;height:13px}
+.btn .iic,.seg button .iic,.chip .iic{margin-inline-end:2px}
+.avatar svg{width:31px;height:31px;color:var(--green)}
+.iconbtn svg{width:22px;height:22px}
+.drop svg{width:22px;height:22px;vertical-align:-6px;color:var(--green)}
+.pin{display:inline-flex;align-items:center;gap:5px}
+.pin svg{width:15px;height:15px;flex:0 0 auto}
+.tick{width:14px;height:14px;vertical-align:-2px}
+.tick+.tick{margin-inline-start:-8px}
+.statusdot{display:inline-block;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9f5cf,#16a34a 65%);box-shadow:0 0 0 3px rgba(22,163,74,.18),0 2px 6px rgba(22,163,74,.4);vertical-align:-1px}
+.backbtn .iic svg{transform:rotate(180deg)}
+[dir="rtl"] .backbtn .iic svg{transform:none}
+.seeall .iic{width:20px;height:20px;border-radius:7px;vertical-align:-5px}
+.seeall .iic svg{width:12px;height:12px}
+[dir="rtl"] .seeall .iic svg{transform:scaleX(-1)}
+.photodel svg{width:15px;height:15px}
 .empty .big{color:var(--green)} .empty .big svg{width:56px;height:56px}
 .card .ph .phic{color:var(--green)} .card .ph .phic svg{width:58px;height:58px}
 .gal .noimg{color:var(--green)} .gal .noimg svg{width:74px;height:74px}
@@ -172,7 +194,7 @@ h2.sec button{color:var(--green2);font-size:14px;font-weight:800}
 <div id="toast"></div>
 <script>
 "use strict";
-/* Kurd Kala v1.2 — connected to the dedicated Supabase project "Kurd Kala"
+/* Kurd Kala v1.3 — connected to the dedicated Supabase project "Kurd Kala"
    (publishable key, safe to embed). Admin "Server connection" can override. */
 const CFG_DEFAULT={url:"https://fdrezlnpbreesabqjwvx.supabase.co",key:"sb_publishable_WXk4GoprxsnjcPe3EbLAxg_z1-YaM0P"};
 const CFG=Object.assign({},CFG_DEFAULT,JSON.parse(localStorage.getItem("kk_cfg")||"{}"));
@@ -180,10 +202,10 @@ const REMOTE=!!(CFG.url&&CFG.key);
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>crypto.randomUUID?crypto.randomUUID():"id"+Date.now()+Math.random().toString(16).slice(2);
 const I18N={
-ku:{dir:"rtl",app:"کورد کاڵا",tag:"بازاڕی کوردستان",hero:"بکڕە، بفرۆشە، دیاری ببەخشە",herop:"کاڵای نوێ، دەستی دوو و دیاری — لە هەموو کوردستان و عێراق",search:"گەڕان بۆ کاڵا…",home:"سەرەکی",map:"ماپ",sell:"بفرۆشە",chat:"چات",profile:"هەژمار",cats:"بەشەکان",free:"دیاری",new:"نوێ",used:"دەستی دوو",all:"هەموو",latest:"نوێترین کاڵاکان",seeall:"هەمووی ببینە",empty:"هێشتا هیچ کاڵایەک نییە",empty2:"یەکەم کەس بە کاڵا دابنێیت!",post:"کاڵا دابنێ",price:"نرخ",neg:"قابیلی گفتوگۆیە",fixed:"نرخی جێگیر",title:"ناونیشان",cat:"بەش",cond:"دۆخ",desc:"وەسف",city:"شار",photos:"وێنەکان (تا ٨)",addphoto:"وێنە زیاد بکە یان ڕایبکێشە",delivery:"گەیاندن",pickup:"وەرگرتن لە شوێن",deliv:"گەیاندن هەیە",both:"هەردووکیان",contact:"پەیوەندی",chatonly:"تەنها چات",showphone:"ژمارە پیشان بدە",showemail:"ئیمێڵ پیشان بدە",showboth:"هەردووکیان پیشان بدە",exact:"شوێنی ورد پیشان بدە",approx:"شوێنی نزیک پیشان دەدرێت (پاراستنی تایبەتمەندی)",publish:"بڵاوبکەرەوە",save:"پاشەکەوت بکە",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",name:"ناو",email:"ئیمێڵ",phone:"ژمارەی مۆبایل",pass:"وشەی نهێنی",logout:"دەرچوون",my:"کاڵاکانی من",favs:"دڵخوازەکان",settings:"ڕێکخستنەکان",lang:"زمان",chatseller:"چات لەگەڵ فرۆشیار",seller:"فرۆشیار",member:"ئەندام لە",listings:"کاڵا",similar:"کاڵای هاوشێوە",safety:"ئامۆژگاری سەلامەتی",safety2:"لە شوێنی گشتی یەکتر ببینن، کاڵاکە بپشکنە پێش پارەدان، هەرگیز پێشوەختە پارە مەنێرە.",report:"ڕاپۆرت",block:"بلۆک بکە",share:"هاوبەش بکە",sold:"فرۆشرا",reserved:"حجزکرا",active:"چالاک",edit:"دەستکاری",del:"سڕینەوە",renew:"نوێکردنەوە",filters:"فلتەر",min:"کەمترین نرخ",max:"زۆرترین نرخ",sort:"ڕیزکردن",newest:"نوێترین",cheap:"هەرزانترین",near:"نزیکترین",radius:"مەودا (کم)",myloc:"شوێنی من",pickloc:"شوێن هەڵبژێرە لە ماپ",send:"بنێرە",type:"پەیام بنووسە…",typing:"دەنووسێت…",notif:"ئاگادارییەکان",none:"هیچ نییە",welcome:"بەخێربێیت",guest:"میوان",loginneed:"بۆ ئەمە دەبێت بچیتە ژوورەوە",err:"هەڵەیەک ڕوویدا",exists:"ئەم هەژمارە پێشتر هەیە",autherr:"زانیارییەکان هەڵەن",done:"تەواو بوو ✓",confirm:"دڵنیایت؟",yes:"بەڵێ",no:"نەخێر",exit:"دەرچوون لە بەرنامە؟",exitb:"دەرچوون",stay:"مانەوە",demo:"دۆخی تاقیکردنەوە — داتاکان تەنها لەم ئامێرەدان تا سێرڤەرەکە دەبەسترێت",admin:"بەڕێوەبەرایەتی",views:"بینین",freebadge:"🎁 دیاری",currency:"دراو",or:"یان",withphone:"بە ژمارە",withemail:"بە ئیمێڵ",profilephoto:"وێنەی پڕۆفایل",ann:"ڕاگەیاندن",users:"بەکارهێنەر",reports:"ڕاپۆرتەکان",feature:"تایبەت بکە",ban:"بلۆک",unban:"هەڵوەشاندنەوەی بلۆک",resolve:"چارەسەر کرا",social:"لینکەکانی سۆشیاڵ / پەیوەندی",backend:"بەستنی سێرڤەر (Supabase)",backend2:"URL و anon key دابنێ دوای دروستکردنی پڕۆژەکە و ڕاکردنی SQL",setpass:"وشەی نهێنی بەڕێوەبەر دابنێ",setpass2:"یەکەم جارە — وشەیەکی بەهێز هەڵبژێرە (٨+ پیت)",searchplace:"گەڕان بۆ شار / شوێن…",results:"ئەنجامەکان",km:"کم",ago:"پێشتر",today:"ئەمڕۆ",menu:"مینیۆ",market:"بازاڕ",myaccount:"هەژمارەکەم",appsec:"بەرنامە",help:"یارمەتی و سەلامەتی",about:"دەربارەی کورد کاڵا",abouttext:"کورد کاڵا بازاڕی کاڵای نوێ، دەستی دوو و دیارییە بۆ هەموو کوردستان و عێراق. کاڵاکەت دابنێ، بفرۆشە، یان وەک دیاری ببەخشە بە کەسانێک کە پێویستیانە.",socialunset:"هێشتا لینکەکان دانەنراون — بەڕێوەبەر لە پانێڵی ئادمیندا دایان دەنێت",version:"وەشان"},
-ar:{dir:"rtl",app:"كورد كالا",tag:"سوق كوردستان",hero:"اشترِ، بِع، قدّم هدية",herop:"جديد ومستعمل وهدايا — في كل كوردستان والعراق",search:"ابحث عن سلعة…",home:"الرئيسية",map:"الخريطة",sell:"بِع",chat:"المحادثة",profile:"حسابي",cats:"الأقسام",free:"هدية",new:"جديد",used:"مستعمل",all:"الكل",latest:"أحدث السلع",seeall:"عرض الكل",empty:"لا توجد سلع بعد",empty2:"كن أول من ينشر!",post:"انشر سلعة",price:"السعر",neg:"قابل للتفاوض",fixed:"سعر ثابت",title:"العنوان",cat:"القسم",cond:"الحالة",desc:"الوصف",city:"المدينة",photos:"الصور (حتى ٨)",addphoto:"أضف صوراً أو اسحبها",delivery:"التوصيل",pickup:"استلام من المكان",deliv:"يوجد توصيل",both:"كلاهما",contact:"التواصل",chatonly:"محادثة فقط",showphone:"إظهار الرقم",showemail:"إظهار الإيميل",showboth:"إظهار كليهما",exact:"إظهار الموقع الدقيق",approx:"يظهر موقع تقريبي (حماية الخصوصية)",publish:"انشر",save:"حفظ",login:"تسجيل الدخول",register:"إنشاء حساب",name:"الاسم",email:"الإيميل",phone:"رقم الهاتف",pass:"كلمة المرور",logout:"تسجيل الخروج",my:"سلعي",favs:"المفضلة",settings:"الإعدادات",lang:"اللغة",chatseller:"محادثة البائع",seller:"البائع",member:"عضو منذ",listings:"سلعة",similar:"سلع مشابهة",safety:"نصائح السلامة",safety2:"تقابلا في مكان عام، افحص السلعة قبل الدفع، لا ترسل مالاً مقدماً أبداً.",report:"إبلاغ",block:"حظر",share:"مشاركة",sold:"تم البيع",reserved:"محجوز",active:"نشط",edit:"تعديل",del:"حذف",renew:"تجديد",filters:"التصفية",min:"أقل سعر",max:"أعلى سعر",sort:"الترتيب",newest:"الأحدث",cheap:"الأرخص",near:"الأقرب",radius:"النطاق (كم)",myloc:"موقعي",pickloc:"اختر الموقع على الخريطة",send:"إرسال",type:"اكتب رسالة…",typing:"يكتب…",notif:"الإشعارات",none:"لا شيء",welcome:"أهلاً بك",guest:"ضيف",loginneed:"يجب تسجيل الدخول",err:"حدث خطأ",exists:"الحساب موجود مسبقاً",autherr:"بيانات غير صحيحة",done:"تم ✓",confirm:"هل أنت متأكد؟",yes:"نعم",no:"لا",exit:"الخروج من التطبيق؟",exitb:"خروج",stay:"بقاء",demo:"وضع التجربة — البيانات على هذا الجهاز فقط حتى ربط الخادم",admin:"الإدارة",views:"مشاهدة",freebadge:"🎁 هدية",currency:"العملة",or:"أو",withphone:"برقم الهاتف",withemail:"بالإيميل",profilephoto:"صورة الملف",ann:"إعلان",users:"المستخدمون",reports:"البلاغات",feature:"تمييز",ban:"حظر",unban:"رفع الحظر",resolve:"تم الحل",social:"روابط التواصل",backend:"ربط الخادم (Supabase)",backend2:"ضع URL و anon key بعد إنشاء المشروع وتشغيل SQL",setpass:"تعيين كلمة مرور الإدارة",setpass2:"أول مرة — اختر كلمة قوية (٨+ أحرف)",searchplace:"ابحث عن مدينة…",results:"النتائج",km:"كم",ago:"قبل",today:"اليوم",menu:"القائمة",market:"السوق",myaccount:"حسابي",appsec:"التطبيق",help:"المساعدة والسلامة",about:"حول كورد كالا",abouttext:"كورد كالا سوق للجديد والمستعمل والهدايا في كل كوردستان والعراق. انشر سلعتك، بِعها، أو قدّمها هدية لمن يحتاجها.",socialunset:"لم تُضف الروابط بعد — يضيفها المدير من لوحة الإدارة",version:"الإصدار"},
-en:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKET",hero:"Buy, sell, give a gift",herop:"New, second-hand and gift goods — across Kurdistan & Iraq",search:"Search goods…",home:"Home",map:"Map",sell:"Sell",chat:"Chat",profile:"Profile",cats:"Categories",free:"Gift",new:"New",used:"Used",all:"All",latest:"Latest listings",seeall:"See all",empty:"No listings yet",empty2:"Be the first to post!",post:"Post a listing",price:"Price",neg:"Negotiable",fixed:"Fixed price",title:"Title",cat:"Category",cond:"Condition",desc:"Description",city:"City",photos:"Photos (up to 8)",addphoto:"Add photos or drag & drop",delivery:"Delivery",pickup:"Pickup",deliv:"Delivery available",both:"Both",contact:"Contact",chatonly:"Chat only",showphone:"Show phone",showemail:"Show email",showboth:"Show both",exact:"Show exact location",approx:"Approximate area shown (privacy)",publish:"Publish",save:"Save",login:"Log in",register:"Create account",name:"Name",email:"Email",phone:"Phone number",pass:"Password",logout:"Log out",my:"My listings",favs:"Favorites",settings:"Settings",lang:"Language",chatseller:"Chat with seller",seller:"Seller",member:"Member since",listings:"listings",similar:"Similar listings",safety:"Safety tips",safety2:"Meet in a public place, inspect before paying, never send money in advance.",report:"Report",block:"Block",share:"Share",sold:"Sold",reserved:"Reserved",active:"Active",edit:"Edit",del:"Delete",renew:"Renew",filters:"Filters",min:"Min price",max:"Max price",sort:"Sort",newest:"Newest",cheap:"Cheapest",near:"Nearest",radius:"Radius (km)",myloc:"My location",pickloc:"Pick location on map",send:"Send",type:"Type a message…",typing:"typing…",notif:"Notifications",none:"Nothing here",welcome:"Welcome",guest:"Guest",loginneed:"Please log in first",err:"Something went wrong",exists:"Account already exists",autherr:"Wrong details",done:"Done ✓",confirm:"Are you sure?",yes:"Yes",no:"No",exit:"Exit the app?",exitb:"Exit",stay:"Stay",demo:"Demo mode — data stays on this device until the server is connected",admin:"Admin",views:"views",freebadge:"🎁 GIFT",currency:"Currency",or:"or",withphone:"With phone",withemail:"With email",profilephoto:"Profile photo",ann:"Announcement",users:"Users",reports:"Reports",feature:"Feature",ban:"Ban",unban:"Unban",resolve:"Resolve",social:"Social / contact links",backend:"Server connection (Supabase)",backend2:"Paste URL + anon key after creating the project and running the SQL",setpass:"Set admin password",setpass2:"First time — choose a strong password (8+ chars)",searchplace:"Search city / place…",results:"Results",km:"km",ago:"ago",today:"Today",menu:"Menu",market:"Marketplace",myaccount:"My account",appsec:"App",help:"Help & safety",about:"About Kurd Kala",abouttext:"Kurd Kala is the marketplace for new, second-hand and gift goods across Kurdistan and Iraq. Post your item, sell it, or give it as a gift to someone who needs it.",socialunset:"Links not added yet — the admin adds them in the admin panel",version:"Version"},
-de:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKT",hero:"Kaufen, verkaufen, verschenken",herop:"Neu, gebraucht und Geschenke — in ganz Kurdistan & Irak",search:"Artikel suchen…",home:"Start",map:"Karte",sell:"Verkaufen",chat:"Chat",profile:"Profil",cats:"Kategorien",free:"Geschenk",new:"Neu",used:"Gebraucht",all:"Alle",latest:"Neueste Anzeigen",seeall:"Alle ansehen",empty:"Noch keine Anzeigen",empty2:"Sei der Erste!",post:"Anzeige aufgeben",price:"Preis",neg:"Verhandelbar",fixed:"Festpreis",title:"Titel",cat:"Kategorie",cond:"Zustand",desc:"Beschreibung",city:"Stadt",photos:"Fotos (bis 8)",addphoto:"Fotos hinzufügen oder ziehen",delivery:"Lieferung",pickup:"Abholung",deliv:"Lieferung möglich",both:"Beides",contact:"Kontakt",chatonly:"Nur Chat",showphone:"Nummer zeigen",showemail:"E-Mail zeigen",showboth:"Beides zeigen",exact:"Genauen Standort zeigen",approx:"Ungefähre Gegend (Privatsphäre)",publish:"Veröffentlichen",save:"Speichern",login:"Anmelden",register:"Konto erstellen",name:"Name",email:"E-Mail",phone:"Telefonnummer",pass:"Passwort",logout:"Abmelden",my:"Meine Anzeigen",favs:"Favoriten",settings:"Einstellungen",lang:"Sprache",chatseller:"Mit Verkäufer chatten",seller:"Verkäufer",member:"Mitglied seit",listings:"Anzeigen",similar:"Ähnliche Anzeigen",safety:"Sicherheitstipps",safety2:"An öffentlichem Ort treffen, vor Zahlung prüfen, nie Vorkasse senden.",report:"Melden",block:"Blockieren",share:"Teilen",sold:"Verkauft",reserved:"Reserviert",active:"Aktiv",edit:"Bearbeiten",del:"Löschen",renew:"Erneuern",filters:"Filter",min:"Min. Preis",max:"Max. Preis",sort:"Sortieren",newest:"Neueste",cheap:"Günstigste",near:"Nächste",radius:"Radius (km)",myloc:"Mein Standort",pickloc:"Standort auf Karte wählen",send:"Senden",type:"Nachricht schreiben…",typing:"schreibt…",notif:"Mitteilungen",none:"Nichts hier",welcome:"Willkommen",guest:"Gast",loginneed:"Bitte zuerst anmelden",err:"Etwas ist schiefgelaufen",exists:"Konto existiert bereits",autherr:"Falsche Daten",done:"Fertig ✓",confirm:"Bist du sicher?",yes:"Ja",no:"Nein",exit:"App verlassen?",exitb:"Verlassen",stay:"Bleiben",demo:"Demo-Modus — Daten nur auf diesem Gerät, bis der Server verbunden ist",admin:"Admin",views:"Aufrufe",freebadge:"🎁 GESCHENK",currency:"Währung",or:"oder",withphone:"Mit Telefon",withemail:"Mit E-Mail",profilephoto:"Profilfoto",ann:"Ankündigung",users:"Nutzer",reports:"Meldungen",feature:"Hervorheben",ban:"Sperren",unban:"Entsperren",resolve:"Erledigt",social:"Social-/Kontaktlinks",backend:"Serververbindung (Supabase)",backend2:"URL + anon key nach Projektanlage und SQL einfügen",setpass:"Admin-Passwort setzen",setpass2:"Erstes Mal — starkes Passwort (8+ Zeichen)",searchplace:"Stadt / Ort suchen…",results:"Ergebnisse",km:"km",ago:"vor",today:"Heute",menu:"Menü",market:"Marktplatz",myaccount:"Mein Konto",appsec:"App",help:"Hilfe & Sicherheit",about:"Über Kurd Kala",abouttext:"Kurd Kala ist der Marktplatz für neue, gebrauchte und Geschenk-Artikel in ganz Kurdistan und Irak. Stelle deinen Artikel ein, verkaufe ihn oder verschenke ihn an jemanden, der ihn braucht.",socialunset:"Links noch nicht eingetragen — der Admin trägt sie im Admin-Bereich ein",version:"Version"}};
+ku:{dir:"rtl",app:"کورد کاڵا",tag:"بازاڕی کوردستان",hero:"بکڕە، بفرۆشە، دیاری ببەخشە",herop:"کاڵای نوێ، دەستی دوو و دیاری — لە هەموو کوردستان و عێراق",search:"گەڕان بۆ کاڵا…",home:"سەرەکی",map:"ماپ",sell:"بفرۆشە",chat:"چات",profile:"هەژمار",cats:"بەشەکان",free:"دیاری",new:"نوێ",used:"دەستی دوو",all:"هەموو",latest:"نوێترین کاڵاکان",seeall:"هەمووی ببینە",empty:"هێشتا هیچ کاڵایەک نییە",empty2:"یەکەم کەس بە کاڵا دابنێیت!",post:"کاڵا دابنێ",price:"نرخ",neg:"قابیلی گفتوگۆیە",fixed:"نرخی جێگیر",title:"ناونیشان",cat:"بەش",cond:"دۆخ",desc:"وەسف",city:"شار",photos:"وێنەکان (تا ٨)",addphoto:"وێنە زیاد بکە یان ڕایبکێشە",delivery:"گەیاندن",pickup:"وەرگرتن لە شوێن",deliv:"گەیاندن هەیە",both:"هەردووکیان",contact:"پەیوەندی",chatonly:"تەنها چات",showphone:"ژمارە پیشان بدە",showemail:"ئیمێڵ پیشان بدە",showboth:"هەردووکیان پیشان بدە",exact:"شوێنی ورد پیشان بدە",approx:"شوێنی نزیک پیشان دەدرێت (پاراستنی تایبەتمەندی)",publish:"بڵاوبکەرەوە",save:"پاشەکەوت بکە",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",name:"ناو",email:"ئیمێڵ",phone:"ژمارەی مۆبایل",pass:"وشەی نهێنی",logout:"دەرچوون",my:"کاڵاکانی من",favs:"دڵخوازەکان",settings:"ڕێکخستنەکان",lang:"زمان",chatseller:"چات لەگەڵ فرۆشیار",seller:"فرۆشیار",member:"ئەندام لە",listings:"کاڵا",similar:"کاڵای هاوشێوە",safety:"ئامۆژگاری سەلامەتی",safety2:"لە شوێنی گشتی یەکتر ببینن، کاڵاکە بپشکنە پێش پارەدان، هەرگیز پێشوەختە پارە مەنێرە.",report:"ڕاپۆرت",block:"بلۆک بکە",share:"هاوبەش بکە",sold:"فرۆشرا",reserved:"حجزکرا",active:"چالاک",edit:"دەستکاری",del:"سڕینەوە",renew:"نوێکردنەوە",filters:"فلتەر",min:"کەمترین نرخ",max:"زۆرترین نرخ",sort:"ڕیزکردن",newest:"نوێترین",cheap:"هەرزانترین",near:"نزیکترین",radius:"مەودا (کم)",myloc:"شوێنی من",pickloc:"شوێن هەڵبژێرە لە ماپ",send:"بنێرە",type:"پەیام بنووسە…",typing:"دەنووسێت…",notif:"ئاگادارییەکان",none:"هیچ نییە",welcome:"بەخێربێیت",guest:"میوان",loginneed:"بۆ ئەمە دەبێت بچیتە ژوورەوە",err:"هەڵەیەک ڕوویدا",exists:"ئەم هەژمارە پێشتر هەیە",autherr:"زانیارییەکان هەڵەن",done:"تەواو بوو",confirm:"دڵنیایت؟",yes:"بەڵێ",no:"نەخێر",exit:"دەرچوون لە بەرنامە؟",exitb:"دەرچوون",stay:"مانەوە",demo:"دۆخی تاقیکردنەوە — داتاکان تەنها لەم ئامێرەدان تا سێرڤەرەکە دەبەسترێت",admin:"بەڕێوەبەرایەتی",views:"بینین",freebadge:"دیاری",currency:"دراو",or:"یان",withphone:"بە ژمارە",withemail:"بە ئیمێڵ",profilephoto:"وێنەی پڕۆفایل",ann:"ڕاگەیاندن",users:"بەکارهێنەر",reports:"ڕاپۆرتەکان",feature:"تایبەت بکە",ban:"بلۆک",unban:"هەڵوەشاندنەوەی بلۆک",resolve:"چارەسەر کرا",social:"لینکەکانی سۆشیاڵ / پەیوەندی",backend:"بەستنی سێرڤەر (Supabase)",backend2:"URL و anon key دابنێ دوای دروستکردنی پڕۆژەکە و ڕاکردنی SQL",setpass:"وشەی نهێنی بەڕێوەبەر دابنێ",setpass2:"یەکەم جارە — وشەیەکی بەهێز هەڵبژێرە (٨+ پیت)",searchplace:"گەڕان بۆ شار / شوێن…",results:"ئەنجامەکان",km:"کم",ago:"پێشتر",today:"ئەمڕۆ",menu:"مینیۆ",market:"بازاڕ",myaccount:"هەژمارەکەم",appsec:"بەرنامە",help:"یارمەتی و سەلامەتی",about:"دەربارەی کورد کاڵا",abouttext:"کورد کاڵا بازاڕی کاڵای نوێ، دەستی دوو و دیارییە بۆ هەموو کوردستان و عێراق. کاڵاکەت دابنێ، بفرۆشە، یان وەک دیاری ببەخشە بە کەسانێک کە پێویستیانە.",socialunset:"هێشتا لینکەکان دانەنراون — بەڕێوەبەر لە پانێڵی ئادمیندا دایان دەنێت",version:"وەشان",blocked:"بلۆک کراویت"},
+ar:{dir:"rtl",app:"كورد كالا",tag:"سوق كوردستان",hero:"اشترِ، بِع، قدّم هدية",herop:"جديد ومستعمل وهدايا — في كل كوردستان والعراق",search:"ابحث عن سلعة…",home:"الرئيسية",map:"الخريطة",sell:"بِع",chat:"المحادثة",profile:"حسابي",cats:"الأقسام",free:"هدية",new:"جديد",used:"مستعمل",all:"الكل",latest:"أحدث السلع",seeall:"عرض الكل",empty:"لا توجد سلع بعد",empty2:"كن أول من ينشر!",post:"انشر سلعة",price:"السعر",neg:"قابل للتفاوض",fixed:"سعر ثابت",title:"العنوان",cat:"القسم",cond:"الحالة",desc:"الوصف",city:"المدينة",photos:"الصور (حتى ٨)",addphoto:"أضف صوراً أو اسحبها",delivery:"التوصيل",pickup:"استلام من المكان",deliv:"يوجد توصيل",both:"كلاهما",contact:"التواصل",chatonly:"محادثة فقط",showphone:"إظهار الرقم",showemail:"إظهار الإيميل",showboth:"إظهار كليهما",exact:"إظهار الموقع الدقيق",approx:"يظهر موقع تقريبي (حماية الخصوصية)",publish:"انشر",save:"حفظ",login:"تسجيل الدخول",register:"إنشاء حساب",name:"الاسم",email:"الإيميل",phone:"رقم الهاتف",pass:"كلمة المرور",logout:"تسجيل الخروج",my:"سلعي",favs:"المفضلة",settings:"الإعدادات",lang:"اللغة",chatseller:"محادثة البائع",seller:"البائع",member:"عضو منذ",listings:"سلعة",similar:"سلع مشابهة",safety:"نصائح السلامة",safety2:"تقابلا في مكان عام، افحص السلعة قبل الدفع، لا ترسل مالاً مقدماً أبداً.",report:"إبلاغ",block:"حظر",share:"مشاركة",sold:"تم البيع",reserved:"محجوز",active:"نشط",edit:"تعديل",del:"حذف",renew:"تجديد",filters:"التصفية",min:"أقل سعر",max:"أعلى سعر",sort:"الترتيب",newest:"الأحدث",cheap:"الأرخص",near:"الأقرب",radius:"النطاق (كم)",myloc:"موقعي",pickloc:"اختر الموقع على الخريطة",send:"إرسال",type:"اكتب رسالة…",typing:"يكتب…",notif:"الإشعارات",none:"لا شيء",welcome:"أهلاً بك",guest:"ضيف",loginneed:"يجب تسجيل الدخول",err:"حدث خطأ",exists:"الحساب موجود مسبقاً",autherr:"بيانات غير صحيحة",done:"تم",confirm:"هل أنت متأكد؟",yes:"نعم",no:"لا",exit:"الخروج من التطبيق؟",exitb:"خروج",stay:"بقاء",demo:"وضع التجربة — البيانات على هذا الجهاز فقط حتى ربط الخادم",admin:"الإدارة",views:"مشاهدة",freebadge:"هدية",currency:"العملة",or:"أو",withphone:"برقم الهاتف",withemail:"بالإيميل",profilephoto:"صورة الملف",ann:"إعلان",users:"المستخدمون",reports:"البلاغات",feature:"تمييز",ban:"حظر",unban:"رفع الحظر",resolve:"تم الحل",social:"روابط التواصل",backend:"ربط الخادم (Supabase)",backend2:"ضع URL و anon key بعد إنشاء المشروع وتشغيل SQL",setpass:"تعيين كلمة مرور الإدارة",setpass2:"أول مرة — اختر كلمة قوية (٨+ أحرف)",searchplace:"ابحث عن مدينة…",results:"النتائج",km:"كم",ago:"قبل",today:"اليوم",menu:"القائمة",market:"السوق",myaccount:"حسابي",appsec:"التطبيق",help:"المساعدة والسلامة",about:"حول كورد كالا",abouttext:"كورد كالا سوق للجديد والمستعمل والهدايا في كل كوردستان والعراق. انشر سلعتك، بِعها، أو قدّمها هدية لمن يحتاجها.",socialunset:"لم تُضف الروابط بعد — يضيفها المدير من لوحة الإدارة",version:"الإصدار",blocked:"أنت محظور"},
+en:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKET",hero:"Buy, sell, give a gift",herop:"New, second-hand and gift goods — across Kurdistan & Iraq",search:"Search goods…",home:"Home",map:"Map",sell:"Sell",chat:"Chat",profile:"Profile",cats:"Categories",free:"Gift",new:"New",used:"Used",all:"All",latest:"Latest listings",seeall:"See all",empty:"No listings yet",empty2:"Be the first to post!",post:"Post a listing",price:"Price",neg:"Negotiable",fixed:"Fixed price",title:"Title",cat:"Category",cond:"Condition",desc:"Description",city:"City",photos:"Photos (up to 8)",addphoto:"Add photos or drag & drop",delivery:"Delivery",pickup:"Pickup",deliv:"Delivery available",both:"Both",contact:"Contact",chatonly:"Chat only",showphone:"Show phone",showemail:"Show email",showboth:"Show both",exact:"Show exact location",approx:"Approximate area shown (privacy)",publish:"Publish",save:"Save",login:"Log in",register:"Create account",name:"Name",email:"Email",phone:"Phone number",pass:"Password",logout:"Log out",my:"My listings",favs:"Favorites",settings:"Settings",lang:"Language",chatseller:"Chat with seller",seller:"Seller",member:"Member since",listings:"listings",similar:"Similar listings",safety:"Safety tips",safety2:"Meet in a public place, inspect before paying, never send money in advance.",report:"Report",block:"Block",share:"Share",sold:"Sold",reserved:"Reserved",active:"Active",edit:"Edit",del:"Delete",renew:"Renew",filters:"Filters",min:"Min price",max:"Max price",sort:"Sort",newest:"Newest",cheap:"Cheapest",near:"Nearest",radius:"Radius (km)",myloc:"My location",pickloc:"Pick location on map",send:"Send",type:"Type a message…",typing:"typing…",notif:"Notifications",none:"Nothing here",welcome:"Welcome",guest:"Guest",loginneed:"Please log in first",err:"Something went wrong",exists:"Account already exists",autherr:"Wrong details",done:"Done",confirm:"Are you sure?",yes:"Yes",no:"No",exit:"Exit the app?",exitb:"Exit",stay:"Stay",demo:"Demo mode — data stays on this device until the server is connected",admin:"Admin",views:"views",freebadge:"GIFT",currency:"Currency",or:"or",withphone:"With phone",withemail:"With email",profilephoto:"Profile photo",ann:"Announcement",users:"Users",reports:"Reports",feature:"Feature",ban:"Ban",unban:"Unban",resolve:"Resolve",social:"Social / contact links",backend:"Server connection (Supabase)",backend2:"Paste URL + anon key after creating the project and running the SQL",setpass:"Set admin password",setpass2:"First time — choose a strong password (8+ chars)",searchplace:"Search city / place…",results:"Results",km:"km",ago:"ago",today:"Today",menu:"Menu",market:"Marketplace",myaccount:"My account",appsec:"App",help:"Help & safety",about:"About Kurd Kala",abouttext:"Kurd Kala is the marketplace for new, second-hand and gift goods across Kurdistan and Iraq. Post your item, sell it, or give it as a gift to someone who needs it.",socialunset:"Links not added yet — the admin adds them in the admin panel",version:"Version",blocked:"You are blocked"},
+de:{dir:"ltr",app:"Kurd Kala",tag:"KURDISTAN MARKT",hero:"Kaufen, verkaufen, verschenken",herop:"Neu, gebraucht und Geschenke — in ganz Kurdistan & Irak",search:"Artikel suchen…",home:"Start",map:"Karte",sell:"Verkaufen",chat:"Chat",profile:"Profil",cats:"Kategorien",free:"Geschenk",new:"Neu",used:"Gebraucht",all:"Alle",latest:"Neueste Anzeigen",seeall:"Alle ansehen",empty:"Noch keine Anzeigen",empty2:"Sei der Erste!",post:"Anzeige aufgeben",price:"Preis",neg:"Verhandelbar",fixed:"Festpreis",title:"Titel",cat:"Kategorie",cond:"Zustand",desc:"Beschreibung",city:"Stadt",photos:"Fotos (bis 8)",addphoto:"Fotos hinzufügen oder ziehen",delivery:"Lieferung",pickup:"Abholung",deliv:"Lieferung möglich",both:"Beides",contact:"Kontakt",chatonly:"Nur Chat",showphone:"Nummer zeigen",showemail:"E-Mail zeigen",showboth:"Beides zeigen",exact:"Genauen Standort zeigen",approx:"Ungefähre Gegend (Privatsphäre)",publish:"Veröffentlichen",save:"Speichern",login:"Anmelden",register:"Konto erstellen",name:"Name",email:"E-Mail",phone:"Telefonnummer",pass:"Passwort",logout:"Abmelden",my:"Meine Anzeigen",favs:"Favoriten",settings:"Einstellungen",lang:"Sprache",chatseller:"Mit Verkäufer chatten",seller:"Verkäufer",member:"Mitglied seit",listings:"Anzeigen",similar:"Ähnliche Anzeigen",safety:"Sicherheitstipps",safety2:"An öffentlichem Ort treffen, vor Zahlung prüfen, nie Vorkasse senden.",report:"Melden",block:"Blockieren",share:"Teilen",sold:"Verkauft",reserved:"Reserviert",active:"Aktiv",edit:"Bearbeiten",del:"Löschen",renew:"Erneuern",filters:"Filter",min:"Min. Preis",max:"Max. Preis",sort:"Sortieren",newest:"Neueste",cheap:"Günstigste",near:"Nächste",radius:"Radius (km)",myloc:"Mein Standort",pickloc:"Standort auf Karte wählen",send:"Senden",type:"Nachricht schreiben…",typing:"schreibt…",notif:"Mitteilungen",none:"Nichts hier",welcome:"Willkommen",guest:"Gast",loginneed:"Bitte zuerst anmelden",err:"Etwas ist schiefgelaufen",exists:"Konto existiert bereits",autherr:"Falsche Daten",done:"Fertig",confirm:"Bist du sicher?",yes:"Ja",no:"Nein",exit:"App verlassen?",exitb:"Verlassen",stay:"Bleiben",demo:"Demo-Modus — Daten nur auf diesem Gerät, bis der Server verbunden ist",admin:"Admin",views:"Aufrufe",freebadge:"GESCHENK",currency:"Währung",or:"oder",withphone:"Mit Telefon",withemail:"Mit E-Mail",profilephoto:"Profilfoto",ann:"Ankündigung",users:"Nutzer",reports:"Meldungen",feature:"Hervorheben",ban:"Sperren",unban:"Entsperren",resolve:"Erledigt",social:"Social-/Kontaktlinks",backend:"Serververbindung (Supabase)",backend2:"URL + anon key nach Projektanlage und SQL einfügen",setpass:"Admin-Passwort setzen",setpass2:"Erstes Mal — starkes Passwort (8+ Zeichen)",searchplace:"Stadt / Ort suchen…",results:"Ergebnisse",km:"km",ago:"vor",today:"Heute",menu:"Menü",market:"Marktplatz",myaccount:"Mein Konto",appsec:"App",help:"Hilfe & Sicherheit",about:"Über Kurd Kala",abouttext:"Kurd Kala ist der Marktplatz für neue, gebrauchte und Geschenk-Artikel in ganz Kurdistan und Irak. Stelle deinen Artikel ein, verkaufe ihn oder verschenke ihn an jemanden, der ihn braucht.",socialunset:"Links noch nicht eingetragen — der Admin trägt sie im Admin-Bereich ein",version:"Version",blocked:"Du bist blockiert"}};
 let LANG=localStorage.getItem("kk_lang")||"ku";
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
 const ICONS={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".25"/><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -203,7 +225,7 @@ paw:'<ellipse cx="12" cy="15.5" rx="4.5" ry="3.8" fill="currentColor" opacity=".
 tool:'<path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1 2.4 2.4 1 2.9-2.9a4 4 0 0 1-5.2 5.3L8 21.3a2 2 0 0 1-2.8-2.8z" fill="currentColor" opacity=".4"/>',
 gift:'<rect x="3.5" y="8" width="17" height="4" fill="currentColor" opacity=".45"/><path d="M5.5 12v8.5h13V12M12 8v12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8c-4 0-5-4.5-2.5-5C11.5 2.6 12 6 12 8zm0 0c4 0 5-4.5 2.5-5C12.5 2.6 12 6 12 8z" fill="currentColor" opacity=".6"/>',
 box:'<path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z" fill="currentColor" opacity=".3"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2"/>',
-gear:'<circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+gear:'<path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="15.2" cy="7" r="2.4" fill="currentColor" opacity=".55"/><circle cx="9.7" cy="12" r="2.4" fill="currentColor" opacity=".55"/><circle cx="17.2" cy="17" r="2.4" fill="currentColor" opacity=".55"/>',
 globe:'<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".25"/><path d="M3 12h18M12 3c2.8 2.6 4 5.7 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.7-4-9s1.2-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 menu:'<path d="M4 7h13M4 12h16M4 17h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.5" cy="7" r="1.9" fill="currentColor"/><circle cx="17" cy="17" r="1.9" fill="currentColor"/>',
 sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z" fill="currentColor" opacity=".55"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/>',
@@ -225,6 +247,19 @@ truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z" fill="currentColor" opacity=".3
 lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="currentColor" opacity=".4"/><path d="M8 10.5V8a4 4 0 1 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor"/>',
 plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
 send:'<path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z" fill="currentColor" opacity=".45"/>',
+mail:'<rect x="3" y="5.5" width="18" height="13" rx="3" fill="currentColor" opacity=".3"/><path d="M4.5 7.5L12 13l7.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+call:'<path d="M6.6 3.8c.5-.5 1.3-.5 1.8 0l1.7 1.8c.5.5.5 1.2.1 1.7L8.9 8.9a12.6 12.6 0 0 0 6.2 6.2l1.6-1.3c.5-.4 1.2-.4 1.7.1l1.8 1.7c.5.5.5 1.3 0 1.8l-1.1 1.1c-.6.6-1.4.8-2.2.6C11 17.8 6.2 13 4.9 6.9c-.2-.8 0-1.6.6-2.2z" fill="currentColor" opacity=".5"/>',
+users:'<circle cx="9" cy="8.5" r="3.6" fill="currentColor" opacity=".5"/><path d="M2.8 20c1.2-3.6 3.5-5.3 6.2-5.3s5 1.7 6.2 5.3" fill="currentColor" opacity=".5"/><circle cx="17" cy="9.5" r="2.9" fill="currentColor" opacity=".3"/><path d="M16.4 14.9c2.3.2 4 1.8 4.9 5.1h-4.2c-.4-2.1-1-3.7-2-4.9z" fill="currentColor" opacity=".3"/>',
+bag:'<path d="M5 8.5h14l-1.2 11a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7z" fill="currentColor" opacity=".3"/><path d="M5 8.5h14l-1.2 11a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 12V7a2.8 2.8 0 1 1 5.6 0v5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+warn:'<path d="M12 3.8L21.5 20h-19z" fill="currentColor" opacity=".35"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="currentColor"/>',
+mega:'<path d="M3.5 10.5v3.4c0 .6.4 1 1 1h2.2l9.8 4.6c.7.3 1.5-.2 1.5-1V5.9c0-.8-.8-1.3-1.5-1L6.7 9.5H4.5c-.6 0-1 .4-1 1z" fill="currentColor" opacity=".42"/><path d="M7.5 15.2v3.3a1.8 1.8 0 0 0 3.6 0v-1.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.8 9.2a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+ban:'<circle cx="12" cy="12" r="8.6" fill="currentColor" opacity=".25"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+check:'<path d="M4.5 12.8l4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3.5v4.5H16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+close:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>',
+server:'<rect x="4" y="4" width="16" height="6.6" rx="2.4" fill="currentColor" opacity=".38"/><rect x="4" y="13.4" width="16" height="6.6" rx="2.4" fill="currentColor" opacity=".38"/><circle cx="7.6" cy="7.3" r="1.3" fill="currentColor"/><circle cx="7.6" cy="16.7" r="1.3" fill="currentColor"/><path d="M11 7.3h6M11 16.7h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+dots:'<path d="M4 5h16v11H9l-5 4z" fill="currentColor" opacity=".3"/><circle cx="8.2" cy="10.5" r="1.4" fill="currentColor"/><circle cx="12" cy="10.5" r="1.4" fill="currentColor"/><circle cx="15.8" cy="10.5" r="1.4" fill="currentColor"/>',
+vdots:'<circle cx="12" cy="5.5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/>'};
 const icon=(n,c="")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.box}</svg>`;
 const ii=n=>`<span class="iic">${icon(n)}</span>`;
@@ -380,7 +415,7 @@ function confirmDlg(msg,onYes){dlg(`<h3 style="margin:0 0 8px">${esc(t("confirm"
  <div class="row" style="margin-top:16px"><button class="btn ghost grow" onclick="closeDlg()">${t("no")}</button>
  <button class="btn red grow" id="dyes">${t("yes")}</button></div>`);
  $("#dyes").onclick=()=>{closeDlg();onYes()}}
-function priceHtml(l){if(l.condition==="free"||+l.price===0)return`<span class="price free">${t("freebadge")}</span>`;
+function priceHtml(l){if(l.condition==="free"||+l.price===0)return`<span class="price free">${ii("gift")} ${t("freebadge")}</span>`;
  const cur={IQD:"د.ع",USD:"$",EUR:"€"}[l.currency]||l.currency;
  return`<span class="price">${Number(l.price).toLocaleString()} ${cur}</span>${l.negotiable?` <span class="small">· ${t("neg")}</span>`:""}`}
 function condTag(l){if(l.status==="sold")return`<span class="tag sold">${t("sold")}</span>`;
@@ -390,14 +425,14 @@ function cardHtml(l){const ph=l.photos&&l.photos[0];
  return`<div class="card" role="button" onclick="go('detail',{id:'${l.id}'})"><div class="ph">${condTag(l)}
  ${ph?`<img src="${ph}" alt="">`:`<span class="phic">${icon(l.condition==="free"?"gift":"box")}</span>`}
  <button class="favbtn ${l.fav?"on":""}" onclick="event.stopPropagation();toggleFav('${l.id}',this)"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span></button></div>
- <div class="bd"><h3>${esc(l.title)}</h3>${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))}</div></div></div>`}
+ <div class="bd"><h3>${esc(l.title)}</h3>${priceHtml(l)}<div class="meta">${ii("pin")} ${esc(l.city||"")} · ${esc(catName(l.category))}</div></div></div>`}
 async function toggleFav(id,btn){if(!ME){toast(t("loginneed"));go("auth");return}
  const r=await api("toggle_fav",{id});if(r.ok&&btn)btn.classList.toggle("on",r.fav)}
 function emptyHtml(){return`<div class="empty"><div class="big">${icon("gift")}</div><b>${t("empty")}</b><p>${t("empty2")}</p>
  <button class="btn red" onclick="go('post')">${ii("plus")} ${t("post")}</button></div>`}
 function renderChrome(){
  document.documentElement.lang=LANG==="ku"?"ckb":LANG;document.documentElement.dir=I18N[LANG].dir;
- $("#demobar").innerHTML=REMOTE?"":`<div class="demo">⚠️ ${t("demo")}</div>`;
+ $("#demobar").innerHTML=REMOTE?"":`<div class="demo">${ii("warn")} ${t("demo")}</div>`;
  $("#hdr").innerHTML=`<div class="side"><button class="iconbtn" onclick="openMenu()" aria-label="${t("menu")}">${icon("menu")}</button></div>
   <div class="logo" onclick="logoTap()"><img src="${LOGO}" alt=""><span><b>${t("app")}</b><small>${t("tag")}</small></span></div>
   <div class="side"><button class="iconbtn" onclick="go('notif')" aria-label="${t("notif")}">${icon("bell")}${unreadNotif?`<span class="badge">${unreadNotif}</span>`:""}</button></div>`;
@@ -426,17 +461,17 @@ document.addEventListener("touchend",e=>{if(touchY!=null&&e.changedTouches[0].cl
 async function render(){clearInterval(pollTimer);renderChrome();window.scrollTo(0,0);
  const fn=VIEWS[CUR.view]||VIEWS.home;$("#app").innerHTML=`<div class="empty">…</div>`;
  try{await fn()}catch(e){$("#app").innerHTML=emptyHtml()}renderChrome()}
-const backBtn=()=>`<button class="backbtn" onclick="back()">‹ ${t("home")}</button>`;
+const backBtn=()=>`<button class="backbtn" onclick="back()">${ii("chev")} ${t("home")}</button>`;
 const VIEWS={};
 VIEWS.home=async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
  const [free,neu,used,latest]=await Promise.all([
   api("list_listings",{condition:"free",limit:6}),api("list_listings",{condition:"new",limit:6}),
   api("list_listings",{condition:"used",limit:6}),api("list_listings",{limit:12})]);
- const sec=(title,items,cond)=>items&&items.length?`<h2 class="sec">${title}<button onclick="go('search',{cond:'${cond}'})">${t("seeall")} ›</button></h2>
+ const sec=(title,items,cond)=>items&&items.length?`<h2 class="sec">${title}<button class="seeall" onclick="go('search',{cond:'${cond}'})">${t("seeall")} ${ii("chev")}</button></h2>
   <div class="grid">${items.map(cardHtml).join("")}</div>`:"";
  $("#app").innerHTML=`
  <div class="hero"><h1>${t("hero")}</h1><p>${t("herop")}</p><div class="flag"><i></i><i></i><i></i></div></div>
- ${(BOOT.announcements||[]).map(a=>`<div class="ann"><b>📣 ${esc(a.title)}</b><div class="small">${esc(a.body||"")}</div></div>`).join("")}
+ ${(BOOT.announcements||[]).map(a=>`<div class="ann"><b>${ii("mega")} ${esc(a.title)}</b><div class="small">${esc(a.body||"")}</div></div>`).join("")}
  <form class="searchpill" onsubmit="event.preventDefault();go('search',{q:this.q.value})">
   <input name="q" placeholder="${t("search")}"><button class="btn">${t("search").split(" ")[0]}</button></form>
  <div class="chips">
@@ -458,7 +493,7 @@ VIEWS.home=async()=>{const b=await api("bootstrap");if(b.ok)BOOT=b;
 function socialHtml(){const s=BOOT.settings||{};const links=[["WhatsApp",s.whatsapp],["Instagram",s.instagram],["TikTok",s.tiktok],["Facebook",s.facebook],["Telegram",s.telegram]].filter(x=>x[1]);
  if(!links.length)return"";
  return`<div class="panel" style="text-align:center"><div class="row" style="justify-content:center;flex-wrap:wrap">${links.map(([n,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
- <div class="small" style="margin-top:8px">📍 ${esc(s.address||"")}</div></div>`}
+ <div class="small" style="margin-top:8px">${ii("pin")} ${esc(s.address||"")}</div></div>`}
 VIEWS.search=async()=>{
  const f={q:CUR.q||"",cat:CUR.cat||"",cond:CUR.cond||"",city:CUR.city||"",min:"",max:"",sort:"newest"};
  $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("filters")}</h2>
@@ -491,48 +526,48 @@ VIEWS.detail=async()=>{
  $("#app").innerHTML=`${backBtn()}
  <div class="gal">${l.photos&&l.photos.length?l.photos.map(p=>`<img src="${p}">`).join(""):`<div class="noimg">${icon(l.condition==="free"?"gift":"box")}</div>`}</div>
  <div class="panel"><div class="row"><div class="grow"><h1 style="margin:0 0 6px;font-size:22px">${esc(l.title)}</h1>
- ${priceHtml(l)}<div class="meta">📍 ${esc(l.city||"")} · ${esc(catName(l.category))} · 👁 ${l.views||0} ${t("views")}</div></div>
+ ${priceHtml(l)}<div class="meta">${ii("pin")} ${esc(l.city||"")} · ${esc(catName(l.category))} · ${ii("eye")} ${l.views||0} ${t("views")}</div></div>
  <button class="iconbtn" onclick="toggleFav('${l.id}',this);this.classList.toggle('on')"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span></button></div>
  <p style="white-space:pre-wrap">${esc(l.description||"")}</p>
- <div class="meta">🚚 ${t(l.delivery==="delivery"?"deliv":l.delivery==="both"?"both":"pickup")} · ${t(l.condition==="free"?"free":l.condition)}</div>
- ${s.phone?`<a class="btn ghost block" style="margin-top:12px" href="tel:${esc(s.phone)}">📞 ${esc(s.phone)}</a>`:""}
- ${s.email?`<a class="btn ghost block" style="margin-top:8px" href="mailto:${esc(s.email)}">✉️ ${esc(s.email)}</a>`:""}
+ <div class="meta">${ii("truck")} ${t(l.delivery==="delivery"?"deliv":l.delivery==="both"?"both":"pickup")} · ${t(l.condition==="free"?"free":l.condition)}</div>
+ ${s.phone?`<a class="btn ghost block" style="margin-top:12px" href="tel:${esc(s.phone)}">${ii("call")} ${esc(s.phone)}</a>`:""}
+ ${s.email?`<a class="btn ghost block" style="margin-top:8px" href="mailto:${esc(s.email)}">${ii("mail")} ${esc(s.email)}</a>`:""}
  ${mine?`<div class="row" style="margin-top:14px;flex-wrap:wrap">
-   <button class="btn ghost grow" onclick="go('post',{edit:'${l.id}'})">✏️ ${t("edit")}</button>
+   <button class="btn ghost grow" onclick="go('post',{edit:'${l.id}'})">${ii("edit")} ${t("edit")}</button>
    <button class="btn gold grow" onclick="setStatus('${l.id}','reserved')">${t("reserved")}</button>
    <button class="btn grow" onclick="setStatus('${l.id}','sold')">${t("sold")}</button>
-   <button class="btn ghost grow" onclick="setStatus('${l.id}','active')">↻ ${t("renew")}</button>
-   <button class="btn red grow" onclick="delListing('${l.id}')">🗑 ${t("del")}</button></div>`
- :`<button class="btn red block" style="margin-top:14px" onclick="chatSeller('${l.id}')">💬 ${t("chatseller")}</button>
+   <button class="btn ghost grow" onclick="setStatus('${l.id}','active')">${ii("refresh")} ${t("renew")}</button>
+   <button class="btn red grow" onclick="delListing('${l.id}')">${ii("trash")} ${t("del")}</button></div>`
+ :`<button class="btn red block" style="margin-top:14px" onclick="chatSeller('${l.id}')">${ii("chat")} ${t("chatseller")}</button>
    <div class="row" style="margin-top:10px"><button class="btn ghost grow" onclick="shareListing('${esc(l.title)}')">${t("share")}</button>
-   <button class="btn ghost grow" onclick="reportTarget('listing','${l.id}')">⚠️ ${t("report")}</button></div>`}
+   <button class="btn ghost grow" onclick="reportTarget('listing','${l.id}')">${ii("warn")} ${t("report")}</button></div>`}
  </div>
  <div class="panel"><div class="row"><div class="avatar">${s.photo?`<img src="${s.photo}">`:esc((s.name||"?")[0])}</div>
- <div class="grow"><b>${esc(s.name||"")}</b><div class="small">${t("member")} ${String(s.created_at||"").slice(0,10)} · ${s.listings||0} ${t("listings")}${s.rating_count?` · ⭐ ${s.rating}`:""}</div></div>
- <button class="btn ghost" onclick="go('seller',{id:'${s.id}'})">${t("seller")} ›</button></div></div>
- ${l.lat!=null?`<h2 class="sec">🗺️ ${t("map")}</h2><div id="dmap"></div><div class="small" style="margin-top:6px">${l.exact_location?"📍":"🔒 "+t("approx")}</div>`:""}
- <div class="ann"><b>🛡️ ${t("safety")}</b><div class="small">${t("safety2")}</div></div>
+ <div class="grow"><b>${esc(s.name||"")}</b><div class="small">${t("member")} ${String(s.created_at||"").slice(0,10)} · ${s.listings||0} ${t("listings")}${s.rating_count?` · ${ii("star")} ${s.rating}`:""}</div></div>
+ <button class="btn ghost seeall" onclick="go('seller',{id:'${s.id}'})">${t("seller")} ${ii("chev")}</button></div></div>
+ ${l.lat!=null?`<h2 class="sec">${ii("map")} ${t("map")}</h2><div id="dmap"></div><div class="small" style="margin-top:6px">${l.exact_location?ii("pin"):ii("lock")+" "+t("approx")}</div>`:""}
+ <div class="ann"><b>${ii("shield")} ${t("safety")}</b><div class="small">${t("safety2")}</div></div>
  ${r.similar&&r.similar.length?`<h2 class="sec">${t("similar")}</h2><div class="grid">${r.similar.map(cardHtml).join("")}</div>`:""}`;
- if(l.lat!=null)makeMap($("#dmap"),{lat:l.lat,lng:l.lng,zoom:12,pins:[{lat:l.lat,lng:l.lng,label:l.condition==="free"?"🎁":"📍",cls:l.condition==="free"?"free":""}],interactive:false});
+ if(l.lat!=null)makeMap($("#dmap"),{lat:l.lat,lng:l.lng,zoom:12,pins:[{lat:l.lat,lng:l.lng,ic:l.condition==="free"?"gift":"pin",label:"",cls:l.condition==="free"?"free":""}],interactive:false});
 };
 async function setStatus(id,st){await api("set_status",{id,status:st});toast(t("done"));render()}
 function delListing(id){confirmDlg(t("del")+"?",async()=>{await api("delete_listing",{id});toast(t("done"));go("home",{},true)})}
 async function chatSeller(listingId){if(!ME){toast(t("loginneed"));go("auth");return}
  const r=await api("start_chat",{listing_id:listingId});
- if(r.ok)go("chat",{conv:r.conv_id});else toast(r.error==="blocked"?"🚫":t("err"))}
+ if(r.ok)go("chat",{conv:r.conv_id});else toast(r.error==="blocked"?t("blocked"):t("err"))}
 function shareListing(title){const url=location.href;
  if(navigator.share)navigator.share({title,text:title+" — "+t("app"),url}).catch(()=>{});
  else{navigator.clipboard&&navigator.clipboard.writeText(url);toast(t("done"))}}
 function reportTarget(kind,id){if(!ME){toast(t("loginneed"));go("auth");return}
- dlg(`<h3>⚠️ ${t("report")}</h3><label>${t("desc")}</label><textarea id="rreason" rows="3"></textarea>
+ dlg(`<h3>${ii("warn")} ${t("report")}</h3><label>${t("desc")}</label><textarea id="rreason" rows="3"></textarea>
  <button class="btn red block" style="margin-top:14px" onclick="sendReport('${kind}','${id}')">${t("send")}</button>`)}
 async function sendReport(kind,id){await api("report",{kind,target_id:id,reason:$("#rreason").value});closeDlg();toast(t("done"))}
 VIEWS.seller=async()=>{const r=await api("seller",{id:CUR.id});
  if(!r.ok){$("#app").innerHTML=backBtn()+emptyHtml();return}const s=r.seller;
  $("#app").innerHTML=`${backBtn()}<div class="panel"><div class="row">
  <div class="avatar" style="width:70px;height:70px">${s.photo?`<img src="${s.photo}">`:esc((s.name||"?")[0])}</div>
- <div><h2 style="margin:0">${esc(s.name)}</h2><div class="small">📍 ${esc(s.city||"")} · ${t("member")} ${String(s.created_at||"").slice(0,10)}${s.rating_count?` · ⭐ ${s.rating}`:""}</div></div></div>
- ${ME&&ME.id!==s.id?`<button class="btn ghost block" style="margin-top:12px" onclick="blockUser('${s.id}')">🚫 ${t("block")}</button>`:""}</div>
+ <div><h2 style="margin:0">${esc(s.name)}</h2><div class="small">${ii("pin")} ${esc(s.city||"")} · ${t("member")} ${String(s.created_at||"").slice(0,10)}${s.rating_count?` · ${ii("star")} ${s.rating}`:""}</div></div></div>
+ ${ME&&ME.id!==s.id?`<button class="btn ghost block" style="margin-top:12px" onclick="blockUser('${s.id}')">${ii("ban")} ${t("block")}</button>`:""}</div>
  <h2 class="sec">${t("listings")} (${r.items.length})</h2>
  ${r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml()}`};
 function blockUser(id){confirmDlg(t("block")+"?",async()=>{await api("block",{user_id:id});toast(t("done"));back()})}
@@ -553,8 +588,8 @@ function makeMap(el,opts={}){
     html+=`<img class="tile" loading="lazy" src="https://tile.openstreetmap.org/${zoom}/${wx}/${ty}.png" style="left:${tx*256-x0}px;top:${ty*256-y0}px">`}
   tiles.innerHTML=html;
   pins.innerHTML=(opts.pins||[]).map((p,i)=>{const q=proj(p.lat,p.lng);
-   return`<button class="pin ${p.cls||""}" data-i="${i}" style="left:${q.x-x0}px;top:${q.y-y0}px">${esc(p.label)}</button>`}).join("")
-   +(opts.pick?`<div class="pin me" style="left:50%;top:50%">📍</div>`:"");
+   return`<button class="pin ${p.cls||""}" data-i="${i}" style="left:${q.x-x0}px;top:${q.y-y0}px">${p.ic?icon(p.ic):""}${esc(p.label)}</button>`}).join("")
+   +(opts.pick?`<div class="pin me" style="left:50%;top:50%">${icon("pin")}</div>`:"");
   pins.querySelectorAll(".pin[data-i]").forEach(b=>b.onclick=e=>{e.stopPropagation();const p=opts.pins[+b.dataset.i];if(p.onClick)p.onClick(p)});
   if(opts.onMove)opts.onMove(lat,lng,zoom)}
  draw();new ResizeObserver(draw).observe(map);
@@ -571,21 +606,21 @@ function makeMap(el,opts={}){
 }
 VIEWS.map=async()=>{
  let center={lat:36.4,lng:44.2},radius=50;
- $("#app").innerHTML=`${backBtn()}<h2 class="sec">🗺️ ${t("map")}</h2>
- <div class="searchpill"><input id="placeq" placeholder="🔎 ${t("searchplace")}">
- <button class="btn gold" id="mylocbtn">📍 ${t("myloc")}</button></div>
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${ii("map")} ${t("map")}</h2>
+ <div class="searchpill"><input id="placeq" placeholder="${t("searchplace")}">
+ <button class="btn gold" id="mylocbtn">${ii("pin")} ${t("myloc")}</button></div>
  <div id="placeres"></div><div id="bigmap"></div>
  <label>${t("radius")}</label><div class="chips" id="radchips">
  ${[5,10,25,50,100].map(r=>`<button class="chip ${r===50?"on":""}" data-r="${r}">${r} ${t("km")}</button>`).join("")}</div>
- <div class="chips" id="condchips">${[["",t("all")],["free","🎁 "+t("free")],["new",t("new")],["used",t("used")]].map(([v,l],i)=>`<button class="chip ${i===0?"on":""} ${v==="free"?"free":""}" data-v="${v}">${l}</button>`).join("")}</div>
+ <div class="chips" id="condchips">${[["",t("all")],["free",ii("gift")+" "+t("free")],["new",t("new")],["used",t("used")]].map(([v,l],i)=>`<button class="chip ${i===0?"on":""} ${v==="free"?"free":""}" data-v="${v}">${l}</button>`).join("")}</div>
  <div id="mapres"></div>`;
  let cond="",mapObj=null;
  const load=async()=>{const r=await api("list_listings",{lat:center.lat,lng:center.lng,radius,condition:cond||null,limit:100});
   const items=(r.items||[]).filter(l=>l.lat!=null);
   const pins=items.map(l=>({lat:l.lat,lng:l.lng,cls:l.condition==="free"?"free":"",
-   label:l.condition==="free"?"🎁 "+t("free"):Number(l.price).toLocaleString(),
+   ic:l.condition==="free"?"gift":"",label:l.condition==="free"?t("free"):Number(l.price).toLocaleString(),
    onClick:()=>go("detail",{id:l.id})}));
-  pins.push({lat:center.lat,lng:center.lng,label:"📍",cls:"me"});
+  pins.push({lat:center.lat,lng:center.lng,ic:"pin",label:"",cls:"me"});
   if(mapObj){mapObj.set(center.lat,center.lng)} 
   mapObj=makeMap($("#bigmap"),{lat:center.lat,lng:center.lng,zoom:radius<=10?11:radius<=25?10:8,pins,
    onTap:(la,ln)=>{center={lat:la,lng:ln};load()}});
@@ -597,7 +632,7 @@ VIEWS.map=async()=>{
   [...$("#condchips").children].forEach(x=>x.classList.toggle("on",x===b));load()};
  $("#placeq").oninput=e=>{const q=e.target.value.toLowerCase();
   const hits=q?PLACES.filter(p=>p[0].toLowerCase().includes(q)).slice(0,8):[];
-  $("#placeres").innerHTML=hits.map(p=>`<button class="chip" style="margin:0 4px 8px 0" data-la="${p[1]}" data-ln="${p[2]}">📍 ${esc(p[0])}</button>`).join("");
+  $("#placeres").innerHTML=hits.map(p=>`<button class="chip" style="margin:0 4px 8px 0" data-la="${p[1]}" data-ln="${p[2]}">${ii("pin")} ${esc(p[0])}</button>`).join("");
   $("#placeres").querySelectorAll("button").forEach(b=>b.onclick=()=>{center={lat:+b.dataset.la,lng:+b.dataset.ln};$("#placeres").innerHTML="";load()})};
  $("#mylocbtn").onclick=()=>{if(!navigator.geolocation){toast(t("err"));return}
   navigator.geolocation.getCurrentPosition(p=>{center={lat:p.coords.latitude,lng:p.coords.longitude};load()},()=>toast(t("err")))};
@@ -609,19 +644,19 @@ function compressPhoto(file,max=900){return new Promise(res=>{const img=new Imag
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};
  img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
 VIEWS.post=async()=>{
- if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">🔐</div><b>${t("loginneed")}</b>
+ if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">${icon("lock")}</div><b>${t("loginneed")}</b>
   <p></p><button class="btn" onclick="go('auth')">${t("login")} / ${t("register")}</button></div>`;return}
  let edit=null;
  if(CUR.edit){const r=await api("get_listing",{id:CUR.edit});if(r.ok)edit=r.item}
  let photos=edit?(edit.photos||[]):[],cond=edit?edit.condition:"used",loc=edit&&edit.lat!=null?{lat:edit.lat,lng:edit.lng}:null;
- $("#app").innerHTML=`${backBtn()}<h2 class="sec">${edit?"✏️ "+t("edit"):"➕ "+t("post")}</h2>
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${edit?ii("edit")+" "+t("edit"):ii("plus")+" "+t("post")}</h2>
  <form id="pf"><label>${t("photos")}</label>
- <div class="drop" id="drop">📷 ${t("addphoto")}<input type="file" id="pfile" accept="image/*" multiple hidden></div>
+ <div class="drop" id="drop">${icon("camera")} ${t("addphoto")}<input type="file" id="pfile" accept="image/*" multiple hidden></div>
  <div class="photos" id="plist" style="margin-top:10px"></div>
  <label>${t("title")} *</label><input name="title" required maxlength="120" value="${esc(edit?edit.title:"")}">
  <label>${t("cat")}</label><select name="category">${CATS.map(c=>`<option value="${c.id}" ${edit&&edit.category===c.id?"selected":""}>${esc(c[LANG]||c.en)}</option>`).join("")}</select>
  <label>${t("cond")}</label><div class="seg" id="pcond">
- ${[["new","✨ "+t("new")],["used","♻️ "+t("used")],["free","🎁 "+t("free")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
+ ${[["new",ii("sparkle")+" "+t("new")],["used",ii("recycle")+" "+t("used")],["free",ii("gift")+" "+t("free")]].map(([v,l])=>`<button type="button" data-v="${v}" class="${cond===v?"on":""} ${v==="free"?"free":""}">${l}</button>`).join("")}</div>
  <div id="pricebox"><div class="row"><div class="grow"><label>${t("price")}</label>
  <input name="price" type="number" min="0" value="${edit?edit.price:""}"></div>
  <div style="width:110px"><label>${t("currency")}</label><select name="currency">
@@ -630,22 +665,22 @@ VIEWS.post=async()=>{
  <label>${t("desc")}</label><textarea name="description" rows="4" maxlength="4000">${esc(edit?edit.description||"":"")}</textarea>
  <label>${t("city")}</label><input name="city" list="cities" value="${esc(edit?edit.city||"":ME.city||"")}">
  <datalist id="cities">${PLACES.map(p=>`<option value="${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}">`).join("")}</datalist>
- <label>🗺️ ${t("pickloc")}</label><div id="pickmap"></div>
- <div class="small" id="locinfo" style="margin-top:6px">${loc?"📍 "+loc.lat.toFixed(3)+", "+loc.lng.toFixed(3):""}</div>
+ <label>${ii("map")} ${t("pickloc")}</label><div id="pickmap"></div>
+ <div class="small" id="locinfo" style="margin-top:6px">${loc?ii("pin")+" "+loc.lat.toFixed(3)+", "+loc.lng.toFixed(3):""}</div>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="exact" style="width:auto" ${edit&&edit.exact_location?"checked":""}> ${t("exact")}</label>
- <div class="small">🔒 ${t("approx")}</div>
+ <div class="small">${ii("lock")} ${t("approx")}</div>
  <label>${t("delivery")}</label><select name="delivery">
  <option value="pickup" ${edit&&edit.delivery==="pickup"?"selected":""}>${t("pickup")}</option>
  <option value="delivery" ${edit&&edit.delivery==="delivery"?"selected":""}>${t("deliv")}</option>
  <option value="both" ${edit&&edit.delivery==="both"?"selected":""}>${t("both")}</option></select>
  <label>${t("contact")}</label><select name="contact_pref">
- <option value="chat" ${edit&&edit.contact_pref==="chat"?"selected":""}>💬 ${t("chatonly")}</option>
- <option value="phone" ${edit&&edit.contact_pref==="phone"?"selected":""}>📞 ${t("showphone")}</option>
- <option value="email" ${edit&&edit.contact_pref==="email"?"selected":""}>✉️ ${t("showemail")}</option>
+ <option value="chat" ${edit&&edit.contact_pref==="chat"?"selected":""}>${t("chatonly")}</option>
+ <option value="phone" ${edit&&edit.contact_pref==="phone"?"selected":""}>${t("showphone")}</option>
+ <option value="email" ${edit&&edit.contact_pref==="email"?"selected":""}>${t("showemail")}</option>
  <option value="both" ${edit&&edit.contact_pref==="both"?"selected":""}>${t("showboth")}</option></select>
- <button class="btn red block" style="margin-top:20px">${edit?t("save"):"🚀 "+t("publish")}</button></form>`;
+ <button class="btn red block" style="margin-top:20px">${edit?ii("check")+" "+t("save"):ii("send")+" "+t("publish")}</button></form>`;
  const drawPhotos=()=>{$("#plist").innerHTML=photos.map((p,i)=>`<div class="p" draggable="true" data-i="${i}">
-  <img src="${p}"><button type="button" data-del="${i}">✕</button></div>`).join("");
+  <img src="${p}"><button type="button" class="photodel" data-del="${i}" aria-label="${t("del")}">${icon("close")}</button></div>`).join("");
   $("#plist").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.del,1);drawPhotos()});
   $("#plist").querySelectorAll(".p").forEach(el=>{el.ondragstart=e=>e.dataTransfer.setData("text",el.dataset.i);
    el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData("text"),to=+el.dataset.i;
@@ -662,7 +697,7 @@ VIEWS.post=async()=>{
   [...$("#pcond").children].forEach(x=>x.classList.toggle("on",x.dataset.v===cond))};
  $("#pcond").onclick=e=>{const b=e.target.closest("button");if(b){cond=b.dataset.v;syncCond()}};syncCond();
  makeMap($("#pickmap"),{lat:loc?loc.lat:36.4,lng:loc?loc.lng:44.2,zoom:loc?11:7,pick:true,
-  onMove:(la,ln)=>{loc={lat:la,lng:ln};{const e=$("#locinfo");if(e)e.textContent="📍 "+la.toFixed(3)+", "+ln.toFixed(3)}}});
+  onMove:(la,ln)=>{loc={lat:la,lng:ln};{const e=$("#locinfo");if(e)e.innerHTML=ii("pin")+" "+la.toFixed(3)+", "+ln.toFixed(3)}}});
  $("#pf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
   const r=await api("save_listing",{id:edit?edit.id:null,title:fd.get("title"),category:fd.get("category"),
    condition:cond,price:+fd.get("price")||0,currency:fd.get("currency"),negotiable:!!fd.get("negotiable"),
@@ -676,11 +711,11 @@ VIEWS.auth=async()=>{
  <img src="${LOGO}" style="width:84px;border-radius:24px"><h2>${t("welcome")} — ${t("app")}</h2></div>
  <div class="seg" id="amode"><button data-v="login" class="on">${t("login")}</button>
  <button data-v="register">${t("register")}</button></div>
- <div class="seg" id="amethod" style="margin-top:10px"><button data-v="email" class="on">✉️ ${t("withemail")}</button>
- <button data-v="phone">📱 ${t("withphone")}</button></div>
+ <div class="seg" id="amethod" style="margin-top:10px"><button data-v="email" class="on">${ii("mail")} ${t("withemail")}</button>
+ <button data-v="phone">${ii("phone")} ${t("withphone")}</button></div>
  <form id="af"><div id="regfields" style="display:none">
- <label>${t("profilephoto")}</label><div class="row"><div class="avatar" id="pav">👤</div>
- <button type="button" class="btn ghost" id="pbtn">📷</button><input type="file" id="pfile2" accept="image/*" hidden></div>
+ <label>${t("profilephoto")}</label><div class="row"><div class="avatar" id="pav">${icon("user")}</div>
+ <button type="button" class="btn ghost" id="pbtn" aria-label="${t("profilephoto")}">${ii("camera")}</button><input type="file" id="pfile2" accept="image/*" hidden></div>
  <label>${t("name")} *</label><input name="name" maxlength="60">
  <label>${t("city")}</label><input name="city" list="cities2"><datalist id="cities2">
  ${PLACES.map(p=>`<option value="${esc(p[0].split(" ").slice(0,-1).join(" ")||p[0])}">`).join("")}</datalist></div>
@@ -712,16 +747,16 @@ VIEWS.auth=async()=>{
   else toast(r.error==="exists"?t("exists"):r.error==="auth"?t("autherr"):t("err"))};
 };
 VIEWS.chats=async()=>{
- if(!ME){$("#app").innerHTML=`<div class="empty"><div class="big">💬</div><b>${t("loginneed")}</b><p></p>
+ if(!ME){$("#app").innerHTML=`<div class="empty"><div class="big">${icon("chat")}</div><b>${t("loginneed")}</b><p></p>
   <button class="btn" onclick="go('auth')">${t("login")}</button></div>`;return}
  const draw=async()=>{const r=await api("chats");unreadChat=r.unread_total||0;renderChrome();
-  $("#app").innerHTML=`<h2 class="sec">💬 ${t("chat")}</h2>`+(r.items&&r.items.length?
+  $("#app").innerHTML=`<h2 class="sec">${ii("chat")} ${t("chat")}</h2>`+(r.items&&r.items.length?
    `<div class="panel chatlist" style="padding-top:4px">${r.items.map(c=>`
     <button onclick="go('chat',{conv:'${c.id}'})">
     <div class="avatar">${c.other.photo?`<img src="${c.other.photo}">`:esc((c.other.name||"?")[0])}</div>
     <div class="grow"><b>${esc(c.other.name||"")}</b> ${c.unread?`<span class="badge" style="position:static">${c.unread}</span>`:""}
-    <div class="small">${c.typing?"✍️ "+t("typing"):esc(c.last||c.listing_title||"")}</div>
-    <div class="small">🛍️ ${esc(c.listing_title||"")}</div></div>
+    <div class="small">${c.typing?ii("dots")+" "+t("typing"):esc(c.last||c.listing_title||"")}</div>
+    <div class="small">${ii("bag")} ${esc(c.listing_title||"")}</div></div>
     ${c.listing_photo?`<img src="${c.listing_photo}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">`:""}
     </button>`).join("")}</div>`:emptyHtml())};
  await draw();pollTimer=setInterval(draw,4000);
@@ -729,7 +764,7 @@ VIEWS.chats=async()=>{
 VIEWS.chat=async()=>{
  const conv=CUR.conv;let otherId=null;
  $("#app").innerHTML=`${backBtn()}<div id="chathead"></div><div class="msgs" id="msgs"></div>
- <form class="composer" id="cform"><button type="button" class="iconbtn" id="cimg">📷</button>
+ <form class="composer" id="cform"><button type="button" class="iconbtn" id="cimg" aria-label="${t("photos")}">${icon("camera")}</button>
  <input type="file" id="cfile" accept="image/*" hidden>
  <input id="cinput" placeholder="${t("type")}" maxlength="2000" autocomplete="off">
  <button class="btn red">${t("send")}</button></form>`;
@@ -737,13 +772,13 @@ VIEWS.chat=async()=>{
   const c=(ch.items||[]).find(x=>x.id===conv);
   if(c){otherId=c.other.id;$("#chathead").innerHTML=`<div class="panel" style="margin:0 0 12px"><div class="row">
    <div class="avatar">${c.other.photo?`<img src="${c.other.photo}">`:esc((c.other.name||"?")[0])}</div>
-   <div class="grow"><b>${esc(c.other.name||"")}</b><div class="small">🛍️ ${esc(c.listing_title||"")}</div></div>
+   <div class="grow"><b>${esc(c.other.name||"")}</b><div class="small">${ii("bag")} ${esc(c.listing_title||"")}</div></div>
    ${c.listing_id?`<button class="btn ghost" onclick="go('detail',{id:'${c.listing_id}'})">${t("seeall")}</button>`:""}
-   <button class="iconbtn" onclick="chatMenu('${otherId}','${conv}')">⋮</button></div></div>`}
+   <button class="iconbtn" onclick="chatMenu('${otherId}','${conv}')" aria-label="${t("menu")}">${icon("vdots")}</button></div></div>`}
   const box=$("#msgs");if(!box)return;
   box.innerHTML=(m.items||[]).map(x=>`<div class="msg ${x.sender_id===ME.id?"mine":""}">
    ${x.image?`<img src="${x.image}">`:""}${esc(x.body||"")}
-   <small>${String(x.created_at||"").slice(11,16)}${x.sender_id===ME.id?(x.read_at?" ✓✓":" ✓"):""}</small></div>`).join("")
+   <small>${String(x.created_at||"").slice(11,16)}${x.sender_id===ME.id?(x.read_at?icon("check","tick")+icon("check","tick"):icon("check","tick")):""}</small></div>`).join("")
    +(m.typing?`<div class="msg typing"><i></i><i></i><i></i></div>`:"");
   window.scrollTo(0,document.body.scrollHeight);refreshBadges()};
  await draw();pollTimer=setInterval(draw,3000);
@@ -751,23 +786,23 @@ VIEWS.chat=async()=>{
  $("#cinput").oninput=()=>{if(Date.now()-typingSent>2500){typingSent=Date.now();api("typing",{conv_id:conv})}};
  $("#cform").onsubmit=async e=>{e.preventDefault();const v=$("#cinput").value.trim();if(!v)return;
   $("#cinput").value="";const r=await api("send_message",{conv_id:conv,body:v});
-  if(!r.ok)toast(r.error==="blocked"?"🚫":t("err"));draw()};
+  if(!r.ok)toast(r.error==="blocked"?t("blocked"):t("err"));draw()};
  $("#cimg").onclick=()=>$("#cfile").click();
  $("#cfile").onchange=async e=>{if(e.target.files[0]){const img=await compressPhoto(e.target.files[0],800);
   await api("send_message",{conv_id:conv,body:"",image:img});draw()}};
 };
-function chatMenu(otherId,conv){dlg(`<h3>⋮</h3>
- <button class="btn ghost block" onclick="closeDlg();reportTarget('conversation','${conv}')">⚠️ ${t("report")}</button>
- <button class="btn red block" style="margin-top:10px" onclick="closeDlg();blockUser('${otherId}')">🚫 ${t("block")}</button>`)}
+function chatMenu(otherId,conv){dlg(`<h3>${ii("vdots")} ${t("menu")}</h3>
+ <button class="btn ghost block" onclick="closeDlg();reportTarget('conversation','${conv}')">${ii("warn")} ${t("report")}</button>
+ <button class="btn red block" style="margin-top:10px" onclick="closeDlg();blockUser('${otherId}')">${ii("ban")} ${t("block")}</button>`)}
 VIEWS.notif=async()=>{
- if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">🔔</div><b>${t("loginneed")}</b><p></p>
+ if(!ME){$("#app").innerHTML=`${backBtn()}<div class="empty"><div class="big">${icon("bell")}</div><b>${t("loginneed")}</b><p></p>
   <button class="btn" onclick="go('auth')">${t("login")}</button></div>`;return}
  const r=await api("notifications");await api("mark_notif");unreadNotif=0;renderChrome();
- $("#app").innerHTML=`${backBtn()}<h2 class="sec">🔔 ${t("notif")}</h2>`+(r.items&&r.items.length?
-  `<div class="panel">${r.items.map(n=>`<div class="tblrow"><span>${n.kind==="chat"?"💬":"📣"}</span>
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${ii("bell")} ${t("notif")}</h2>`+(r.items&&r.items.length?
+  `<div class="panel">${r.items.map(n=>`<div class="tblrow"><span>${ii(n.kind==="chat"?"chat":"mega")}</span>
    <div class="grow"><b>${esc(n.title||"")}</b><div class="small">${esc(n.body||"")}</div></div>
    <span class="small">${String(n.created_at||"").slice(0,10)}</span></div>`).join("")}</div>`
-  :`<div class="empty"><div class="big">🔔</div>${t("none")}</div>`)};
+  :`<div class="empty"><div class="big">${icon("bell")}</div>${t("none")}</div>`)};
 VIEWS.profile=async()=>{
  if(!ME){$("#app").innerHTML=`<div class="panel" style="text-align:center">
   <img src="${LOGO}" style="width:80px;border-radius:22px"><h2>${t("welcome")}</h2>
@@ -778,7 +813,7 @@ VIEWS.profile=async()=>{
  <div class="panel"><div class="row"><div class="avatar" style="width:70px;height:70px">
  ${ME.photo?`<img src="${ME.photo}">`:esc((ME.name||"?")[0])}</div>
  <div class="grow"><h2 style="margin:0">${esc(ME.name)}</h2>
- <div class="small">${esc(ME.email||ME.phone||"")} · 📍 ${esc(ME.city||"")}</div></div></div></div>
+ <div class="small">${esc(ME.email||ME.phone||"")} · ${ii("pin")} ${esc(ME.city||"")}</div></div></div></div>
  <div class="panel menu">
  <button onclick="go('mylist')"><span class="gtile" style="width:42px;height:42px">${icon("list")}</span> ${t("my")}</button>
  <button onclick="go('favs')"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span> ${t("favs")}</button>
@@ -790,7 +825,7 @@ VIEWS.profile=async()=>{
  ${socialHtml()}`;
 };
 function langButtons(){return[["ku","کوردی (سۆرانی)"],["ar","العربية"],["en","English"],["de","Deutsch"]]
- .map(([v,l])=>`<button onclick="setLang('${v}')" style="padding-inline-start:38px">${LANG===v?"✅ ":""}${l}</button>`).join("")}
+ .map(([v,l])=>`<button onclick="setLang('${v}')" style="padding-inline-start:38px">${LANG===v?ii("check"):""}${l}</button>`).join("")}
 function langMenuHtml(){return`<div class="panel menu">
  <button onclick="toggleLang()"><span class="gtile" style="width:42px;height:42px">${icon("globe")}</span> ${t("lang")}</button>
  <div id="langbox" style="display:none">${langButtons()}</div></div>`}
@@ -803,13 +838,13 @@ VIEWS.mylist=async()=>{const r=await api("my_listings");
  $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("my")} (${(r.items||[]).length})</h2>`+
  (r.items&&r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml())};
 VIEWS.favs=async()=>{const r=await api("favorites");
- $("#app").innerHTML=`${backBtn()}<h2 class="sec">❤️ ${t("favs")}</h2>`+
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${ii("heart")} ${t("favs")}</h2>`+
  (r.items&&r.items.length?`<div class="grid">${r.items.map(cardHtml).join("")}</div>`:emptyHtml())};
 VIEWS.editprofile=async()=>{let photo=ME.photo;
  $("#app").innerHTML=`${backBtn()}<h2 class="sec">${t("edit")} ${t("profile")}</h2>
  <form id="epf"><label>${t("profilephoto")}</label><div class="row">
  <div class="avatar" id="epav">${photo?`<img src="${photo}">`:esc((ME.name||"?")[0])}</div>
- <button type="button" class="btn ghost" id="epbtn">📷</button><input type="file" id="epfile" accept="image/*" hidden></div>
+ <button type="button" class="btn ghost" id="epbtn" aria-label="${t("profilephoto")}">${ii("camera")}</button><input type="file" id="epfile" accept="image/*" hidden></div>
  <label>${t("name")}</label><input name="name" value="${esc(ME.name)}">
  <label>${t("city")}</label><input name="city" value="${esc(ME.city||"")}">
  <button class="btn block" style="margin-top:18px">${t("save")}</button></form>`;
@@ -822,7 +857,7 @@ VIEWS.editprofile=async()=>{let photo=ME.photo;
 VIEWS.admin=async()=>{
  const isAdm=sessionStorage.getItem("kk_admin")==="1";
  if(!isAdm){$("#app").innerHTML=`${backBtn()}<div class="panel" style="text-align:center">
-  <img src="${LOGO}" style="width:76px;border-radius:22px"><h2>🔐 ${t("admin")}</h2>
+  <img src="${LOGO}" style="width:76px;border-radius:22px"><h2>${ii("lock")} ${t("admin")}</h2>
   <p class="small">${BOOT.admin_set?t("pass"):t("setpass2")}</p>
   <form id="admform"><input type="password" name="password" required minlength="8" placeholder="${t("pass")}">
   <button class="btn block" style="margin-top:14px">${BOOT.admin_set?t("login"):t("setpass")}</button></form>
@@ -834,26 +869,26 @@ VIEWS.admin=async()=>{
   bindBackend();return}
  const d=await api("admin_dashboard");
  if(!d.ok){sessionStorage.removeItem("kk_admin");render();return}
- $("#app").innerHTML=`${backBtn()}<h2 class="sec">🔐 ${t("admin")}</h2>
+ $("#app").innerHTML=`${backBtn()}<h2 class="sec">${ii("lock")} ${t("admin")}</h2>
  <div class="statgrid">
  <div class="stat"><b>${d.users}</b>${t("users")}</div>
  <div class="stat"><b>${d.active}</b>${t("listings")}</div>
- <div class="stat"><b>${d.free}</b>🎁 ${t("free")}</div>
+ <div class="stat"><b>${d.free}</b>${ii("gift")} ${t("free")}</div>
  <div class="stat"><b>${d.reports}</b>${t("reports")}</div>
  <div class="stat"><b>${d.chats}</b>${t("chat")}</div>
  <div class="stat"><b>${d.listings}</b>${t("all")}</div></div>
  <div class="panel menu">
- <button onclick="adminUsers()">👥 ${t("users")}</button>
- <button onclick="adminListings()">🛍️ ${t("listings")}</button>
- <button onclick="adminReports()">⚠️ ${t("reports")}</button>
- <button onclick="adminAnnounce()">📣 ${t("ann")}</button>
- <button onclick="adminSettings()">⚙️ ${t("settings")} / ${t("social")}</button>
- <button onclick="sessionStorage.removeItem('kk_admin');go('home',{},true)" style="color:var(--red)">⏻ ${t("logout")}</button></div>
+ <button onclick="adminUsers()">${ii("users")} ${t("users")}</button>
+ <button onclick="adminListings()">${ii("bag")} ${t("listings")}</button>
+ <button onclick="adminReports()">${ii("warn")} ${t("reports")}</button>
+ <button onclick="adminAnnounce()">${ii("mega")} ${t("ann")}</button>
+ <button onclick="adminSettings()">${ii("gear")} ${t("settings")} / ${t("social")}</button>
+ <button onclick="sessionStorage.removeItem('kk_admin');go('home',{},true)" style="color:var(--red)">${ii("logout")} ${t("logout")}</button></div>
  <div id="admbody"></div>${backendBox()}`;
  bindBackend();
 };
-function backendBox(){if(REMOTE)return`<div class="panel"><b>🟢 ${t("backend")}</b><div class="small">${esc(CFG.url)}</div></div>`;
- return`<div class="panel"><b>🔌 ${t("backend")}</b><p class="small">${t("backend2")}</p>
+function backendBox(){if(REMOTE)return`<div class="panel"><b><span class="statusdot"></span> ${ii("server")} ${t("backend")}</b><div class="small">${esc(CFG.url)}</div></div>`;
+ return`<div class="panel"><b>${ii("server")} ${t("backend")}</b><p class="small">${t("backend2")}</p>
  <label>Supabase URL</label><input id="cfgurl" placeholder="https://xxxx.supabase.co">
  <label>anon key</label><input id="cfgkey" placeholder="eyJ…">
  <button class="btn block" style="margin-top:12px" id="cfgsave">${t("save")}</button></div>`}
@@ -861,31 +896,31 @@ function bindBackend(){const b=$("#cfgsave");if(b)b.onclick=()=>{
  localStorage.setItem("kk_cfg",JSON.stringify({url:$("#cfgurl").value.trim(),key:$("#cfgkey").value.trim()}));
  toast(t("done"));setTimeout(()=>location.reload(),700)}}
 async function adminUsers(){const r=await api("admin_users");
- $("#admbody").innerHTML=`<div class="panel"><h3>👥 ${t("users")}</h3>${(r.items||[]).map(u=>`
+ $("#admbody").innerHTML=`<div class="panel"><h3>${ii("users")} ${t("users")}</h3>${(r.items||[]).map(u=>`
  <div class="tblrow"><div class="grow"><b>${esc(u.name)}</b><div class="small">${esc(u.email||u.phone||"")} · ${esc(u.city||"")}</div></div>
  <button class="btn ${u.banned?"gold":"red"}" style="padding:8px 14px" onclick="adminBan('${u.id}',${!u.banned})">${u.banned?t("unban"):t("ban")}</button></div>`).join("")||t("none")}</div>`}
 async function adminBan(id,banned){await api("admin_ban",{id,banned});adminUsers()}
 async function adminListings(){const r=await api("admin_listings");
- $("#admbody").innerHTML=`<div class="panel"><h3>🛍️ ${t("listings")}</h3>${(r.items||[]).map(l=>`
+ $("#admbody").innerHTML=`<div class="panel"><h3>${ii("bag")} ${t("listings")}</h3>${(r.items||[]).map(l=>`
  <div class="tblrow">${l.photos&&l.photos[0]?`<img src="${l.photos[0]}" style="width:48px;height:48px;border-radius:12px;object-fit:cover">`:""}
- <div class="grow"><b>${esc(l.title)}</b><div class="small">${esc(l.seller.name||"")} · ${l.condition} · ${l.status}${l.featured?" ⭐":""}</div></div>
- <button class="btn ghost" style="padding:8px 12px" onclick="adminFeature('${l.id}',${!l.featured})">⭐</button>
- <button class="btn ghost" style="padding:8px 12px" onclick="go('detail',{id:'${l.id}'})">👁</button>
- <button class="btn red" style="padding:8px 12px" onclick="delListing('${l.id}')">🗑</button></div>`).join("")||t("none")}</div>`}
+ <div class="grow"><b>${esc(l.title)}</b><div class="small">${esc(l.seller.name||"")} · ${l.condition} · ${l.status}${l.featured?" "+ii("star"):""}</div></div>
+ <button class="btn ghost" style="padding:8px 12px" onclick="adminFeature('${l.id}',${!l.featured})" aria-label="${t("feature")}">${ii("star")}</button>
+ <button class="btn ghost" style="padding:8px 12px" onclick="go('detail',{id:'${l.id}'})" aria-label="${t("views")}">${ii("eye")}</button>
+ <button class="btn red" style="padding:8px 12px" onclick="delListing('${l.id}')" aria-label="${t("del")}">${ii("trash")}</button></div>`).join("")||t("none")}</div>`}
 async function adminFeature(id,featured){await api("admin_feature",{id,featured});adminListings()}
 async function adminReports(){const r=await api("admin_reports");
- $("#admbody").innerHTML=`<div class="panel"><h3>⚠️ ${t("reports")}</h3>${(r.items||[]).map(x=>`
- <div class="tblrow"><div class="grow"><b>${esc(x.kind)}</b> ${x.resolved?"✅":""}<div class="small">${esc(x.reason||"")} · ${esc(x.target_id)}</div></div>
+ $("#admbody").innerHTML=`<div class="panel"><h3>${ii("warn")} ${t("reports")}</h3>${(r.items||[]).map(x=>`
+ <div class="tblrow"><div class="grow"><b>${esc(x.kind)}</b> ${x.resolved?ii("check"):""}<div class="small">${esc(x.reason||"")} · ${esc(x.target_id)}</div></div>
  ${x.resolved?"":`<button class="btn" style="padding:8px 14px" onclick="adminResolve('${x.id}')">${t("resolve")}</button>`}</div>`).join("")||t("none")}</div>`}
 async function adminResolve(id){await api("admin_resolve",{id});adminReports()}
-function adminAnnounce(){$("#admbody").innerHTML=`<div class="panel"><h3>📣 ${t("ann")}</h3>
+function adminAnnounce(){$("#admbody").innerHTML=`<div class="panel"><h3>${ii("mega")} ${t("ann")}</h3>
  <form id="annf"><label>${t("title")}</label><input name="title" required>
  <label>${t("desc")}</label><textarea name="body" rows="3"></textarea>
  <button class="btn block" style="margin-top:12px">${t("send")}</button></form></div>`;
  $("#annf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
   await api("admin_announce",{title:fd.get("title"),body:fd.get("body")});toast(t("done"));render()}}
 function adminSettings(){const s=BOOT.settings||{};
- $("#admbody").innerHTML=`<div class="panel"><h3>⚙️ ${t("social")}</h3><form id="setf">
+ $("#admbody").innerHTML=`<div class="panel"><h3>${ii("gear")} ${t("social")}</h3><form id="setf">
  ${["whatsapp","instagram","tiktok","facebook","telegram","address"].map(k=>`<label>${k}</label>
  <input name="${k}" value="${esc(s[k]||"")}">`).join("")}
  <button class="btn block" style="margin-top:14px">${t("save")}</button></form></div>`;
@@ -913,7 +948,7 @@ function openMenu(){
  $("#drawer").innerHTML=`<div class="scrim" onclick="closeMenu()"></div>
  <div class="sheet" role="menu" aria-label="${t("menu")}">
  <div class="row" style="margin-bottom:12px"><b style="font-size:19px;color:var(--green)">${t("menu")}</b><div class="logo" style="margin-inline-start:auto"><img src="${LOGO}" alt=""><span><b>${t("app")}</b><small>${t("tag")}</small></span></div>
- <button class="iconbtn" style="margin-inline-start:auto" onclick="closeMenu()" aria-label="✕"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+ <button class="iconbtn" style="margin-inline-start:auto" onclick="closeMenu()" aria-label="${t("del")}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
  ${prof}
  <div class="msec">${t("market")}</div><div class="mgroup">
  ${menuRow("home",t("home"),"go('home',{},true)")}
@@ -942,7 +977,7 @@ function openMenu(){
    :menuRow("share",t("social"),"toast(t('socialunset'))")}
  ${ME?menuRow("logout",t("logout"),"closeMenu();logout()","","danger"):""}
  </div>
- <div class="mfoot"><div class="flag"><i></i><i></i><i></i></div>${t("app")} · ${t("version")} 1.2</div>
+ <div class="mfoot"><div class="flag"><i></i><i></i><i></i></div>${t("app")} · ${t("version")} 1.3</div>
  </div>`;
  $("#drawer").classList.add("open");MENU_OPEN=true;
 }
