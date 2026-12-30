@@ -235,6 +235,34 @@ input[type=checkbox]:checked:after{content:"";position:absolute;inset:0;
 .prow .pring{margin-inline-start:auto;width:24px;height:24px;border-radius:50%;border:2px solid #d8e2d4;flex:0 0 auto;background:#fff}
 #picker .pflag{height:6px;border-radius:3px;overflow:hidden;display:flex;margin-top:12px}
 #picker .pflag i{flex:1}#picker .pflag i:nth-child(1){background:var(--red)}#picker .pflag i:nth-child(2){background:#fff}#picker .pflag i:nth-child(3){background:#00a651}
+
+/* --- v1.5 professional photo gallery: photos shown whole, never giant/cropped --- */
+.card .ph{overflow:hidden;width:100%}
+.card .ph img{object-position:center}
+.galwrap{position:relative}
+.gal{height:min(46dvh,340px);min-height:230px;box-shadow:0 12px 30px rgba(20,50,35,.14)}
+.gal .slide{flex:0 0 100%;height:100%;position:relative;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#dcefe2,#f7ead0)}
+.gal .slide .bg{position:absolute;inset:-28px;background-size:cover;background-position:center;filter:blur(24px) saturate(1.2);opacity:.55;transform:scale(1.12)}
+.gal .slide img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center;display:block;cursor:zoom-in;aspect-ratio:auto;border-radius:0;background:none}
+.gal .noimg{flex:0 0 100%;height:100%;aspect-ratio:auto}
+.galcount{position:absolute;bottom:12px;inset-inline-end:12px;z-index:3;direction:ltr;background:rgba(6,40,26,.62);color:#fff;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;backdrop-filter:blur(8px)}
+.galdots{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px}
+.galdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:all .2s}
+.galdots i.on{background:var(--gold);width:20px;border-radius:4px}
+.galthumbs{display:flex;gap:8px;margin-top:9px;overflow-x:auto;padding:2px;scrollbar-width:none}
+.galthumbs button{flex:0 0 58px;width:58px;height:44px;border-radius:12px;overflow:hidden;border:2.5px solid transparent;padding:0;opacity:.72;background:#dcefe2}
+.galthumbs button.on{border-color:var(--green2);opacity:1}
+.galthumbs img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#viewer{position:fixed;inset:0;z-index:130;background:#04140d;display:none}
+#viewer.open{display:block}
+#viewer .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;touch-action:none;user-select:none;-webkit-user-drag:none}
+#viewer .vbar{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+#viewer .vcount{direction:ltr;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:800;padding:6px 13px;border-radius:999px;backdrop-filter:blur(8px)}
+#viewer .vclose{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px)}
+#viewer .vclose svg{width:22px;height:22px}
+.msg img{max-width:min(240px,68vw);max-height:300px;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.photos .p{background:linear-gradient(145deg,#dcefe2,#f7ead0)}
+.photos .p img{object-position:center}
 </style></head><body>
 <div id="demobar"></div>
 <header id="hdr"></header>
@@ -242,11 +270,12 @@ input[type=checkbox]:checked:after{content:"";position:absolute;inset:0;
 <nav id="nav"></nav>
 <div id="drawer"></div>
 <div id="picker"></div>
+<div id="viewer"></div>
 <div id="dlg"><div class="box" id="dlgbox"></div></div>
 <div id="toast"></div>
 <script>
 "use strict";
-/* Kurd Kala v1.4 — connected to the dedicated Supabase project "Kurd Kala"
+/* Kurd Kala v1.5 — connected to the dedicated Supabase project "Kurd Kala"
    (publishable key, safe to embed). Admin "Server connection" can override. */
 const CFG_DEFAULT={url:"https://fdrezlnpbreesabqjwvx.supabase.co",key:"sb_publishable_WXk4GoprxsnjcPe3EbLAxg_z1-YaM0P"};
 const CFG=Object.assign({},CFG_DEFAULT,JSON.parse(localStorage.getItem("kk_cfg")||"{}"));
@@ -544,9 +573,9 @@ function logoTap(){logoTaps++;setTimeout(()=>logoTaps=0,1600);if(logoTaps>=5){lo
 async function refreshBadges(){if(!ME){unreadChat=0;unreadNotif=0;return}
  const c=await api("chats");if(c.ok)unreadChat=c.unread_total||0;
  const n=await api("notifications");if(n.ok)unreadNotif=n.unread||0;renderChrome()}
-function go(view,params={},root=false){closeMenu();if(!root&&CUR.view!==view)STACK.push(CUR);
+function go(view,params={},root=false){closeViewer();closeMenu();if(!root&&CUR.view!==view)STACK.push(CUR);
  if(root)STACK=[];CUR={view,...params};render()}
-function back(){if(PICKER_OPEN){closePicker();return true}if($("#dlg").style.display==="grid"){closeDlg();return true}if(MENU_OPEN){closeMenu();return true}const prev=STACK.pop();if(prev){CUR=prev;render();return true}
+function back(){if(VIEWER_OPEN){closeViewer();return true}if(PICKER_OPEN){closePicker();return true}if($("#dlg").style.display==="grid"){closeDlg();return true}if(MENU_OPEN){closeMenu();return true}const prev=STACK.pop();if(prev){CUR=prev;render();return true}
  dlg(`<div style="text-align:center"><img src="${LOGO}" style="width:72px;border-radius:20px"><h3>${t("exit")}</h3>
  <div class="row" style="margin-top:14px"><button class="btn ghost grow" onclick="closeDlg()">${t("stay")}</button>
  <button class="btn red grow" onclick="exitApp()">${t("exitb")}</button></div></div>`);return true}
@@ -619,7 +648,8 @@ VIEWS.detail=async()=>{
  if(!r.ok){$("#app").innerHTML=backBtn()+emptyHtml();return}
  const l=r.item,s=l.seller||{};const mine=ME&&ME.id===l.owner_id;
  $("#app").innerHTML=`${backBtn()}
- <div class="gal">${l.photos&&l.photos.length?l.photos.map(p=>`<img src="${p}">`).join(""):`<div class="noimg">${icon(l.condition==="free"?"gift":"box")}</div>`}</div>
+ <div class="galwrap"><div class="gal" id="gal">${l.photos&&l.photos.length?l.photos.map((p,i)=>`<div class="slide"><div class="bg" style="background-image:url('${p}')"></div><img src="${p}" alt="" onclick="openViewer(${i})"></div>`).join(""):`<div class="noimg">${icon(l.condition==="free"?"gift":"box")}</div>`}</div>${l.photos&&l.photos.length>1?`<div class="galcount" id="galcount">1 / ${l.photos.length}</div><div class="galdots" id="galdots">${l.photos.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>
+ ${l.photos&&l.photos.length>1?`<div class="galthumbs" id="galthumbs">${l.photos.map((p,i)=>`<button type="button" class="${i?"":"on"}" data-i="${i}"><img src="${p}" alt=""></button>`).join("")}</div>`:""}
  <div class="panel"><div class="row"><div class="grow"><h1 style="margin:0 0 6px;font-size:22px">${esc(l.title)}</h1>
  ${priceHtml(l)}<div class="meta">${ii("pin")} ${esc(l.city||"")} · ${esc(catName(l.category))} · ${ii("eye")} ${l.views||0} ${t("views")}</div></div>
  <button class="iconbtn" onclick="toggleFav('${l.id}',this);this.classList.toggle('on')"><span class="gtile" style="width:42px;height:42px">${icon("heart")}</span></button></div>
@@ -643,6 +673,7 @@ VIEWS.detail=async()=>{
  ${l.lat!=null?`<h2 class="sec">${ii("map")} ${t("map")}</h2><div id="dmap"></div><div class="small" style="margin-top:6px">${l.exact_location?ii("pin"):ii("lock")+" "+t("approx")}</div>`:""}
  <div class="ann"><b>${ii("shield")} ${t("safety")}</b><div class="small">${t("safety2")}</div></div>
  ${r.similar&&r.similar.length?`<h2 class="sec">${t("similar")}</h2><div class="grid">${r.similar.map(cardHtml).join("")}</div>`:""}`;
+ wireGallery(l.photos||[]);
  if(l.lat!=null)makeMap($("#dmap"),{lat:l.lat,lng:l.lng,zoom:12,pins:[{lat:l.lat,lng:l.lng,ic:l.condition==="free"?"gift":"pin",label:"",cls:l.condition==="free"?"free":""}],interactive:false});
 };
 async function setStatus(id,st){await api("set_status",{id,status:st});toast(t("done"));render()}
@@ -733,7 +764,53 @@ VIEWS.map=async()=>{
   navigator.geolocation.getCurrentPosition(p=>{center={lat:p.coords.latitude,lng:p.coords.longitude};load()},()=>toast(t("err")))};
  load();
 };
-function compressPhoto(file,max=900){return new Promise(res=>{const img=new Image();
+
+/* ---------- v1.5 full-screen photo viewer (contain-fit, swipe, pinch/double-tap zoom) ---------- */
+let GAL_PHOTOS=[],VIEWER_OPEN=false,viewerIdx=0,vScale=1,vX=0,vY=0;
+function openViewerImg(el){GAL_PHOTOS=[el.src];openViewer(0)}
+function openViewer(i){if(!GAL_PHOTOS.length)return;viewerIdx=Math.max(0,Math.min(i,GAL_PHOTOS.length-1));
+ VIEWER_OPEN=true;vScale=1;vX=0;vY=0;const v=$("#viewer");v.className="open";
+ v.innerHTML=`<img class="vimg" id="vimg" src="${GAL_PHOTOS[viewerIdx]}" alt="">
+ <div class="vbar"><span class="vcount" id="vcount">${viewerIdx+1} / ${GAL_PHOTOS.length}</span>
+ <button class="vclose" onclick="closeViewer()" aria-label="close">${icon("close")}</button></div>`;
+ wireViewer()}
+function closeViewer(){VIEWER_OPEN=false;const v=$("#viewer");if(v){v.className="";v.innerHTML=""}}
+function viewerGo(d){if(GAL_PHOTOS.length<2)return;viewerIdx=(viewerIdx+d+GAL_PHOTOS.length)%GAL_PHOTOS.length;
+ vScale=1;vX=0;vY=0;const img=$("#vimg");if(img){img.style.transition="none";img.style.transform="";img.src=GAL_PHOTOS[viewerIdx]}
+ const c=$("#vcount");if(c)c.textContent=(viewerIdx+1)+" / "+GAL_PHOTOS.length}
+function wireViewer(){const img=$("#vimg");if(!img)return;const pts=new Map();
+ let startX=0,startY=0,panX=0,panY=0,pinchD=0,pinchS=1,lastTap=0,moved=false;
+ const apply=anim=>{img.style.transition=anim?"transform .2s":"none";
+  img.style.transform=`translate(${vX}px,${vY}px) scale(${vScale})`};
+ img.addEventListener("pointerdown",e=>{img.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(pts.size===1){startX=e.clientX;startY=e.clientY;panX=vX;panY=vY}
+  if(pts.size===2){const[a,b]=[...pts.values()];pinchD=Math.hypot(a.x-b.x,a.y-b.y);pinchS=vScale}});
+ img.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(pinchD>0){vScale=Math.max(1,Math.min(4,pinchS*d/pinchD));if(vScale===1){vX=0;vY=0}apply(false);moved=true}}
+  else if(pts.size===1){const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(Math.abs(dx)+Math.abs(dy)>8)moved=true;
+   if(vScale>1){vX=panX+dx;vY=panY+dy;apply(false)}}});
+ const up=e=>{const wasSwipe=pts.size===1&&vScale===1;pts.delete(e.pointerId);
+  if(wasSwipe){const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){const rtl=document.documentElement.dir==="rtl";
+    viewerGo((dx<0)!==rtl?1:-1);return}
+   if(!moved){const nowT=Date.now();
+    if(nowT-lastTap<320){vScale=vScale>1?1:2.2;vX=0;vY=0;apply(true);lastTap=0}
+    else lastTap=nowT}}};
+ img.addEventListener("pointerup",up);img.addEventListener("pointercancel",e=>pts.delete(e.pointerId))}
+function wireGallery(photos){GAL_PHOTOS=photos||[];const gal=$("#gal");if(!gal||!photos.length)return;
+ const upd=()=>{const i=Math.max(0,Math.min(photos.length-1,Math.round(Math.abs(gal.scrollLeft)/(gal.clientWidth+8))));
+  const c=$("#galcount");if(c)c.textContent=(i+1)+" / "+photos.length;
+  document.querySelectorAll("#galdots i").forEach((d,j)=>d.classList.toggle("on",j===i));
+  document.querySelectorAll("#galthumbs button").forEach((b,j)=>b.classList.toggle("on",j===i))};
+ gal.onscroll=()=>requestAnimationFrame(upd);
+ document.querySelectorAll("#galthumbs button").forEach(b=>b.onclick=()=>{
+  const rtl=document.documentElement.dir==="rtl";
+  gal.scrollTo({left:(rtl?-1:1)*(+b.dataset.i)*(gal.clientWidth+8),behavior:"smooth"});setTimeout(upd,420)})}
+function compressPhoto(file,max=1080){return new Promise(res=>{const img=new Image();
  img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height));
   const c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};
@@ -862,7 +939,7 @@ VIEWS.chat=async()=>{
    <button class="iconbtn" onclick="chatMenu('${otherId}','${conv}')" aria-label="${t("menu")}">${icon("vdots")}</button></div></div>`}
   const box=$("#msgs");if(!box)return;
   box.innerHTML=(m.items||[]).map(x=>`<div class="msg ${x.sender_id===ME.id?"mine":""}">
-   ${x.image?`<img src="${x.image}">`:""}${esc(x.body||"")}
+   ${x.image?`<img src="${x.image}" onclick="openViewerImg(this)">`:""}${esc(x.body||"")}
    <small>${String(x.created_at||"").slice(11,16)}${x.sender_id===ME.id?(x.read_at?icon("check","tick")+icon("check","tick"):icon("check","tick")):""}</small></div>`).join("")
    +(m.typing?`<div class="msg typing"><i></i><i></i><i></i></div>`:"");
   window.scrollTo(0,document.body.scrollHeight);refreshBadges()};
@@ -1062,7 +1139,7 @@ function openMenu(){
    :menuRow("share",t("social"),"toast(t('socialunset'))")}
  ${ME?menuRow("logout",t("logout"),"closeMenu();logout()","","danger"):""}
  </div>
- <div class="mfoot"><div class="flag"><i></i><i></i><i></i></div>${t("app")} · ${t("version")} 1.4</div>
+ <div class="mfoot"><div class="flag"><i></i><i></i><i></i></div>${t("app")} · ${t("version")} 1.5</div>
  </div>`;
  $("#drawer").classList.add("open");MENU_OPEN=true;
 }
